@@ -55,7 +55,29 @@ is: play the demo path early, turn what is found into small fix PRs, freeze, reh
 Severity: **Must** (blocks or confuses a first-time player in the demo scope), **Should** (visible
 polish), **Later** (outside the demo scope, carried to the release or after).
 
-- [ ] _(filled from the automated rehearsal, playthrough 1 and playthrough 2)_
+From the automated rehearsal on the reference GPU (14 Dec; e2e and GPU specs on the demo path,
+frame times, screenshots). No Must was found; the e2e specs on the demo path pass and the frame
+cost stays far below 16.7 ms (p95 ≤ 8.5 ms uncapped, the 1789 scenes ≤ 4.1 ms).
+
+- [x] Should: the Ehrenhof facade in 1789 whited out by bloom and clipped plaster (#261).
+- [x] Should: the fight camera cropped the player at the Quelle headwall in the first fight (#263).
+- [x] Should: the title card covered the avatar at 1280×800 and on phones (#263).
+- [x] Should: the fog and „Achtung“ start the moment Laub's introduction ends (#262); stale
+  expectations in `tour-slice` (desktop card) and `arrival.gpu.ts` (tour ends after the fight) fixed.
+- [ ] Should, owner: about 28 s from the shift to the fog are Laub's two lines (`laub.t.1789` 7.1 s,
+  `laub.t.intro.b` 16.6 s). Judge in playthrough 1; a shorter wait needs a shorter text.
+- [ ] Should, owner: `t16` waits 9 s on a timer before the glint („Am Trog verschnaufen“). Judge in
+  playthrough 1; shortening the timer is a one-line change.
+- [ ] Later: at the Quelle in 1789 the camera cuts in past the spring-house wall corner on a 2° turn
+  (turn-luma jump of about 19). Needs a sliding camera sweep; not before the freeze.
+- [ ] Later: the first fight starts next to the Quelle headwall, so the fight camera falls back to a
+  steep view there; starting it a few metres out on the meadow would avoid that (content).
+- [ ] Later: the 1789 bloom threshold is now 1.8; check that the fireworks finale (which copies the
+  1789 look) still sparkles enough.
+- [ ] Later: `src/ui/titleFraming.ts` uses a hard overlap threshold, so the title camera can step
+  when the window is resized across it.
+- [ ] Not measured: the deer-photo frame stall on a slower device, the Küchenhof and first Schuldbuch
+  fights live (playthrough 1).
 
 ## Demo morning checklist (21 Dec)
 

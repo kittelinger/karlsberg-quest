@@ -132,6 +132,13 @@ void main() {
     alb = mix(alb, vec3(0.02, 0.018, 0.016), soot);
     col = kqLight(alb, nn, vWorld, ao, 1.0);
   }
+  // sunlit plaster in the low sun is ~2.5 linear and clips to a flat white under the tone map (the
+  // Ehrenhof facade): by day, roll the highlights of the palace off above a knee so frames, sills
+  // and the red plinth keep their form (shade and mid tones are untouched; the dim moon and fire
+  // eras keep their glow)
+  float hi = max(col.r, max(col.g, col.b));
+  float bright = smoothstep(1.2, 2.2, dot(uSunColor, vec3(0.3333)));
+  if (hi > 0.9) col *= mix(1.0, (0.9 + (hi - 0.9) * 0.3) / hi, bright);
   gl_FragColor = vec4(kqFog(col, vWorld), 1.0);
 }
 `;

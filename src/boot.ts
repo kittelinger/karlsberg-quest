@@ -42,6 +42,7 @@ import { openNews } from './ui/news';
 import { createPlayDismissal } from './ui/playDismissal';
 import { bindTalentPointNotice } from './ui/talentNotice';
 import { TitleScreen } from './ui/title';
+import { titleBias } from './ui/titleFraming';
 import { TouchControls } from './ui/touch';
 import { fitTouchEyes } from './ui/touch-eye';
 import { SKILL_IDS, skillsForLevel } from './systems/combat/rules';
@@ -59,6 +60,8 @@ import { World } from './world/world';
  * Order: renderer + UI (title visible at once) → data → world → state/save → player →
  * feature systems → loop. A new game starts on "Tour starten" (or at once with ?debug).
  */
+const titleHead = new Vector3();
+
 export async function boot(container: HTMLElement, loader: BootLoader): Promise<GameContext> {
   const params = new URLSearchParams(location.search);
   const debug = params.has('debug');
@@ -521,6 +524,15 @@ export async function boot(container: HTMLElement, loader: BootLoader): Promise<
       // title backdrop: slow drift of the view
       camera.rotation.y += Math.sin(titleTime * 0.07) * 0.08;
       camera.rotation.x = -0.02 + Math.sin(titleTime * 0.05) * 0.02;
+      // keep the avatar's head clear of the card (src/ui/titleFraming.ts)
+      const cardBox = title.el.firstElementChild?.getBoundingClientRect();
+      if (cardBox && player.thirdPerson) {
+        camera.updateMatrixWorld(true);
+        const head = titleHead.set(player.renderPos.x, player.renderPos.y + 1.75, player.renderPos.z).project(camera);
+        const bias = titleBias(head.x, head.y, cardBox, window.innerWidth, window.innerHeight, Math.tan((camera.fov * Math.PI) / 360), camera.aspect);
+        camera.rotation.y += bias.yaw;
+        camera.rotation.x += bias.pitch;
+      }
     }
     systems.frame(frameDt, ctx);
     if (input.touchMode) fitTouchEyes(ui.root);

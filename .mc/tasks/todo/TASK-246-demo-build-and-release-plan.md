@@ -43,11 +43,11 @@ is: play the demo path early, turn what is found into small fix PRs, freeze, reh
 | Tue 15 | owner | **Playthrough 1** on the demo laptop, in the demo browser, fresh profile, sound on, from the title to the Schuldbuch fight, including one knockout and retry. Note every stall, confusing hint, dead wait and ugly frame in the fix list (clip or screenshot + position from the debug HUD). Confirm TASK-087 (Quelle side and look). |
 | Tue 15 – Thu 17 | agents | Fix PRs from the list, at most three in parallel, split so they do not touch the same files: (A) tour and „Der Hof“ story and pacing (`content/story/00-tour…`, `01-kapitel-1…`, the builders, `src/systems/story`), (B) HUD and hints on the laptop (`src/ui`, layout specs), (C) performance on the demo path if playthrough 1 shows a frame problem. Each PR: four gates green, the matching e2e specs green, reviewed, merged. |
 | Thu 17 | owner + a fresh player | **Playthrough 2**: someone who has never seen the game plays on the demo laptop, the owner watches and does not help. Every moment they stop and ask goes to the fix list as Must. |
-| Fri 18 | agents, owner | Last Must fixes only. **Code freeze 18:00**: merge the release-please PR → the release build is deployed to Pages; that SHA is the demo build. No merges to `main` until after the demo. |
+| Fri 18 | agents, owner | Last Must fixes only. **Code freeze 18:00**: write the player notes `content/release-notes/vX.Y.Z.md` into the release PR's branch (docs/RELEASE.md), merge the release-please PR → the release build is deployed to Pages; that SHA is the demo build. No merges to `main` until after the demo. |
 | Sat 19 – Sun 20 | — | Buffer. Only a Must fix that playthrough 2 proves, then re-release. |
 | Mon 21 | owner | Morning: **dress rehearsal** with the Morning checklist below. Demo. Afterwards: write down what the player did and said. |
 | Tue 22 – Wed 30 | agents, owner | Release preparation: TASK-202 checks on the reference GPU and a landscape phone, demo feedback, TASK-098 ruleset, decision on voice (ship partial voices or murmur, TASK-014), landing page with the trailer v3. |
-| Thu 31 | owner | Release candidate signed off; release PR prepared with `Release-As: 1.0.0`. |
+| Thu 31 | owner | Release candidate signed off. A commit on `main` with the footer `Release-As: 1.0.0` makes release-please open the 1.0.0 release PR; `content/release-notes/v1.0.0.md` goes into that PR's branch. |
 | Fri 1 Jan | owner | Merge → 1.0.0, Pages deploy, landing page live. |
 
 ## Fix list

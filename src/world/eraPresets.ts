@@ -46,6 +46,8 @@ export const ERA_LOOKS: Record<Era, EraLook> = {
   '1789': {
     // integration pass (owner: "lush 1789"): a late-afternoon sun a little higher and a cooler,
     // thinner haze, so the meadows read green instead of a uniform sand under orange fog
+    // bloom threshold 1.8 (was 1.2): the Ehrenhof's west-facing plaster in the 20° sun sits just above
+    // 1.2 over a whole facade and bloomed into a white-yellow veil; lanterns, fire and glints are far above 1.8
     sun: { azimuth: 262, elevation: 20, color: '#ffd4a0', intensity: 3.0 },
     disc: 'sun',
     sky: { zenith: '#3a6aa4', horizon: '#e9d6b4', below: '#6b5a44', clouds: 0.45, cloudColor: '#fbe7cf', stars: 0 },
@@ -53,7 +55,7 @@ export const ERA_LOOKS: Record<Era, EraLook> = {
     fog: { color: '#c3cbc4', sunColor: '#ffd8a8', density: 0.0005, heightDensity: 0.0022, base: 255, falloff: 30, ground: 0.0019 },
     grade: { exposure: 1.05, saturation: 1.16, contrast: 1.1, lift: '#0e0b07', gain: '#fff2dc', vignette: 0.32, grain: 0.03 },
     glow: { color: '#000000', intensity: 0 },
-    post: { bloom: 0.55, bloomThreshold: 1.2, ao: 0.8, shadow: 0.85, white: '#fff1dc', shadowTint: '#02040e', highTint: '#100800' },
+    post: { bloom: 0.55, bloomThreshold: 1.8, ao: 0.8, shadow: 0.85, white: '#fff1dc', shadowTint: '#02040e', highTint: '#100800' },
     snow: 0,
     season: 0,
   },

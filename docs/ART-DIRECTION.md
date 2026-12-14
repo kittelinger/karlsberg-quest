@@ -64,6 +64,8 @@ objects, enemies, UI focus).
   (`fog.ground`) is a soft depth cue, not a wall: ≤ 0.005 by day.
 - **Bloom** lifts lights, fire, spectral cores and the sun's rim on clouds; it must never turn a
   whole enemy into a white blob (keep emissive cores small, bodies below the threshold).
+  Sunlit plaster must stay under it too: the 1789 threshold is 1.8 so the low sun on the Ehrenhof
+  facade reads as lit cream, not a white veil (TASK-246).
 
 ## 4. Material style
 

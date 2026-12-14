@@ -457,8 +457,9 @@ test('tour: car park → Felsenpfad → wind and dogs → the deer photo → Wei
   });
   await expect.poll(async () => {
     const box = await card.boundingBox();
-    const shortLandscape = desktop.width > desktop.height && desktop.width <= 950 && desktop.height <= 430;
-    return !!box && (shortLandscape ? box.y > desktop.height / 2 : box.y + box.height < desktop.height / 2);
+    // with the touch layout off the card is the radio strip above the bottom row at every desktop
+    // size (the hosted 640 × 360 and a 1280 × 720 laptop alike): never the touch layout's top band
+    return !!box && box.y > desktop.height / 2 && box.y + box.height <= desktop.height;
   }).toBe(true);
   await page.setViewportSize({ width: 844, height: 367 });
   await expect.poll(async () => {

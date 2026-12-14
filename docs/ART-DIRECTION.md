@@ -66,6 +66,8 @@ objects, enemies, UI focus).
   whole enemy into a white blob (keep emissive cores small, bodies below the threshold).
   Sunlit plaster must stay under it too: the 1789 threshold is 1.8 so the low sun on the Ehrenhof
   facade reads as lit cream, not a white veil (TASK-246).
+  The palace shader also rolls highlights off above 0.9 linear by day (`palace.ts`), so sunlit plaster
+  keeps window frames and sills instead of clipping to flat white under the ACES curve.
 
 ## 4. Material style
 

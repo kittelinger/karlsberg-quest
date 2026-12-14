@@ -194,7 +194,7 @@ measured times is in the pull request.
   his introduction ends (no gap since round twenty-two; 0.4 s before). The wait is the spoken
   introduction itself: `laub.t.1789` is 7.1 s and `laub.t.intro.b` 16.6 s of recording, about 34 s
   from the touch and 28 s from the shift in all. The fight never runs under exposition. A shorter
-  wait needs a shorter text, which is the author's call (open for the Tuesday playthrough). Mist rises at the water:
+  wait needs a shorter text, which is the author's call (open, TASK-246). Then mist rises at the water:
   three Nebellinge of the prologue tier (tier 0: 60 % life and damage, no re-forming). The staff
   prompt and then the dodge prompt name the control of the device in use. While the story flag
   `combat.training` is set, no blow takes the visitor below 30 % of the life bar. Since round

@@ -1,6 +1,6 @@
 import { PerspectiveCamera, Vector3, Vector4 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { BOOM_MIN, CameraRig, type CameraHints, type CameraWorld, CRANE_MAX, INDOOR_BOOM, ZOOM_MAX, ZOOM_MIN, frameTilt, twoShot } from '../src/player/camera';
+import { BOOM_MIN, CameraRig, type CameraHints, type CameraWorld, CRANE_MAX, FIGHT_PIN_FAR, INDOOR_BOOM, ZOOM_MAX, ZOOM_MIN, frameTilt, twoShot } from '../src/player/camera';
 import { CharacterFade, FADE_BOUNDS_DEFAULT, FADE_BOUNDS_RANGE, FADE_FIGHT_FLOOR, FADE_INSIDE_EDGE, FADE_NEAR_MIN, FADE_TARGET, SEE_CONE, SEE_HALF, SEE_HALF_FIGHT, applySeeThrough, characterFadeWant, plausibleFadeBounds, seeAmount } from '../src/player/seeThrough';
 import { FootprintCollider } from '../src/world/collision';
 import { clamp01, dirXZ, finite3, finiteOr, loop01, ribbonStep, safeDt, turnToward, usablePos } from '../src/player/guards';
@@ -249,6 +249,53 @@ describe('third-person camera rig', () => {
     const h: CameraHints = { fight: [{ x: 6, z: -4, r: 0.6, top: 2 }, { x: -5, z: 2, r: 0.5, top: 1.5 }], focus: null, boss: 0 };
     settle(fight, cam, flat, input(), h);
     expect(fight.distance).toBeGreaterThan(d0 + 0.8);
+  });
+
+  it('a fight with a wall right behind keeps the whole character in frame (Quelle headwall, demo rehearsal)', () => {
+    const wall: CameraWorld = { heightAt: () => 0, blocked: (_x, z, r) => z + r > 1.1 };
+    const h: CameraHints = { fight: [{ x: 3, z: -5, r: 0.5, top: 1.5 }, { x: -2, z: -4, r: 0.5, top: 1.5 }], focus: null, boss: 0 };
+    for (const reducedMotion of [false, true]) {
+      const cam = new PerspectiveCamera(70, 1.6);
+      const rig = new CameraRig();
+      settle(rig, cam, wall, input({ reducedMotion }), h);
+      expect(rig.distance).toBeLessThan(FIGHT_PIN_FAR);
+      cam.updateMatrixWorld(true);
+      cam.updateProjectionMatrix();
+      for (const y of [0, 1.75]) {
+        const p = new Vector3(0, y, 0).project(cam);
+        expect(p.y, `y=${y}`).toBeGreaterThan(-0.95);
+        expect(p.y, `y=${y}`).toBeLessThan(0.95);
+      }
+    }
+  });
+
+  it('the fight pin eases in and out: no lens jump at fight start, end or a conversation mid-fight', () => {
+    const wall: CameraWorld = { heightAt: () => 0, blocked: (_x, z, r) => z + r > 1.1 };
+    const fight: CameraHints = { fight: [{ x: 3, z: -5, r: 0.5, top: 1.5 }, { x: -2, z: -4, r: 0.5, top: 1.5 }], focus: null, boss: 0 };
+    const talk: CameraHints = { ...fight, focus: { x: 0, y: 1.6, z: -3 } };
+    for (const fps of [60, 20]) {
+      const dt = 1 / fps;
+      const cam = new PerspectiveCamera(70, 1.6);
+      const rig = new CameraRig();
+      const o = input({ dt });
+      settle(rig, cam, wall, o, noHints(), fps * 2);
+      // fight start, a conversation mid-fight, back to the fight, fight end
+      const phases: [CameraHints, number][] = [[fight, 3], [talk, 3], [fight, 3], [noHints(), 3]];
+      let maxStep = 0;
+      let last = cam.position.clone();
+      let maxY = last.y;
+      for (const [h, seconds] of phases) {
+        for (let i = 0; i < seconds * fps; i++) {
+          rig.update(cam, o, wall, h);
+          maxStep = Math.max(maxStep, cam.position.distanceTo(last));
+          maxY = Math.max(maxY, cam.position.y);
+          last = cam.position.clone();
+        }
+      }
+      // the pin lifts the lens about 1.1 m; it must arrive over many frames, not in one
+      expect(maxY).toBeGreaterThan(1.9);
+      expect(maxStep, `${fps} fps`).toBeLessThan(fps === 60 ? 0.12 : 0.3);
+    }
   });
 
   it('a conversation turns the view onto the speaker', () => {

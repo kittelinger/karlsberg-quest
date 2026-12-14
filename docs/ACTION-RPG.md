@@ -132,7 +132,10 @@ Over the shoulder by default (camera track, 2026-11-19), first person as an opti
   the terrain or above a room's ceiling (`world.ceilingAt`): it snaps in at once and eases back out.
   In reduced motion, it cuts outward once the boom sweep clears at the extended shoulder offset.
 - **Fights:** aggro enemies within 16 m are written to `cameraHints.fight`; the arm pulls back and
-  lifts until they fit in the frame (a boss adds its radius). **Conversations:** the talking NPC's
+  lifts until they fit in the frame (a boss adds its radius). With a wall or ridge behind the character
+  the boom can end under 3 m (the tour's first fight at the Quelle headwall): outdoors the lens then rises up to
+  1.1 m and the view tilts until the feet are in frame (`FIGHT_PIN_*`), so the character is never cropped.
+  **Conversations:** the talking NPC's
   head (within 8 m) is `cameraHints.focus`; the view eases into an over-the-shoulder two-shot.
 - **Lock-on:** Tab / middle mouse picks by distance + angle off the view (aggro and bosses first),
   a second press cycles, it breaks at 30 m or on death; the view is kept within ±26° of the target.

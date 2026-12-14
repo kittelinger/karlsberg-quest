@@ -22,6 +22,7 @@ This is the single, living source of truth for the game. It lives in the repo, n
 
 | Version | Date | Change |
 | --- | --- | --- |
+| unreleased | 2026-12-14 | **Mist right after Laub's introduction.** The guided first fight starts with no pause after Laub's introduction in 1789 (0.4 s earlier); his „Achtung“ comes with the mist. The rest of the wait after the time shift is the spoken introduction itself. |
 | unreleased | 2026-12-09 | **Group photo pose.** While the phone is up at the car park photo, the tour group looks into the lens and waves now and then, each visitor on their own rhythm, so about a third wave at a time and never all at once. Reduced motion keeps the look without waves. The pose ends when the phone goes down or the group walks on. |
 | unreleased | 2026-12-09 | **Short-screen HUD.** Palace room labels stay on one line, and the shortest phone hides compass distances during the radio. Indoor lead bends advance with a clear next leg within 1.6 m. The staff tutorial waits during fire and fights. Room announcements expire on leaving, and a pickup notice covered by the radio for its entire lifetime is dropped. |
 | unreleased | 2026-12-09 | **At the Zwinger.** The payout can show once Jost’s conversation closes. Each of the three horn tones takes a fresh hold. Laub’s comment about the Zwingerhaus expires on leaving the site. |

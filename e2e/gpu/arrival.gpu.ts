@@ -8,7 +8,7 @@ import { HOME } from '../../src/systems/story/hub/home';
  * the shift, the arrival in 1789 with the player free to move, the hand-over into „Der Hof“ (the
  * chapter card, the level card, the toasts) and Laub's first lines there. It runs in real time
  * (no `?manual`), so cards, toasts and the transition take the time a player sees.
- * Out: test-results/gpu/arrival-<nn>.png (one frame every 1.5 s from the touch) and
+ * Out: test-results/gpu/arrival-<nn>.png (one frame every 1.5 s from the touch, 84 s) and
  * test-results/gpu/arrival.json (per frame: time, era, beat, the card on the slot, the line).
  * A contact sheet: ffmpeg -i test-results/gpu/arrival-%02d.png -vf "scale=640:-1,tile=4x6" strip-%d.png
  */
@@ -54,7 +54,7 @@ test('gpu: the touch, the arrival in 1789 and the first lines of „Der Hof“',
   });
   const log: unknown[] = [];
   let walked = false;
-  for (let i = 1; i <= 48; i++) {
+  for (let i = 1; i <= 56; i++) {
     await page.waitForTimeout(Math.max(0, t0 + i * 1500 - Date.now()));
     const state = await page.evaluate(() => {
       const k = window.kq!;
@@ -81,8 +81,13 @@ test('gpu: the touch, the arrival in 1789 and the first lines of „Der Hof“',
   }
   writeFileSync(`${OUT}/arrival.json`, JSON.stringify(log, null, 1));
   const end = await page.evaluate(() => window.kq!.story!.state());
-  // one journey: still in 1789, in „Der Hof“, never faded to black
+  // one journey: still in 1789, never faded to black. The tour ends with the guided fight (`t19`),
+  // the completion cards (`t20`) and the walk to the Bleiche; then „Der Hof“ (`k1_0`) takes over.
+  // (The 72 s run once ended in 'tour': the fight and the cards had made the journey longer.)
   expect(end).toMatchObject({ chapter: 'k1', era: '1789' });
+  // Laub's instruction comes with the mist, never after it, and never over his introduction
+  const fight = (log as { beat: string; line: string | null }[]).filter((f) => f.beat === 't19');
+  expect(fight[0]?.line, 'the first frame of the fight carries „Achtung“').toBe('laub.t.probe');
   expect((log as { fade: string | null }[]).some((f) => f.fade === '1')).toBe(false);
   expect((log as { era: string; t: number }[]).filter((f) => f.t > 8).every((f) => f.era === '1789')).toBe(true);
 });

@@ -269,6 +269,35 @@ describe('third-person camera rig', () => {
     }
   });
 
+  it('the fight pin eases in and out: no lens jump at fight start, end or a conversation mid-fight', () => {
+    const wall: CameraWorld = { heightAt: () => 0, blocked: (_x, z, r) => z + r > 1.1 };
+    const fight: CameraHints = { fight: [{ x: 3, z: -5, r: 0.5, top: 1.5 }, { x: -2, z: -4, r: 0.5, top: 1.5 }], focus: null, boss: 0 };
+    const talk: CameraHints = { ...fight, focus: { x: 0, y: 1.6, z: -3 } };
+    for (const fps of [60, 20]) {
+      const dt = 1 / fps;
+      const cam = new PerspectiveCamera(70, 1.6);
+      const rig = new CameraRig();
+      const o = input({ dt });
+      settle(rig, cam, wall, o, noHints(), fps * 2);
+      // fight start, a conversation mid-fight, back to the fight, fight end
+      const phases: [CameraHints, number][] = [[fight, 3], [talk, 3], [fight, 3], [noHints(), 3]];
+      let maxStep = 0;
+      let last = cam.position.clone();
+      let maxY = last.y;
+      for (const [h, seconds] of phases) {
+        for (let i = 0; i < seconds * fps; i++) {
+          rig.update(cam, o, wall, h);
+          maxStep = Math.max(maxStep, cam.position.distanceTo(last));
+          maxY = Math.max(maxY, cam.position.y);
+          last = cam.position.clone();
+        }
+      }
+      // the pin lifts the lens about 1.1 m; it must arrive over many frames, not in one
+      expect(maxY).toBeGreaterThan(1.9);
+      expect(maxStep, `${fps} fps`).toBeLessThan(fps === 60 ? 0.12 : 0.3);
+    }
+  });
+
   it('a conversation turns the view onto the speaker', () => {
     const rig = new CameraRig();
     const cam = new PerspectiveCamera();

@@ -311,6 +311,8 @@ export class CameraRig {
   /** Smoothed: terrain crane, lift over an enemy at the lens, keep-in-frame tilt, indoor preset. */
   private crane = 0;
   private enemyLift = 0;
+  /** Smoothed fight pin (0..1): how far the lens is lifted for a short fight boom. */
+  private pin = 0;
   private tilt = 0;
   private indoor = 0;
   /** Effective mode last frame (the avatar hides in first person). */
@@ -491,7 +493,7 @@ export class CameraRig {
   settle(): void {
     this.reset();
     this.pull = this.lift = this.bodyLift = 0;
-    this.crane = this.enemyLift = this.tilt = 0;
+    this.crane = this.enemyLift = this.tilt = this.pin = 0;
   }
 
   /**
@@ -592,7 +594,7 @@ export class CameraRig {
     this.pivotInit = false;
     this.distance = this.zoom;
     this.pull = this.lift = this.bodyLift = 0;
-    this.crane = this.enemyLift = this.tilt = this.indoor = 0;
+    this.crane = this.enemyLift = this.tilt = this.pin = this.indoor = 0;
     this.shoulder = SHOULDER;
     this.focusMix = 0;
     this.shotInit = false;
@@ -642,7 +644,7 @@ export class CameraRig {
       this.pivotInit = true;
       this.distance = this.zoom;
       this.lensLimit = null;
-      this.crane = this.enemyLift = this.tilt = 0;
+      this.crane = this.enemyLift = this.tilt = this.pin = 0;
     } else {
       this.pivot.x = o.x;
       this.pivot.z = o.z;
@@ -809,7 +811,9 @@ export class CameraRig {
     this.enemyLift = ease(this.enemyLift, wantEnemy, 7, 1.5, dt, instant);
     _c.y += this.enemyLift;
     // a fight with the boom cut short outdoors: lift over the character so it stays in frame
-    const pinned = hints.fight.length && !focus ? (1 - smooth01(FIGHT_PIN_NEAR, FIGHT_PIN_FAR, this.distance)) * (1 - ind) : 0;
+    const wantPin = hints.fight.length && !focus ? (1 - smooth01(FIGHT_PIN_NEAR, FIGHT_PIN_FAR, this.distance)) * (1 - ind) : 0;
+    this.pin = ease(this.pin, wantPin, 3, 1.5, dt, instant);
+    const pinned = this.pin < 0.002 ? 0 : this.pin;
     _c.y += pinned * FIGHT_PIN_LIFT;
     // a room: the fight lift and the lift over an enemy may not climb a short boom into a view
     // from above (round 17: vestibule and Prunktreppe foot); the walking camera's own height stays

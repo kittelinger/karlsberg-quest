@@ -147,6 +147,17 @@ export const ENEMY_CLEAR = 1.3;
  * (about 35°); the walking camera's own height stays (round 17).
  */
 export const INDOOR_STEEP = 0.7;
+/**
+ * A fight with the boom cut short (a wall or a steep ridge behind the character, e.g. the Quelle's
+ * headwall in the tour's first fight): from `FIGHT_PIN_FAR` down to `FIGHT_PIN_NEAR` m the lens
+ * rises by up to `FIGHT_PIN_LIFT` m and the view tilts down until the feet are in frame, so the
+ * character stays whole instead of being cropped at the bottom edge.
+ */
+export const FIGHT_PIN_NEAR = 1.4;
+export const FIGHT_PIN_FAR = 3.0;
+export const FIGHT_PIN_LIFT = 1.1;
+/** The lowest the feet may sit in frame (−1 bottom … 1 top) while the fight pin holds. */
+const FIGHT_PIN_FEET = -0.78;
 /** Sweep step along the boom (m): thinner than twice the probe radius, so no wall slips through. */
 const STEP = 0.25;
 /** Keep phone sweeps within 10 m at the same spacing as the boom. */
@@ -797,6 +808,9 @@ export class CameraRig {
     }
     this.enemyLift = ease(this.enemyLift, wantEnemy, 7, 1.5, dt, instant);
     _c.y += this.enemyLift;
+    // a fight with the boom cut short outdoors: lift over the character so it stays in frame
+    const pinned = hints.fight.length && !focus ? (1 - smooth01(FIGHT_PIN_NEAR, FIGHT_PIN_FAR, this.distance)) * (1 - ind) : 0;
+    _c.y += pinned * FIGHT_PIN_LIFT;
     // a room: the fight lift and the lift over an enemy may not climb a short boom into a view
     // from above (round 17: vestibule and Prunktreppe foot); the walking camera's own height stays
     if (ind > 0) {
@@ -818,10 +832,14 @@ export class CameraRig {
       const feetTilt = frameTilt(_c.x, _c.y, _c.z, o.x, o.y, o.z, o.yaw, o.pitch, fov, -0.92);
       wantTilt += (Math.min(wantTilt, feetTilt) - wantTilt) * doorFraming;
     }
+    if (pinned > 0) {
+      const feetTilt = frameTilt(_c.x, _c.y, _c.z, o.x, o.y, o.z, o.yaw, o.pitch, fov, FIGHT_PIN_FEET);
+      wantTilt += (Math.min(wantTilt, feetTilt) - wantTilt) * pinned;
+    }
     this.tilt = ease(this.tilt, wantTilt, 10, 10, dt, instant);
     let yaw = o.yaw;
     const nearPitchMin = Math.min(o.pitch, NEAR_PITCH_MIN);
-    const pitchMin = this.distance < NEAR_COMFORT ? nearPitchMin : PITCH_MIN_3P - 0.45;
+    const pitchMin = this.distance < NEAR_COMFORT && !pinned ? nearPitchMin : PITCH_MIN_3P - 0.45;
     let pitch = Math.max(pitchMin, Math.min(PITCH_MAX_3P + 0.2, o.pitch + this.tilt));
     let px = _c.x;
     let pyC = _c.y;
@@ -866,8 +884,12 @@ export class CameraRig {
         }
         if (!this.shotInit) {
           const pullFraming = smooth01(BOOM_MIN, NEAR_COMFORT, limit);
-          const pullTilt = pullFraming * frameTilt(px, pyC, pz, P.x, P.y, P.z, yaw, o.pitch, fov, -0.5);
-          const pullMin = limit < NEAR_COMFORT ? nearPitchMin : pitchMin;
+          let pullTilt = pullFraming * frameTilt(px, pyC, pz, P.x, P.y, P.z, yaw, o.pitch, fov, -0.5);
+          if (pinned > 0) {
+            const feetTilt = frameTilt(px, pyC, pz, o.x, o.y, o.z, yaw, o.pitch, fov, FIGHT_PIN_FEET);
+            pullTilt += (Math.min(pullTilt, feetTilt) - pullTilt) * pinned;
+          }
+          const pullMin = limit < NEAR_COMFORT && !pinned ? nearPitchMin : pitchMin;
           pitch = Math.max(pullMin, Math.min(PITCH_MAX_3P + 0.2, o.pitch + pullTilt));
         }
       }

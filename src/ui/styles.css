@@ -433,7 +433,12 @@ body.kq-in-combat .kq-prompt.show.kq-prompt--fight {
 /* while a line is on the one-line strip at the very bottom, the lesson prompt sits above it instead
    of behind it (rehearsal 2: Laub's „Achtung“ hid the first „Zuschlagen“ prompt for his whole line) */
 html:not([data-kq-touch]) body.kq-in-combat:has(.kqs-dlg.kqs-show) .kq-prompt.show.kq-prompt--fight {
-  bottom: 92px;
+  bottom: 108px; /* the strip's top edge is at 94 px: a gap of 14 px (rehearsal 3: 2 px overlap) */
+}
+/* bright meadow behind the lesson: a darker pill and a text shadow, so „Zuschlagen“ reads (rehearsal 3) */
+html:not([data-kq-touch]) body.kq-in-combat .kq-hud .kq-prompt.show.kq-prompt--fight {
+  background: linear-gradient(180deg, rgba(16, 12, 8, 0.88), rgba(16, 12, 8, 0.8));
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 .kq-prompt kbd {
   font-family: var(--sc);

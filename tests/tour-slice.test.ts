@@ -37,6 +37,7 @@ function harness(onAction?: (a: Action) => void | false, saved = createInitialSt
   const said: string[] = [];
   let afterLine: Action[] = [];
   let era = 'today';
+  let lensOpen = false; // photo mode open: the beat clock stands still (timerWhile)
   // delayed actions, as the host schedules them: due after `delay` s, or at once when their beat ends
   let clock = 0;
   const delayed: { at: number; beat: string | null; a: Action }[] = [];
@@ -69,7 +70,14 @@ function harness(onAction?: (a: Action) => void | false, saved = createInitialSt
   const engine = new StoryEngine([tour, k1], () => slice, {
     run: (actions, { resume }) => apply(resume ? actions.filter(runsOnResume) : actions),
     chapterEntered: () => {},
-    beatEntered: () => {},
+    // as the host: the ended beat's delayed state changes run as the next beat begins, before its enter
+    beatEntered: (_ch, b) => {
+      for (let i = 0; i < delayed.length; i++) {
+        if (delayed[i]!.beat === b.id) continue;
+        const [d] = delayed.splice(i--, 1);
+        apply([d!.a]);
+      }
+    },
     chapterCompleted: () => {},
   });
   const env = (): StoryEnv => ({
@@ -84,6 +92,7 @@ function harness(onAction?: (a: Action) => void | false, saved = createInitialSt
     stance: 'stand',
     viewYaw: 0,
     lantern: false,
+    photoClosedFor: lensOpen ? 0 : undefined,
     caseFacts: () => null,
   });
   const tick = (s = 0.5) => {
@@ -119,6 +128,7 @@ function harness(onAction?: (a: Action) => void | false, saved = createInitialSt
       engine.resume();
     },
     flags,
+    openLens: () => { lensOpen = true; },
     pos,
     sent,
     said,
@@ -381,6 +391,10 @@ describe('tour slice v0 (00-tour.story.json)', () => {
     expect(a.said).toContain('imhoff.t.reh3');
     expect(a.said).not.toContain('imhoff.t.reh.alert');
     expect(a.beat()).not.toBe('t10');
+    // the stop's own clock dies with it: an early photo leaves no late flags in the save
+    a.tick(1);
+    expect(a.flags['tour.reh.mahnt'] ?? null).toBeNull();
+    expect(a.flags['tour.reh.spaet'] ?? null).toBeNull();
 
     // a flight at any distance is answered, Gerold gives the tip, and the group moves on within
     // 25 s (round 21; it stood for the rest of a minute)
@@ -403,6 +417,22 @@ describe('tour slice v0 (00-tour.story.json)', () => {
     expect(c.beat()).toBe('t10');
     c.tick(20);
     expect(c.beat()).not.toBe('t10');
+
+    // photo mode held open without an accepted photo: the beat clock stands still, but the game
+    // clock does not. A minute in Gerold calls, thirty seconds on the group moves off anyway
+    // (rehearsal 3: a bot stood 14 minutes in the stop)
+    const lens = harness();
+    go(lens);
+    lens.openLens();
+    lens.tick(0.5);
+    lens.tick(60);
+    expect(lens.said).toContain('imhoff.t.reh.tipp');
+    expect(lens.beat()).toBe('t10');
+    lens.tick(25);
+    expect(lens.beat()).toBe('t10');
+    lens.tick(8);
+    expect(lens.beat()).not.toBe('t10');
+    expect(lens.flags['tour.reh.photo']).toBeUndefined();
 
     // (the time after a flight, with Gerold's lines heard out: story-runtime.test.ts, real host)
 

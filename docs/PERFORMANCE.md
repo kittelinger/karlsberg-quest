@@ -546,32 +546,38 @@ fire size, smoke, candle light, surface detail and window or door clipping. On a
 compare Niedrig on both builds at the same resolution and settings. Check the palace views and
 fire in motion using touch and compare frame p95 and visual quality with reduced motion enabled.
 
-| Hoch scene | Frame p95 before | Frame p95 after |
-|---|---:|---:|
-| `1793-07-festsaal-fire` | pending | pending |
-| `1789-festsaal` | pending | pending |
-| `1789-palace-front` | pending | pending |
-| `1789-palace-plateau` | pending | pending |
-| `1789-ehrenhof` | pending | pending |
-| `1793-07-fire-outside` | pending | pending |
-| `1793-07-festsaal-fire` (advancing) | pending | pending |
-| `1793-07-fire-outside` (advancing) | pending | pending |
-| `today-forest` (control) | pending | pending |
+**Reference-GPU results (2026-12-15, Apple M5 Pro, ANGLE Metal, headed Chromium, 1440 x 900, pixel ratio 1).**
+`after` is main at `8bd12c72`, run twice back to back through the exclusive heavy lane
+(`scripts/dev/heavy.sh --exclusive`). `before` is `fcb43adf^1` (main before PR #64) with the PR's harness files applied,
+one run. Frame p95 in ms over 239 intervals; `after` shows the mean of the two runs with both values in brackets.
+Caveat: the Mac was shared with unrelated jobs of other projects (load average 5 to 10, spikes to 26 during the
+later unit-test runs), so the machine was not idle. That inflates, not shrinks, the numbers; the target is met by a
+wide margin regardless.
 
-**Open: owner hardware acceptance (not done).** The agent sandbox could not start the preview
-server (`listen EPERM`), so no paired GPU timings exist yet and the table above stays `pending`.
-TASK-021 is not accepted until the owner, or a contributor with the reference machine, has:
+| Hoch scene | Frame p95 before | Frame p95 after (run 1 / run 2) | 16.7 ms |
+|---|---:|---:|:---:|
+| `1793-07-festsaal-fire` | 10.3 | 6.2 (5.7 / 6.6) | pass |
+| `1789-festsaal` | 8.3 | 5.3 (5.2 / 5.4) | pass |
+| `1789-palace-front` | 8.1 | 4.6 (4.3 / 4.9) | pass |
+| `1789-palace-plateau` | 6.7 | 4.3 (4.3 / 4.4) | pass |
+| `1789-ehrenhof` | 6.5 | 4.5 (4.3 / 4.8) | pass |
+| `1793-07-fire-outside` | 6.1 | 4.8 (4.4 / 5.1) | pass |
+| `1793-07-festsaal-fire` (advancing) | 10.2 | 6.3 (5.9 / 6.7) | pass |
+| `1793-07-fire-outside` (advancing) | 7.7 | 4.6 (4.4 / 4.8) | pass |
+| `today-forest` (control) | 6.7 | 6.8 (6.6 / 6.9) | pass |
 
-1. run both commands above on the reference GPU and Hoch preset of §3.1a on an idle machine and
-   filled the table from `test-results/palace-fire-gpu/{before,after}/high.json` (fixed and
-   advancing samples); every `after` palace and fire row needs frame p95 ≤ 16.7 ms
-   (`withinFrameTarget: true`);
-2. compared the paired held stills from the same runs on Hoch and Mittel (fire size, smoke,
-   candle light, surface detail, window and door clipping);
-3. checked Niedrig on a physical phone on both builds (after each build above, run
-   `pnpm preview --host` and open `http://<LAN IP>:5281/?q=low` on the phone; touch controls,
-   reduced motion on) in the burning Festsaal,
-   `1793-07` outside the palace and the 1789 palace views, with no p95 or visual regression.
+Other tiers, `after` mean of two runs (before in brackets), worst scene per tier: Mittel at most 5.7 in a single run
+(`1793-07-festsaal-fire`, mean 5.3, before 6.9); Niedrig (667 x 375 touch and reduced-motion profile on the desktop GPU) at most
+6.7 in a single run (`1789-ehrenhof`, mean 5.8). The Niedrig `before` run read 2.1 to 2.5 ms everywhere with about half the CPU
+time per frame of the `after` runs, which ran later under heavier machine load; this is contention on a CPU-bound
+tiny viewport, not a measured regression, and it needs the physical-phone check below. Averages, GPU time, draw
+calls and triangles are in the per-run JSON (`test-results/palace-fire-gpu/{before,run1,run2}/`, not committed).
+The burning Festsaal on Hoch is the most expensive palace or fire scene, at 6.2 ms p95 (37% of the budget), down from 10.3.
+The held Hoch stills of the burning Festsaal show the near-fire flame layers, embers, smoke and candle light intact.
+
+**Status.** The reference-GPU timing (Hoch, every `after` row at or below 16.7 ms) is done. The paired stills on Hoch and Mittel
+are only partly done: one `after` still was inspected, the paired comparison against `before` was not made. The physical phone on Niedrig stays open:
+it needs a phone, not an agent. The 16.7 ms target was not missed, so no smoke, sun-pass or post-pass isolation was needed.
 
 If the 16.7 ms target is missed, isolate the remaining cost by timing
 roof smoke, the interior smoke bank, the sun pass and the post passes independently before

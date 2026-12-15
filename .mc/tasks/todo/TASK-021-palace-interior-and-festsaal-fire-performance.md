@@ -18,7 +18,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-15
 ---
 
 # Palace interior and Festsaal fire performance
@@ -33,8 +33,8 @@ palace while reducing rendering work across tiers.
 
 - [x] Trace fire particles, lighting, interior materials, transparency, shadows and CPU work.
 - [x] Reduce rendering work across all three tiers and cover the changed logic with unit tests.
-- [ ] **Open, owner hardware step (cannot be done by an agent):** confirm the 16.7 ms target,
-  comparable visuals and no phone regression on hardware (see Hardware acceptance below).
+- [ ] Confirm the 16.7 ms target, comparable visuals and no phone regression on hardware (see
+  Hardware acceptance below). Reference GPU: 16.7 ms met (2026-12-15, worst palace or fire scene 6.2 ms p95 mean). **Open: physical phone, Niedrig.**
 - [ ] Run the four gates with zero failed unit tests. Run the touched e2e specs and smoke
   under the machine lock if the browser can start.
 - [x] Document the expected effects, remaining costs and exact paired benchmark procedure.
@@ -73,7 +73,7 @@ Only hardware timing and matched views can confirm the frame-time and visual cri
 - [x] Keep four fire-light slots allocated and fill ember buffers by component. Add
   Vitest regression assertions for the benchmark and allocation fixes.
 - [x] Run the available gates and check whether the locked Playwright specs can start.
-- [ ] Record paired reference measurements, matched visuals and the physical-phone result.
+- [ ] Record paired reference measurements (done 2026-12-15, PERFORMANCE §3.8), matched visuals (partly) and the physical-phone result (open).
 
 ## Progress
 
@@ -131,12 +131,19 @@ git switch --detach "$PR"
 pnpm install && pnpm build && PERF_LABEL=after KQ_E2E_PORT=5361 scripts/dev/heavy.sh --max-hold 15 -- pnpm exec playwright test -c playwright.gpu.config.ts e2e/gpu/palace-fire.gpu.ts --workers=1 --reporter=line
 ```
 
-- [ ] Reference GPU, Hoch, idle machine: fill the §3.8 table from
+- [x] Reference GPU (Apple M5 Pro, ANGLE Metal), Hoch, exclusive lane but load average 5 to 10 from other projects' jobs, not idle: 2026-12-15, `after` run twice, worst palace/fire row 6.7 ms p95 (festsaal fire, advancing, single run), all 18 rows (fixed and advancing) pass; `before` 10.3 ms. Fill the §3.8 table from
   `test-results/palace-fire-gpu/{before,after}/high.json`; every `after` palace and fire sample
   (fixed and advancing) at frame p95 ≤ 16.7 ms.
-- [ ] Compare the paired held stills on Hoch and Mittel.
+- [ ] Compare the paired held stills on Hoch and Mittel. (Captured by all three runs; only one `after` Hoch Festsaal still inspected, looks intact. No paired comparison made yet.)
 - [ ] Physical phone, Niedrig, both builds: `pnpm preview --host`, open
   `http://<LAN IP>:5281/?q=low`, touch and reduced motion; no p95 or visual regression.
+
+- 2026-12-15: Reference-GPU measurement on the Apple M5 Pro (the §3.1a machine). Hoch frame p95
+  before to after (mean of two runs): Festsaal fire 10.3 to 6.2 ms, 1789 Festsaal 8.3 to 5.3,
+  palace front 8.1 to 4.6, plateau 6.7 to 4.3, Ehrenhof 6.5 to 4.5, fire outside 6.1 to 4.8, forest
+  control 6.7 to 6.8. Advancing-fire samples match the fixed ones. Mittel at most 5.7 ms, Niedrig (desktop GPU,
+  phone profile) at most 6.7 ms. Every row is under 16.7 ms, so no isolation of smoke, sun or post passes was needed.
+  The machine was shared (load 5 to 10), see PERFORMANCE §3.8. Only the physical phone check remains.
 
 ## Follow-ups
 

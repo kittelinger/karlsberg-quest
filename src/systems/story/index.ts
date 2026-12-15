@@ -331,6 +331,8 @@ class StoryRuntime {
   /** The card slot's echo hold: released at the credit, even while early-credited captions play on. */
   private echoCards = false;
   private caughtBusy = false;
+  /** Pending timer of the bark clip warm-up. */
+  private barkWarm: ReturnType<typeof setTimeout> | 0 = 0;
   /** Story toasts held back until the action calms down. */
   private calmToasts: { text: string; ms?: number; valid?: () => boolean }[] = [];
   private mostStonesShown = 0;
@@ -747,6 +749,24 @@ class StoryRuntime {
   // lifecycle
   // ------------------------------------------------------------------------------------------
 
+  /**
+   * Fetch and decode the ambient bark clips in the background after a game starts (about 50 clips,
+   * under 1 MB), a few at a time so the load queue never drops them and no frame is held: a bark
+   * has no beat to warm it, so its first play murmured (rehearsal 2).
+   */
+  private warmBarks(): void {
+    if (!this.clips || this.barkWarm) return;
+    const ids = [...this.ctx.content.dialogue.keys()].filter(isBarkLine);
+    const CHUNK = 6;
+    const step = (at: number): void => {
+      this.barkWarm = setTimeout(() => {
+        this.clips?.preload(ids.slice(at, at + CHUNK).map((id) => ({ id })));
+        if (at + CHUNK < ids.length) step(at + CHUNK);
+      }, 3000);
+    };
+    if (ids.length) step(0);
+  }
+
   private onStart(resumed: boolean): void {
     if (!resumed) {
       this.mostStonesShown = 0;
@@ -755,6 +775,7 @@ class StoryRuntime {
     this.cancelScheduled();
     this.presenter.clear();
     this.started = true;
+    this.warmBarks();
     const params = this.ctx.params;
     if (this.pendingName !== null) {
       const name = this.pendingName;
@@ -2711,6 +2732,8 @@ class StoryRuntime {
   }
 
   dispose(): void {
+    clearTimeout(this.barkWarm);
+    this.barkWarm = 0;
     delete this.ctx.storySpeech;
     delete this.ctx.storyTalkNpc;
     if (this.anchorPromptKey) this.ctx.ui.hud.prompt(null, undefined, 'shift-anchor');

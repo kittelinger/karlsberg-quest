@@ -12,8 +12,8 @@
 import type { AudioManager } from '../../../audio/audio';
 import { type LineTexts, type VoiceFormat, type VoiceManifest, type VoiceManifestEntry, Lru, clipCandidates, clipSeconds, clipUrl, entryKey, lookupClip, manifestUrl, opusPlayable, parseVoiceManifest } from './voiceManifest';
 
-/** Decoded clips kept (≈ 1 MB per 5 s of mono speech). */
-const CACHE_MAX = 16;
+/** Decoded clips kept (≈ 1 MB per 5 s of mono speech): a beat's lines plus the warmed ambient barks. */
+const CACHE_MAX = 40;
 /** Parallel fetch + decode jobs. */
 const CONCURRENCY = 3;
 /** Overflow drops the oldest background preloads (an old beat's lines). */

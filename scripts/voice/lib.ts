@@ -100,7 +100,7 @@ export function prepareTtsText(text: string): string | null {
 // ---------------------------------------------------------------------------------------------
 // Collecting lines from content
 
-export type LineSource = 'pack' | 'story' | 'quest';
+export type LineSource = 'pack' | 'story' | 'quest' | 'code';
 
 export interface VoiceLine {
   id: string;
@@ -199,6 +199,24 @@ function* sayActions(x: unknown): Generator<SayAction> {
  * `quest.<questId>.<field>.<n>` (0-based), to be matched by textHash at playback.
  */
 export function collectLines(content: ContentSet): VoiceLine[] {
+  const lines = collectContentLines(content);
+  let order = lines.length;
+  // Only in a content set that has the quest the line belongs to (fixtures without it get no code lines).
+  const quests = new Set(content.quests.flatMap((q) => (q.data.quests ?? []).map((x) => x.id)));
+  for (const { quest, ...c } of CODE_LINES)
+    if (quests.has(quest) && !lines.some((l) => l.id === c.id)) lines.push({ ...c, chapter: 'k1', beats: [], source: 'code', file: 'src/systems/combat/strings.ts', quest, order: order++ });
+  return lines;
+}
+
+/**
+ * Lines spoken from code, not from content files (they have no story or pack row). The text must equal
+ * the game's live string; tests/voice-pipeline.test.ts compares it with `bossOpeningLesson('schuldbuch', false)`.
+ */
+export const CODE_LINES: readonly { id: string; speaker: string; text: string; quest: string }[] = [
+  { id: 'laub.combat.bossOpening.q.k1.lohn.buch', speaker: 'laub', quest: 'q.k1.lohn', text: 'Bannlicht öffnet das Siegel. Oder schlagen Sie nach seinem Hieb zu.' },
+];
+
+function collectContentLines(content: ContentSet): VoiceLine[] {
   const out = new Map<string, VoiceLine>();
   const packLine = new Map<string, { line: PackLine; pack: string }>();
   for (const p of content.packs) for (const l of p.dialogue ?? []) if (!packLine.has(l.id)) packLine.set(l.id, { line: l, pack: p.pack });

@@ -30,6 +30,7 @@ import {
   type VoicesConfig,
 } from '../scripts/voice/lib.ts';
 import { audioUrl, elevenLabsProvider, fillParams, hfSpaceProvider, isHfHost, type GradioConnect } from '../scripts/voice/providers.ts';
+import { bossOpeningLesson } from '../src/systems/combat/strings.ts';
 import priority from '../scripts/voice/priority.json';
 import speechJson from '../scripts/voice/speech.json';
 import voicesJson from '../scripts/voice/voices.json';
@@ -177,6 +178,12 @@ describe('real content', () => {
       expect(byId.get(id)?.speaker).toBe('laub');
     }
     expect([...byId.keys()].some((id) => id.startsWith('test.'))).toBe(false);
+  });
+  it('the code-spoken boss opening lesson carries the live text', () => {
+    const line = byId.get('laub.combat.bossOpening.q.k1.lohn.buch');
+    expect(line?.source).toBe('code');
+    expect(line?.speaker).toBe('laub');
+    expect(line?.text).toBe(bossOpeningLesson('schuldbuch', false));
   });
   it('the committed priority starts with Laub’s tour lines at the Quelle', () => {
     const sel = selectLines(lines, priority as PriorityConfig);

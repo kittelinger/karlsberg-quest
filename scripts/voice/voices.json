@@ -50,6 +50,9 @@
       "params": {
         "max_tokens": 1000
       },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
       "name": "MOSS casting marlene-de-s205",
       "note": "picked 2026-11-20 by criteria, owner may override",
       "model": null

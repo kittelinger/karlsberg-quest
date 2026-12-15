@@ -320,13 +320,13 @@ and the next key press.
 
 ## Rehearsal 2 follow-ups (15 Dec, automated, not fixed before the freeze)
 
-- [ ] Bark lines are not in a beat's preload list, so the first play of a bark murmurs and the repeat
+- [x] (fixed, 16 Dec: `fix/demo-hitches`: all 53 bark clips, 0.84 MB, are warmed in chunks of 6 every 3 s after game start) Bark lines are not in a beat's preload list, so the first play of a bark murmurs and the repeat
   has the clip (`hanne.bark.03` near Hanne at the Bauplatz). Warm the barks of the chapter's speakers
   at chapter start, or accept the murmur for ambient lines.
-- [ ] Bleiche, direct approach: the „E Rock nehmen“ prompt shows only inside about 1.4 m of the
+- [x] (fixed, 16 Dec: pickup reach 1.4 m -> 2.2 m, prompt live at 2.0 m; the Tipp toast stays at 60 s) Bleiche, direct approach: the „E Rock nehmen“ prompt shows only inside about 1.4 m of the
   marker; at 2 m the marker reads „2 m“ with no prompt until the Tipp toast (~70 s). Consider
   a nudge or a larger reach when Liese does not see the visitor.
-- [ ] Hitches on the M5 Pro that a weaker laptop will make longer: 517 ms at the Q return to 1789,
+- [x] (partly fixed, 16 Dec: the Wegweiser route search no longer runs during or 2 s after a shift; Q return to 1789 517-567 ms -> 150 ms, see the PR) Hitches on the M5 Pro that a weaker laptop will make longer: 517 ms at the Q return to 1789,
   183–267 ms at the Rock pick-up and two other transitions (`C-log.jsonl`, 43 frames over 33 ms in
   576 s, none during fights). Measure on the demo laptop.
 - [ ] `[nan-watch]` logs once on the first arrival at the Ehrenhof: a mesh with `maxScale` 5000 at the

@@ -186,6 +186,22 @@ it('warms the next beat\'s clips when a beat opens, so its first line is not mur
   expect(asked).toEqual(expect.arrayContaining(next));
 });
 
+it('warms the ambient bark clips in small chunks after a game starts', async () => {
+  const { events, preload, content } = await setupStoryVoice();
+  for (let i = 1; i <= 8; i++) content.dialogue.set(`hanne.bark.0${i}`, { id: `hanne.bark.0${i}`, speaker: 'hanne', text_de: 'x', trigger: { event: 'bark:npc-near' } } as never);
+  content.dialogue.set('jost.k1.01', { id: 'jost.k1.01', speaker: 'jost', text_de: 'y', trigger: { event: 'story:beat' } } as never);
+  preload.mockClear();
+  events.emit('game:start', { resumed: false });
+  expect(preload).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(3100);
+  const first = preload.mock.calls.flatMap(([l]) => l.map((x) => x.id));
+  expect(first).toHaveLength(6);
+  vi.advanceTimersByTime(3100);
+  const all = preload.mock.calls.flatMap(([l]) => l.map((x) => x.id));
+  expect(all).toHaveLength(8);
+  expect(all.every((id) => id?.includes('.bark.'))).toBe(true);
+});
+
 it('can replay a recording immediately on an explicit voice audition', async () => {
   const { hooks, take, dialogue } = await setupStoryVoice();
   const text = 'Willkommen an der Quelle.';

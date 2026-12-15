@@ -46,6 +46,9 @@ import { Trail } from './trail';
 import { registerEraMaterials } from '../fx/shift/prewarm';
 import { type PoiVisual, type TripodVisual, animatePoi, animateTripod, buildCache, buildLetter, buildShrine, buildTripod, cacheLidStep, disposeGroup, setCacheOpen } from './visuals';
 
+/** Minimum seconds between two Wegweiser route searches. */
+const TRAIL_PLAN_GAP = 0.6;
+
 export interface TravelSlice {
   /** Points walked up to. */
   activated: string[];
@@ -206,6 +209,10 @@ class Travel {
   private bestD = Infinity;
   private stuckT = 0;
   private trailCheckT = 0;
+  /** Game time before which the Wegweiser does not plan (the era shift's landing stays smooth). */
+  private trailHoldUntil = 0;
+  /** Game time of the last route search (they are spaced: one search is 50–400 ms in 1789). */
+  private trailPlannedAt = -Infinity;
   /** The straight line to the goal runs into a wall within 30 m (checked once a second). */
   private wayBlocked = false;
   /** Bearing of the compass "Weg" marker, null when hidden. */
@@ -909,6 +916,9 @@ class Travel {
 
   private updateTrail(dt: number): void {
     const ctx = this.ctx;
+    // not while an era shift plays or lands: the route search over the new era's walls costs
+    // 100–500 ms, and the shift is the moment a hitch shows (rehearsal 2)
+    if (this.journeyLocks.has('shift') || this.time < this.trailHoldUntil) return;
     // The quest marker has already resolved the next reachable corner/door. Following the raw
     // story goal here could point at the coat during Liese's favour or through the palace facade.
     const goal = this.currentGoal();
@@ -963,7 +973,10 @@ class Travel {
     const pts = this.trail.points;
     const moved = pts.length > 0 && Math.hypot(pts[0]![0] - p.x, pts[0]![1] - p.z) > 6;
     if (want || (pts.length && ((this.trail.visibleFor > 0 && moved) || (this.wayBlocked && offPath(pts, p.x, p.z).d > 5)))) {
-      this.trail.setPath(this.routeTo(goal.x, goal.z));
+      if (this.time - this.trailPlannedAt >= TRAIL_PLAN_GAP) {
+        this.trailPlannedAt = this.time;
+        this.trail.setPath(this.routeTo(goal.x, goal.z));
+      } else if (want) this.trailFor = ''; // too soon after the last search: ask again next frame
     }
     this.setWayMarker(this.wayBlocked ? this.nextTurn() : null);
   }
@@ -1143,6 +1156,7 @@ class Travel {
     };
     ev.on('shift:done', () => {
       this.journeyLocks.delete('shift');
+      this.trailHoldUntil = this.time + 2;
       quietAfterReturn();
     });
     ev.on('shift:cancel', () => this.journeyLocks.delete('shift'));

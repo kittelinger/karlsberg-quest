@@ -382,3 +382,15 @@ The smallest pair in the cast is now Gärtner to Mannlich (2.60). Leave-one-out 
 Liese 100 %, Hanne 92.5 %, all others 95 to 100 %. Four lines were re-rolled (peak above −0.5 dBFS after encoding or
 a real mis-hearing); the remaining WER flags are digits and compound spellings in the ASR transcript.
 Liese now speaks lower than before: the laundress and the kitchen-yard „Frau“ keep one voice, as before.
+
+### Demo path and clip audit (2026-12-15)
+
+- The nine tour lines `solld.t.kastanie12`, `solld.t.walk.*`, `jostd.t.walk.*` and `mats.t.walk.*` are voiced (WER 0.00,
+  −17.5 to −18.0 LUFS). The collector already saw them: they live in `tour.pack.json` and the tour story, so the
+  gap was never generated, not missed. `tests/voice-demo-path.test.ts` now fails when a line of the tour, k1 or a
+  `*.t.*` id spoken by a cast voice has no clip (exceptions: Mannlich's quotations, the `*.fest` spotlights).
+- Audit of every clip (not `player.*`) for the short-clip loudness bug: only `peter.k4.05` (378 ms) was under the
+  400 ms R128 gate and it was fixed before. A decoded-peak scan found six clips above −0.45 dBFS
+  (`jost.k4.02` +0.14, `.06`, `.08`, `echo.k2.warnung.05`, `echo.k4.laub_1840.07`, `quest.q.k4.stellen.progress.0`).
+  The Opus peak guard now lowers the encode by 0.2 dB steps until the decoded peak is −0.5 dBFS or lower; the six
+  were re-encoded from their raw take (peaks −0.6 to −1.2 dBFS, −18.8 to −19.3 LUFS).

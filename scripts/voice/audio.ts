@@ -142,7 +142,13 @@ export function processClip(input: string, opusOut: string, aacOut: string, o: C
     const enc = encodeArgs(normed, opusOut, aacOut);
     execFileSync(FFMPEG, enc.opus);
     // the make-up only if it stays clean: a decoded peak near 0 dBFS would clip in integer decoders
-    if (samplePeakDb(opusOut) > OPUS_MAX_PEAK_DB) execFileSync(FFMPEG, encodeArgs(normed, opusOut, aacOut, 0).opus);
+    if (samplePeakDb(opusOut) > OPUS_MAX_PEAK_DB) {
+      execFileSync(FFMPEG, encodeArgs(normed, opusOut, aacOut, 0).opus);
+      // codec overshoot can still leave the decoded peak above the ceiling (+0.1 dBFS seen): take that off
+      // the Opus encode, 0.2 dB at a time (a fraction of a dB, inaudible)
+      for (let g = -0.4, peak = samplePeakDb(opusOut); peak > OPUS_MAX_PEAK_DB && g >= -2; g -= 0.2, peak = samplePeakDb(opusOut))
+        execFileSync(FFMPEG, encodeArgs(normed, opusOut, aacOut, g).opus);
+    }
     execFileSync(FFMPEG, enc.aac);
   } finally {
     for (const f of [trimmed, limited, normed]) if (existsSync(f)) unlinkSync(f);

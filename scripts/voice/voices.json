@@ -182,9 +182,9 @@
     "soll": {
       "provider": "moss",
       "reference": "soll-ref.wav",
-      "seed": 7201,
+      "seed": 9104,
       "language": "German",
-      "$designInstruction": "Ein Kanzlist Mitte vierzig. Etwas hohe, schmale Stimme, rasche höfliche Sätze in deutlichem Deutsch. Vor einer Summe hält er kurz inne, als rechne er nach. Er meint jede Unterscheidung ernst. Bei den Namen der Arbeiter wird er leise.",
+      "$designInstruction": "Ein Kanzlist Mitte vierzig, ein Mann. Ein schmaler, leicht nasaler Tenor, unverkennbar männlich und eher in mittlerer Lage als hoch. Rasche höfliche Sätze in deutlichem Deutsch. Vor einer Summe hält er kurz inne, als rechne er nach. Er meint jede Unterscheidung ernst. Bei den Namen der Arbeiter wird er leise.",
       "scaleMaxTokensToText": true,
       "params": {
         "max_tokens": 1000
@@ -192,12 +192,14 @@
       "postprocess": {
         "maxPauseSec": 0.45
       },
-      "name": "MOSS casting soll-s7201",
-      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-soll-s7201 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "name": "MOSS casting soll-s9104",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014c-soll-s9104 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Replaces seed 7201: its MFCC distance to Liese (1.63), the epilogue voice (2.13) and Hanne (2.14) was the smallest in the cast.",
       "model": null,
       "lineSeeds": {
-        "soll.k1.07": 7211,
-        "quest.q.k4.baumagazin.offer.0": 7221
+        "soll.k1.04": 5301,
+        "soll.k1.05": 5302,
+        "quest.q.k4.pacht.turnin_lines.0": 5303,
+        "quest.q.k4.baumagazin.offer.0": 5304
       }
     },
     "hanne": {
@@ -269,9 +271,9 @@
     "liese": {
       "provider": "moss",
       "reference": "liese-ref.wav",
-      "seed": 7601,
+      "seed": 9202,
       "language": "German",
-      "$designInstruction": "Eine erwachsene Frau an der Wäscheleine eines Hofes in der Pfalz um 1789. Warme, praktische Stimme in mittlerer Lage. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Takt ihrer Arbeit trägt den Satz, der Scherz kommt beiläufig.",
+      "$designInstruction": "Eine Wäscherin um die fünfzig an der Leine eines Hofes in der Pfalz um 1789. Tiefe, leicht raue, warme Altstimme, handfest und trocken, ein wenig langsamer als im Alltag. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Scherz kommt beiläufig.",
       "scaleMaxTokensToText": true,
       "params": {
         "max_tokens": 1000
@@ -279,20 +281,16 @@
       "postprocess": {
         "maxPauseSec": 0.45
       },
-      "name": "MOSS casting liese-s7601",
-      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-liese-s7601 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'liese' for: liese, frau.",
-      "model": null,
-      "lineSeeds": {
-        "liese.k1.bye": 7611,
-        "liese.k1.02": 7622
-      }
+      "name": "MOSS casting liese-s9202",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014c-liese-s9202 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Replaces seed 7601 (same F0 as the epilogue voice, MFCC distance 2.61). Shared group voice 'liese' for: liese, frau.",
+      "model": null
     },
     "frau": {
       "provider": "moss",
       "reference": "liese-ref.wav",
-      "seed": 7601,
+      "seed": 9202,
       "language": "German",
-      "$designInstruction": "Eine erwachsene Frau an der Wäscheleine eines Hofes in der Pfalz um 1789. Warme, praktische Stimme in mittlerer Lage. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Takt ihrer Arbeit trägt den Satz, der Scherz kommt beiläufig.",
+      "$designInstruction": "Eine Wäscherin um die fünfzig an der Leine eines Hofes in der Pfalz um 1789. Tiefe, leicht raue, warme Altstimme, handfest und trocken, ein wenig langsamer als im Alltag. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Scherz kommt beiläufig.",
       "scaleMaxTokensToText": true,
       "params": {
         "max_tokens": 1000
@@ -300,8 +298,8 @@
       "postprocess": {
         "maxPauseSec": 0.45
       },
-      "name": "MOSS casting liese-s7601",
-      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-liese-s7601 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'liese' for: liese, frau.",
+      "name": "MOSS casting liese-s9202",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014c-liese-s9202 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Replaces seed 7601 (same F0 as the epilogue voice, MFCC distance 2.61). Shared group voice 'liese' for: liese, frau.",
       "model": null
     },
     "epilog": {

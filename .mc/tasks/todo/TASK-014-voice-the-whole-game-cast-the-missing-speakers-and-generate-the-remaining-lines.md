@@ -367,3 +367,18 @@ one-word bark as −70 LUFS and the processing gave it the +30 dB maximum gain (
 Still murmur: the Mannlich quotations, `esebeck`, `landremont`, `herzog`, `soll.k3.05`, `marlene.k4.ruf`,
 the spotlight `*.fest` lines, `jost.end.keep`, and the tour walk lines of `solld`, `jostd` and `mats`.
 Soll and Liese are re-cast in the next change (their pair distances are measured there).
+
+### Soll and Liese re-cast (measured 2026-12-15 on production clips)
+
+Before: Soll to Liese 1.63 (the smallest pair in the cast), Soll to Hanne 2.14, Soll to the epilogue voice 2.10,
+Liese to the epilogue voice 2.61, all well under the between-voice median of 4.16 (10th percentile 3.07); Liese was
+confused with Peter in 18 % of clips. Cause: Soll (158 Hz) and Liese (173 Hz) sat in the women's F0 range with Hanne
+(152 Hz) and the epilogue voice (174 Hz). Soll and Liese were re-cast (`kq014c-soll-s9104`, 172 Hz; `kq014c-liese-s9202`,
+122 Hz, WER 0.00 both as candidates) and all 64 Soll, Liese and Frau lines were re-recorded.
+
+After (z-scored MFCC 1 to 12 centroid distance, 40 clips per speaker): Soll to Hanne 3.31, Soll to Liese 3.09,
+Soll to the epilogue voice 3.31, Liese to the epilogue voice 3.50, Liese to Peter 3.04, Liese to Hanne 3.76.
+The smallest pair in the cast is now Gärtner to Mannlich (2.60). Leave-one-out clip classification: Soll 97.5 %,
+Liese 100 %, Hanne 92.5 %, all others 95 to 100 %. Four lines were re-rolled (peak above −0.5 dBFS after encoding or
+a real mis-hearing); the remaining WER flags are digits and compound spellings in the ASR transcript.
+Liese now speaks lower than before: the laundress and the kitchen-yard „Frau“ keep one voice, as before.

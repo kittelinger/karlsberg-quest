@@ -356,3 +356,14 @@ The credit spotlight lines of the modern doubles (`*.fest`) stay murmur, see the
 ASR cannot judge `peter.k4.05` („Hü.“) and `echo.k3.fackel.03` („Ça ira!“), and a spoken-form override must keep
 the subtitle's letters. They are accepted as takes if the duration (0.3 to 3 s) and loudness are sane and the take is
 not noise, a tail or a repeat. This is a documented exception to the WER rule, nothing else.
+
+Result: 24 lines voiced in this round (`jost.k4.01` to `09`, `pikeur` quest lines, `stimme`, the five doubles' „nach“ and
+museum lines, `echo.k2.warnung.01` and `.05`, `peter.k4.05`, `echo.k3.fackel.03`); ASR WER 0.00 to 0.14 (the 0.14 are
+spellings such as „Matthes“ → „Mattes“); `jost.k4.*` lines run 10 to 18 cps and every pause is capped at 0.45 s.
+`peter.k4.05` („Hü.“, 0.38 s) and `echo.k3.fackel.03` („Ça ira!“, 1.9 s, ASR hears „Sa'ira“) are the documented
+ASR exceptions: duration, peak (−5.5 and −2.5 dBFS) and the absence of tails were checked, nothing else can be.
+`scripts/voice/audio.ts` `measureR128` now measures a clip shorter than 400 ms as a repeat: R128 reads such a
+one-word bark as −70 LUFS and the processing gave it the +30 dB maximum gain (the first „Hü.“ take peaked at +2.8 dBFS).
+Still murmur: the Mannlich quotations, `esebeck`, `landremont`, `herzog`, `soll.k3.05`, `marlene.k4.ruf`,
+the spotlight `*.fest` lines, `jost.end.keep`, and the tour walk lines of `solld`, `jostd` and `mats`.
+Soll and Liese are re-cast in the next change (their pair distances are measured there).

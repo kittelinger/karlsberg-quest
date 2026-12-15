@@ -65,9 +65,15 @@ export function ffmpegAvailable(): boolean {
  * clips are checked with. (loudnorm's own measurement reads 0.5–0.7 LU low on short clips, so a
  * loudnorm pass aimed at −18 landed at −17.4 by ebur128.) */
 export function measureR128(file: string): { i: number; tp: number } {
-  const r = spawnSync(FFMPEG, ['-hide_banner', '-nostats', '-nostdin', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
+  const run = (input: string[]) => spawnSync(FFMPEG, ['-hide_banner', '-nostats', '-nostdin', ...input, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
+  const r = run(['-i', file]);
   if (r.status !== 0) throw new Error(`ebur128 measure failed: ${r.stderr.slice(-400)}`);
-  return parseR128(r.stderr);
+  const m = parseR128(r.stderr);
+  // R128 gates on 400 ms blocks: a one-word bark shorter than that reads as −70 LUFS and would get the +30 dB
+  // maximum gain. Measure it again as a repeat (same loudness, enough blocks).
+  if (m.i > -60) return m;
+  const again = run(['-stream_loop', '9', '-i', file]);
+  return again.status === 0 ? { i: parseR128(again.stderr).i, tp: m.tp } : m;
 }
 
 /** The summary block of ffmpeg `ebur128` (last `I:` and `Peak:` lines). */

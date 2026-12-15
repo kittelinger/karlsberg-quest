@@ -261,7 +261,10 @@
       },
       "name": "MOSS casting peter-s7502",
       "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-peter-s7502 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
-      "model": null
+      "model": null,
+      "lineSeeds": {
+        "peter.k4.05": 7511
+      }
     },
     "liese": {
       "provider": "moss",
@@ -452,7 +455,10 @@
       },
       "name": "MOSS casting wachen-s7801",
       "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
-      "model": null
+      "model": null,
+      "lineSeeds": {
+        "echo.k3.fackel.03": 7811
+      }
     },
     "fuhrmann2": {
       "provider": "moss",

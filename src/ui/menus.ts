@@ -129,7 +129,7 @@ export function voiceLicencesSummary(voices: readonly VoiceCredit[]): string {
   const summaries: string[] = [];
   const synthetic = voices.filter((voice) => voice.outputLicence === 'CC0-1.0');
   if (synthetic.length) {
-    const names = synthetic.map((voice) => voice.name);
+    const names = [...new Set(synthetic.map((voice) => voice.name))];
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${t('licences.voices.and')} ${names.at(-1)}` : names[0]!;
     const tools = [...new Set(synthetic.map((voice) => `${voice.tool.replace(/\s*\(.*\)$/, '')} (${voice.toolLicence})`))].join(', ');
     summaries.push(t('licences.voices.summary', { names: list, tools }));

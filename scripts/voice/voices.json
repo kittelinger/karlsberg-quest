@@ -134,6 +134,517 @@
       "name": "MOSS tour casting mats",
       "note": "tour cast 2026-11-22: synthetic MOSS voice designed from this instruction (no reference, no real person); the reference is the design candidate picked by the tour casting rank (design seeds 3401-3402), owner may override. seed = line seed. Until mats-ref.wav exists the speaker is skipped (missing reference).",
       "model": null
+    },
+    "jost": {
+      "provider": "moss",
+      "reference": "jost-ref.wav",
+      "seed": 7102,
+      "language": "German",
+      "$designInstruction": "Ein dreizehnjähriger Hundejunge am Hof. Helles, bewegliches Deutsch, schnell und frech. Er duzt sein Gegenüber. Wenn ein Hund horcht, wird seine Stimme auf einmal klein und genau. Die Bilder fallen ihm beim Sprechen ein.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting jost-s7102",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-jost-s7102 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'jost' for: jost, junge.",
+      "model": null,
+      "lineSeeds": {
+        "jost.k1.09": 7111
+      }
+    },
+    "junge": {
+      "provider": "moss",
+      "reference": "jost-ref.wav",
+      "seed": 7102,
+      "language": "German",
+      "$designInstruction": "Ein dreizehnjähriger Hundejunge am Hof. Helles, bewegliches Deutsch, schnell und frech. Er duzt sein Gegenüber. Wenn ein Hund horcht, wird seine Stimme auf einmal klein und genau. Die Bilder fallen ihm beim Sprechen ein.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting jost-s7102",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-jost-s7102 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'jost' for: jost, junge.",
+      "model": null
+    },
+    "soll": {
+      "provider": "moss",
+      "reference": "soll-ref.wav",
+      "seed": 7201,
+      "language": "German",
+      "$designInstruction": "Ein Kanzlist Mitte vierzig. Etwas hohe, schmale Stimme, rasche höfliche Sätze in deutlichem Deutsch. Vor einer Summe hält er kurz inne, als rechne er nach. Er meint jede Unterscheidung ernst. Bei den Namen der Arbeiter wird er leise.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting soll-s7201",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-soll-s7201 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "model": null,
+      "lineSeeds": {
+        "soll.k1.07": 7211,
+        "quest.q.k4.baumagazin.offer.0": 7221
+      }
+    },
+    "hanne": {
+      "provider": "moss",
+      "reference": "hanne-ref.wav",
+      "seed": 7301,
+      "language": "German",
+      "$designInstruction": "Eine Frau Mitte dreißig, die lange auf den Beinen war. Mitteltiefe, trockene, tragfähige Stimme. Kurze Sätze, ein Anflug von Pfalz in den Vokalen. Sie schaut ihrem Gegenüber gerade ins Gesicht und wartet nach dem letzten Wort auf Antwort.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting hanne-s7301",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-hanne-s7301 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "model": null,
+      "lineSeeds": {
+        "hanne.k1.04": 7311,
+        "hanne.k1.05": 7332,
+        "quest.q.k1.lohn.turnin_lines.1": 7313,
+        "hanne.bark.01": 7331,
+        "hanne.k2.03": 7333,
+        "hanne.k3.01": 7334,
+        "hanne.k3.02": 7335,
+        "quest.q.k3.jaguar.offer.0": 7336,
+        "quest.q.k3.nachmittag.progress.0": 7337,
+        "quest.q.k3.nachmittag.turnin_lines.0": 7338
+      }
+    },
+    "mannlich": {
+      "provider": "moss",
+      "reference": "mannlich-ref.wav",
+      "seed": 7401,
+      "language": "German",
+      "$designInstruction": "Eine frei erfundene deutsche Lesestimme für die Erinnerungen eines alten Malers und Baumeisters. Ruhig, etwas müde, helle Obertöne. Er sieht Einzelheiten noch vor sich. Lange Satzbögen bleiben verständlich, Zahlen und Maße bekommen ihre eigene Betonung.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting mannlich-s7401",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-mannlich-s7401 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "model": null
+    },
+    "peter": {
+      "provider": "moss",
+      "reference": "peter-ref.wav",
+      "seed": 7502,
+      "language": "German",
+      "$designInstruction": "Ein fünfzehnjähriger Fuhrmann, die Stimme noch jung und etwas rau. Wenig Worte, kurze Atemzüge wie bei der Arbeit. Der Trotz sitzt im letzten Wort. Wenn er vom Vater spricht, hält er den Blick auf dem Stein und spricht ganz schlicht.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting peter-s7502",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-peter-s7502 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "model": null,
+      "lineSeeds": {
+        "peter.k4.05": 7512
+      }
+    },
+    "liese": {
+      "provider": "moss",
+      "reference": "liese-ref.wav",
+      "seed": 7601,
+      "language": "German",
+      "$designInstruction": "Eine erwachsene Frau an der Wäscheleine eines Hofes in der Pfalz um 1789. Warme, praktische Stimme in mittlerer Lage. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Takt ihrer Arbeit trägt den Satz, der Scherz kommt beiläufig.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting liese-s7601",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-liese-s7601 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'liese' for: liese, frau.",
+      "model": null,
+      "lineSeeds": {
+        "liese.k1.bye": 7611,
+        "liese.k1.02": 7622
+      }
+    },
+    "frau": {
+      "provider": "moss",
+      "reference": "liese-ref.wav",
+      "seed": 7601,
+      "language": "German",
+      "$designInstruction": "Eine erwachsene Frau an der Wäscheleine eines Hofes in der Pfalz um 1789. Warme, praktische Stimme in mittlerer Lage. Zwischen zwei Handgriffen spricht sie einen Fremden mit Er an. Der Takt ihrer Arbeit trägt den Satz, der Scherz kommt beiläufig.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting liese-s7601",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-liese-s7601 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'liese' for: liese, frau.",
+      "model": null
+    },
+    "epilog": {
+      "provider": "moss",
+      "reference": "epilog-ref.wav",
+      "seed": 7701,
+      "language": "German",
+      "$designInstruction": "Eine erwachsene deutsche Leserin mit ruhiger, klarer Mittellage. Sie liest ihren eigenen Eintrag. Zwischen zwei Erinnerungen lässt sie einen Atemzug Platz. Die Sätze enden schlicht und hörbar. Wärme entsteht aus den Dingen, an die sie sich erinnert.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting epilog-s7701",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-epilog-s7701 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
+      "model": null
+    },
+    "wache": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "wache2": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "soldat": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "soldat2": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "gardist": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "gardist-tor": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "kommissaer": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "menge": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null,
+      "lineSeeds": {
+        "echo.k3.fackel.03": 7812
+      }
+    },
+    "fuhrmann2": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
+      "model": null
+    },
+    "diener": {
+      "provider": "moss",
+      "reference": "dienerschaft-ref.wav",
+      "seed": 7902,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Bediensteter auf einem deutschen Hof um 1789. Helle, unaufdringliche Mittellage. Er ist gewohnt, im Gehen eine Nachricht weiterzugeben. Vor der Herrschaft ist er genau und höflich, unter Kollegen knapp und trocken. Leise, aber gut verständlich.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting dienerschaft-s7902",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-dienerschaft-s7902 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'dienerschaft' for: diener, diener2, lakai, hoefling.",
+      "model": null,
+      "lineSeeds": {
+        "echo.k2.orangerie.03": 7911
+      }
+    },
+    "diener2": {
+      "provider": "moss",
+      "reference": "dienerschaft-ref.wav",
+      "seed": 7902,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Bediensteter auf einem deutschen Hof um 1789. Helle, unaufdringliche Mittellage. Er ist gewohnt, im Gehen eine Nachricht weiterzugeben. Vor der Herrschaft ist er genau und höflich, unter Kollegen knapp und trocken. Leise, aber gut verständlich.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting dienerschaft-s7902",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-dienerschaft-s7902 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'dienerschaft' for: diener, diener2, lakai, hoefling.",
+      "model": null
+    },
+    "lakai": {
+      "provider": "moss",
+      "reference": "dienerschaft-ref.wav",
+      "seed": 7902,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Bediensteter auf einem deutschen Hof um 1789. Helle, unaufdringliche Mittellage. Er ist gewohnt, im Gehen eine Nachricht weiterzugeben. Vor der Herrschaft ist er genau und höflich, unter Kollegen knapp und trocken. Leise, aber gut verständlich.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting dienerschaft-s7902",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-dienerschaft-s7902 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'dienerschaft' for: diener, diener2, lakai, hoefling.",
+      "model": null
+    },
+    "hoefling": {
+      "provider": "moss",
+      "reference": "dienerschaft-ref.wav",
+      "seed": 7902,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Bediensteter auf einem deutschen Hof um 1789. Helle, unaufdringliche Mittellage. Er ist gewohnt, im Gehen eine Nachricht weiterzugeben. Vor der Herrschaft ist er genau und höflich, unter Kollegen knapp und trocken. Leise, aber gut verständlich.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting dienerschaft-s7902",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-dienerschaft-s7902 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'dienerschaft' for: diener, diener2, lakai, hoefling.",
+      "model": null,
+      "lineSeeds": {
+        "echo.k3.galerie.04": 7912
+      }
+    },
+    "gaertner": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
+    },
+    "hofgaertner": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
+    },
+    "fuhrmann": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
+    },
+    "mann": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
+    },
+    "feuerwerker": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
+    },
+    "handwerker": {
+      "provider": "moss",
+      "reference": "gaertnerei-ref.wav",
+      "seed": 8002,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Gärtner am Hof in der Pfalz. Erdige, ruhige Mitteltiefe. Er prüft erst die Pflanze und redet dann. Anweisungen kommen kurz und mit dem Stolz eines Handwerkers. Unter vier Augen hat er einen trockenen Humor.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting gaertnerei-s8002",
+      "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
+      "model": null
     }
   },
   "$alternatives": {

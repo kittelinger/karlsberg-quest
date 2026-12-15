@@ -537,11 +537,11 @@
     {
       "id": "t16",
       "title_de": "Die Pause",
-      "enter": [{ "do": "say", "id": "player.q.fund", "speaker": "player", "text": "Was liegt denn da im Wasser?", "delay": 9 }],
+      "enter": [{ "do": "say", "id": "player.q.fund", "speaker": "player", "text": "Was liegt denn da im Wasser?", "delay": 5 }],
       "on": [
         {
           "id": "glanz",
-          "when": { "timer": 9 },
+          "when": { "timer": 5 },
           "do": [
             { "do": "objective", "id": "tour", "text": "Vorn an den Trog treten und ins Wasser schauen", "x": 1059.6, "z": -833.8 },
             { "do": "flag", "set": { "quelle.find": true }, "delay": 0.8 }

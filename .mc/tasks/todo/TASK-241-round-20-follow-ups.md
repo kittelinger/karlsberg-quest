@@ -17,7 +17,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
 # Round 20 follow-ups
@@ -27,15 +27,24 @@ updated: 2026-12-08
   fight. The hosted tour slice reported Der Hof at 618.7 s from its opening snapshot, including
   a 64.2 s deliberate straying exercise and two Continue checks at the spring. It teleports
   to the first marker, ends before combat, and cannot supply the other two timings.
+  Automated pass (15 Dec, rehearsal 2, keyboard 1440 × 900, M5 Pro; touch is not covered: the bot
+  drives keys): first voluntary movement 11.6 s after „Weiter“ on the name card (the prompt
+  „W A S D“ shows at ~6 s); 1789 handoff (`t19` starts) at 569.5 s from the start of the run, Der
+  Hof (`k1_0`) at 593.6 s; the first fight (`t19`) took 12 s. The touch half stays open.
 - [ ] Check the opening movement hint against the chapter card. Try moving during the card,
   moving before looking, and opening Pause or the map before approaching Gerold. Verify that
   looking, talking, the map and the journal are discoverable before they are needed. Check an
   early trot before the Felsenpfad hint and entering the deer stop already crouched or with the
   phone previously opened. Continue during the wind, deer briefing and spring instructions.
-- [ ] Time the stops where the group stands still. In the hosted tour slice the dog stop lasted
+- [x] Time the stops where the group stands still. In the hosted tour slice the dog stop lasted
   23.0 s and the spring station lasted 25.4 s, including dialogue. Check how much of each is dead
   time after the last useful line, and whether the deer stop offers a clear next action if
   the visitor leaves the lens closed. The deer timeout is part of the current optional photo flow.
+  Automated pass (15 Dec, rehearsal 2): the Weiher station `t13` took 38 s and the Quelle station
+  `t15` 29 s, each ending 1–2 s after the last spoken line (no dead time); the wind/dog stop `t8`
+  12 s; the deer stop `t10` 22 s with the lens opened and a missed frame („Nicht mittig“ card,
+  `T-031-photo-after.png`), the objective line „Ricke und Kitz am Hang fotografieren“ stays up
+  and the stop moved on by itself. `t16`'s dead wait was cut from 9 s to 5 s (TASK-246).
 - [ ] On a reference GPU, repeat the Ehrenhof ignition and vestibule walk at Normal quality.
   PR #212 measured Low and the vestibule during the review. Also follow the live Glutlinge marker
   from the outer approach and watch it update when the nearest Glutling goes around a corner.

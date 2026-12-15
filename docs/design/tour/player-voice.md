@@ -44,7 +44,7 @@ Context column: beat ids of the tour slice (`t1` … `t18`); after the slice end
 
 | id | Text | Context / trigger | Status |
 | --- | --- | --- | --- |
-| `player.q.fund` | „Was liegt denn da im Wasser?“ | t16 Die Pause, enter, delay 9 s | batch 1 queued |
+| `player.q.fund` | „Was liegt denn da im Wasser?“ | t16 Die Pause, enter, delay 5 s | batch 1 queued |
 | `player.q.laub` | „… Hat der Kompass gerade geredet?“ | t17 Die Bussole, after `laub.t.intro` | batch 1 queued (+ soft-start variant) |
 | `player.q.kalt` | „Eiskalt.“ | `quelle:touch`, hand in the trough, before the shift | new |
 | `player.q.wo` | „Wo sind die alle hin?“ | storyboard shot `t11-brunnenstube`, first arrival in summer 1789 (the group is gone) | new |

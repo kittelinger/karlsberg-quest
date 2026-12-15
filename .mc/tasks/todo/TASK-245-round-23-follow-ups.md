@@ -17,7 +17,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-15
 ---
 
 # Round 23 follow-ups
@@ -25,14 +25,26 @@ updated: 2026-12-09
 - [ ] Hand-play the tour and the first court quests on touch at 667 × 375 and keyboard at
   640 × 360 with two or three live quests. Check the lead row, dialogue footer, viewfinder
   shutter, and the Die Enge warning beside the vitals.
+  Automated pass (15 Dec, rehearsal 2): the tour start to the deer stop at 667 × 375 keyboard
+  (`T-*.png`) and with the touch UI (`TT-*.png`, keys drive the bot): lead row, dialogue card,
+  stick hint and the photo card at the group photo are clear of each other. Real touch input,
+  640 × 360 and Die Enge are not covered, so the item stays open.
 - [ ] Replay the deer stop upright, crouched, after a miss and a chestnut, and after the
   animals flee. Time the cues and verify the offset marker leaves both animals clear.
 - [ ] Time the fights with a first-time human player. Check the first Foliant lesson and the
   Küchenhof exit, the Rund count, the Schuldbuch opening, and Die Enge from both an initial
   approach and a retry. The marker bots measure pacing under repeatable controls.
+  Automated pass (15 Dec, rehearsal 2, keyboard bot, no Bannlicht): first fight `t19` 12 s; Foliant
+  tip at the Küchenhof, whole objective 44 s; Schuldbuch: Laub's brief at 485 s, knocked out
+  after 49 s, retry cleared in 17 s. Human timing stays open.
 - [ ] Hand-play the Bleiche with Liese watching, looking away and distracted. Try the favour
   path, then complete the actual Musterung at the Ehrenhofgitter. Decide whether the Bleiche
   teaches timing clearly enough when a visitor takes the easiest route.
+  Automated pass (15 Dec, rehearsal 2): walking straight to the marker took the Rock with one E
+  („Genommen“) in two runs; in a third, the bot stood 2 m from the marker for 80 s with no prompt
+  (the prompt only shows inside about 1.4 m, the Tipp toast came after ~70 s). Only the easiest
+  route was tried, not the favour or the Musterung timing by hand. Letter inspection at the
+  Ehrenhofgitter worked with L, then a held E (3 s): „Eingelassen“.
 
 One E press can intentionally take the Rock at the Bleiche. The clue requires
 `k1.rock.frei` in reach of the coat. A standing approach into Liese's watched part of
@@ -305,3 +317,23 @@ and the next key press.
 - [ ] At Hoch on a real GPU, watch the running pack in the February 1793 par force chase
   with and without the Pikeur. Check for black discs or bloom halos. The fixed-step unit
   test verifies finite breath-puff alpha at expiry, including two ticks between frames.
+
+## Rehearsal 2 follow-ups (15 Dec, automated, not fixed before the freeze)
+
+- [ ] Bark lines are not in a beat's preload list, so the first play of a bark murmurs and the repeat
+  has the clip (`hanne.bark.03` near Hanne at the Bauplatz). Warm the barks of the chapter's speakers
+  at chapter start, or accept the murmur for ambient lines.
+- [ ] Bleiche, direct approach: the „E Rock nehmen“ prompt shows only inside about 1.4 m of the
+  marker; at 2 m the marker reads „2 m“ with no prompt until the Tipp toast (~70 s). Consider
+  a nudge or a larger reach when Liese does not see the visitor.
+- [ ] Hitches on the M5 Pro that a weaker laptop will make longer: 517 ms at the Q return to 1789,
+  183–267 ms at the Rock pick-up and two other transitions (`C-log.jsonl`, 43 frames over 33 ms in
+  576 s, none during fights). Measure on the demo laptop.
+- [ ] `[nan-watch]` logs once on the first arrival at the Ehrenhof: a mesh with `maxScale` 5000 at the
+  camera position (a sky or fog dome). Debug-only (WebDriver / `?debug`), off in normal play.
+- [ ] `kq.perf()` frame statistics after `ctx.perf.resetClock()` still show 67 ms p95 and 24 fps in
+  sections where a `requestAnimationFrame` probe saw no frame over 33 ms (tour `t2`, K1 `k1_0b`):
+  the window is not cleared. Read frame times from an rAF probe until fixed.
+- [ ] Deer photo variants (crouched, after a miss, after a chestnut) and the touch controls are not
+  reachable by the keyboard bot; they stay hand checks.
+

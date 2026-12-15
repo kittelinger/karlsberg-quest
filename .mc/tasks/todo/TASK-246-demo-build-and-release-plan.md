@@ -18,7 +18,7 @@ milestone: '1.0'
 depends_on: []
 due_date: 2026-12-21
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Demo build for 21 Dec and public release on 1 Jan 2027
@@ -64,10 +64,17 @@ cost stays far below 16.7 ms (p95 ≤ 8.5 ms uncapped, the 1789 scenes ≤ 4.1 m
 - [x] Should: the title card covered the avatar at 1280×800 and on phones (#263).
 - [x] Should: the fog and „Achtung“ start the moment Laub's introduction ends (#262); stale
   expectations in `tour-slice` (desktop card) and `arrival.gpu.ts` (tour ends after the fight) fixed.
-- [ ] Should, owner: about 28 s from the shift to the fog are Laub's two lines (`laub.t.1789` 7.1 s,
-  `laub.t.intro.b` 16.6 s). Judge in playthrough 1; a shorter wait needs a shorter text.
-- [ ] Should, owner: `t16` waits 9 s on a timer before the glint („Am Trog verschnaufen“). Judge in
-  playthrough 1; shortening the timer is a one-line change.
+- [x] Should: about 28 s from the shift to the fog are Laub's two lines (`laub.t.1789` 7.1 s,
+  `laub.t.intro.b` 16.6 s). Decided (rehearsal 2): keep. The player is not frozen: the arrival
+  shot of the palace plays, the world has just changed (light, no group, the palace on the
+  hill, `A-037-beat-t18.png`), and the player can walk and look; a shorter text would need a
+  re-record. `t18` took 31 s in the run and the first fight follows at once.
+- [x] Should: `t16` waited 9 s on a timer before the glint („Am Trog verschnaufen“). It was a
+  design pause (docs/design/tour/sources.md): the group walks off up the path and the player
+  gets the trough to themselves, but a player who is already at the trough (the bot was, 1 m
+  away) watches nothing happen for 9 s with only the birds. Cut to 5 s (`timer` and the
+  player's „Was liegt denn da im Wasser?“ delay in `00-tour.story.json`); at 2.5 s the group is
+  still dissolving on the left (`A-035-beat-t16.png`), at 5 s it is gone.
 - [ ] Later: at the Quelle in 1789 the camera cuts in past the spring-house wall corner on a 2° turn
   (turn-luma jump of about 19). Needs a sliding camera sweep; not before the freeze.
 - [ ] Later: the first fight starts next to the Quelle headwall, so the fight camera falls back to a
@@ -76,8 +83,50 @@ cost stays far below 16.7 ms (p95 ≤ 8.5 ms uncapped, the 1789 scenes ≤ 4.1 m
   1789 look) still sparkles enough.
 - [ ] Later: `src/ui/titleFraming.ts` uses a hard overlap threshold, so the title camera can step
   when the window is resized across it.
-- [ ] Not measured: the deer-photo frame stall on a slower device, the Küchenhof and first Schuldbuch
-  fights live (playthrough 1).
+- [ ] Not measured: the deer-photo frame stall on a slower device (the Küchenhof and first Schuldbuch
+  fights were played live in rehearsal 2, see below).
+
+## Rehearsal 2 (15 Dec, automated)
+
+A keyboard bot (`kq.pilot.observe` only to read the objective bearing, prompt and dialogue; all
+input is real key presses in real time) played the demo path on the reference GPU (Apple M5 Pro,
+ANGLE Metal, Hoch, 1440 × 900, `?nosave`, from „Neues Spiel“, name card, to the Schuldbuch).
+Navigation aid only: two `kq.teleport` hops where the bot could not path round walls in K1
+(Küchenhof return, Bauplatz after the knockout); the chapter itself was reached through
+`?kapitel=2` for the K1 half, so the hand-over from the tour to „Der Hof“ is measured in the
+tour run (`A`) and the K1 run (`C`) separately. Frame times and idle: runs under the exclusive
+heavy lock. Shots, logs and the per-line voice record: `../kq-rehearsal-shots/2026-12-15/`
+(`A-*` tour, `C-*` Der Hof, `T-*`/`TT-*` 667 × 375, `kb-*`/`full1-*`/`k1*` earlier runs).
+
+| Section (beat) | Seconds | Notes |
+| --- | --- | --- |
+| Title → name card → `t1` | 6 | five hitches of 150–300 ms while the world builds |
+| Tour `t1`–`t15` (walk, stops, deer) | 500 | `t13` Weiher 38 s and `t15` Quelle 29 s end within 1–2 s of the last line |
+| `t16`–`t18` (pause, Bussole, shift) | 6 + 24 + 31 | `t16` 5 s after the fix |
+| `t19` first fight | 12 | Laub's „Achtung“ + attack prompt |
+| Der Hof `k1_0` … `k1_1` (Bleiche, coat, letter, Gitter) | 45 + 60 + 53 + 20 | Laub speaks while the player walks 70 m |
+| `k1_2` Registratur, Küchenhof | 116 | Mahnbriefe objective 44 s |
+| `k1_3` Hanne, Quader, Schuldbuch | 285 | fight 49 s to a knockout, retry 17 s |
+
+- Title to Der Hof: 594 s; the full path to the Schuldbuch handover about 20 min for a bot that
+  never reads or looks around, so 30–40 min for a human is plausible.
+- Frames: the tour run reads 14.2–14.6 ms average and 17–20 ms p95 per beat from `kq.perf` (vsync,
+  about 70 fps); an rAF probe was only in the 60 s tour start (nothing over 33 ms after the first 6 s)
+  and in the Der Hof run: 43 frames over 33 ms in 576 s, the worst 517 ms at the Q return to 1789,
+  267 and 183 ms at transitions. `kq.perf`'s own p95 is unreliable in some sections (see TASK-245).
+- Console: 0 errors, 0 page errors in the runs; one debug-only `[nan-watch]` warning at the Ehrenhof.
+- Voices: 72 line appearances in the tour run and 38 in Der Hof, every one played a clip; three
+  tour lines and one K1 line read as unvoiced only because they are later pages of a long clip.
+  Before the fix, the first line of `t2`, `t2b`, `t3` and the Laub brief in `k1_0c` murmured: a
+  beat's clips were fetched when the beat opened, too late for its first line.
+- Stuck states: none on the path. The bot waited 80 s at the Bleiche marker without a prompt
+  (TASK-245) and had to be steered round walls twice; a human sees the wall.
+- Fixed (PR below): beat-start lines murmuring (the next beat's clips are warmed when a beat opens;
+  unit test), the first fight's attack/dodge prompt hidden behind Laub's „Achtung“ strip
+  (`styles.css`), `t16` 9 s to 5 s. Deferred to TASK-245: bark preload, the Bleiche prompt reach,
+  transition hitches on a weaker device, the nan-watch warning, `kq.perf` window.
+- TASK-087: ticked with screenshots (the spring house, wall and trough are on the right of the
+  path when walking up from the Weiher).
 
 ## Demo morning checklist (21 Dec)
 

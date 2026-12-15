@@ -23,7 +23,7 @@ updated: 2026-12-08
 
 # Pipeline speed follow-ups
 
-- [ ] Measure post-split local `pnpm test` wall time in a separate session that can run the
+- [x] Measure post-split local `pnpm test` wall time in a separate session that can run the
       full suite again. Compare to the 73.96 s train 31 baseline at load below 8.
 - [ ] Verify the measured browser weights across additional full-suite runs. Train 35
       took 10m44s and 10m06s on shards 11 and 6. The PR #243 recalibration uses the
@@ -49,6 +49,20 @@ updated: 2026-12-08
   590, 399, 320, 511, 397, 291, 326, 376, 304, 508, 346, 537, 593 and 396 seconds; the
   slowest job (shard 17) took 624 s with setup and upload, shard 5 608 s. All under ten
   minutes, but shards 5 and 17 keep only about 30 s of margin.
+
+## Measurements 2026-12-15
+
+- Local `pnpm test` after the split (320 files, 5,084 passed, 4 skipped, 0 failed; train 31 had 302 files
+  and 4,682 cases): 99.7 s at load average 7.9, 173.7 s while load rose to 26, 101.8 s at about 13.
+  The machine was never idle (other projects' test jobs ran), so these are upper bounds. The
+  cleanest run is 1.35x the 73.96 s baseline for 8.6% more cases; a rerun at load below 4 is still wanted.
+- Hosted full-suite runs on main (merge queue, 17 Playwright shards, per-shard job wall time including
+  setup): 49568068306 slowest 559 s (shards 6, 16, 14: 559, 559, 556); 49562621720 slowest 656 s (shard 17;
+  also 645 shard 18, 626 shard 16, 603 shard 3); 49558964904 slowest 630 s (shard 18). Shard 7, which the
+  weights note flagged, took 359 / 323 / 598 s, so it is not systematically slow; shard 17 and 18 went over
+  ten minutes once each in three runs. Weights file: `scripts/ci/e2e-case-minutes.json`. No change made; the
+  planner still lands most shards at 6 to 10.5 minutes with outliers from runner speed. Left open: needs
+  several more runs before moving individual case weights.
 
 ## Progress
 

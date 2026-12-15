@@ -397,6 +397,12 @@ class StoryRuntime {
         const clipIds = sayLineIds(b);
         if (b.id === 'k2_2') clipIds.push(FROST_CATCH_LINE);
         this.clips?.preload(clipIds.map((id) => ({ id })));
+        // A beat's first line can start the moment it opens, before a fetch begun then has decoded
+        // (rehearsal 2: the first line of three tour beats murmured). Warm the next beat's clips now.
+        const beats = this.engine.chapter()?.beats ?? [];
+        const nextId = b.next ?? beats[beats.findIndex((x) => x.id === b.id) + 1]?.id;
+        const nextBeat = nextId ? beats.find((x) => x.id === nextId) : undefined;
+        if (nextBeat) this.clips?.preload(sayLineIds(nextBeat).map((id) => ({ id })));
         if (ch === 'k1' && b.id === 'k1_0b') {
           const watch = b.on?.find((r) => r.id === 'k1_0b.liese-sieht');
           const circle = watch && whereOf(watch.when);

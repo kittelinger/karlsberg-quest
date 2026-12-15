@@ -9,6 +9,8 @@ import { createInitialState, GameStateStore } from '../src/core/state';
 import { seededRng } from '../src/systems/barks/rules';
 import story, { type StoryHooks } from '../src/systems/story';
 import { VoiceClips } from '../src/systems/story/dialogue/voiceClips';
+import { sayLineIds } from '../src/systems/story/dialogue/voiceManifest';
+import tour from '../content/story/00-tour.story.json';
 import { Context, duckGain } from './audio-fixture';
 
 class Element extends EventTarget {
@@ -168,6 +170,20 @@ it.each([1, 3])('restarts a yield before two thirds; a mostly heard required tak
     expect(hooks.voice.stats().playing).toBe(false);
     expect(dialogue.querySelector('.kqs-typed')?.textContent).toBe(text);
   }
+});
+
+it('warms the next beat\'s clips when a beat opens, so its first line is not murmured', async () => {
+  const { hooks, preload, player } = await setupStoryVoice();
+  Object.assign(player, { stance: 'stand' });
+  vi.stubGlobal('requestAnimationFrame', () => 1);
+  const beats = tour.beats as unknown as Parameters<typeof sayLineIds>[0][];
+  const at = beats.findIndex((b) => (b as { id: string }).id === 't3');
+  const next = sayLineIds(beats[at + 1]!);
+  expect(next.length).toBeGreaterThan(0);
+  preload.mockClear();
+  hooks.goto('tour', 't3');
+  const asked = preload.mock.calls.flatMap(([lines]) => lines.map((l) => l.id));
+  expect(asked).toEqual(expect.arrayContaining(next));
 });
 
 it('can replay a recording immediately on an explicit voice audition', async () => {

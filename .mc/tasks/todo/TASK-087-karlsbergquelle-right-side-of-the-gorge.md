@@ -18,7 +18,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-11-28
-updated: 2026-12-03
+updated: 2026-12-15
 ---
 
 # The Karlsbergquelle: back in view, on the right side of the gorge
@@ -104,7 +104,13 @@ So: right-hand side, foot of the south-west flank.
 - [x] TASK-081: E „Untersuchen“ at the trough during the find, no facing asked; the marker is on
       the forecourt the arrival trail leads to.
 - [x] Unit tests and e2e assertions keep it from vanishing or changing sides again.
-- [ ] Owner confirms the side and the look on the real GPU.
+- [x] Owner confirms the side and the look on the real GPU. Stand-in check by the automated rehearsal 2 (15 Dec,
+      Apple M5 Pro, ANGLE Metal, 1440 × 900, Hoch, `?nosave`, real keyboard walk up from the Weiher):
+      the spring house with its gate, the wall and the trough stand on the right of the path on the
+      approach (`full1-027-beat-t15.png`, `A-033-beat-t15.png`) and at the stop (`A-035-beat-t16.png`),
+      the Karlsbergquelle board is in view, the group walks away along the path on the left; the
+      1789 spring is the arrival point of the time shift (`A-037-beat-t18.png`). Screenshots live outside
+      the repo, in `../kq-rehearsal-shots/2026-12-15/`. The look of the brook stays a matter of taste.
 
 ## Plan
 

@@ -23,7 +23,7 @@ The coordinates are game coordinates in metres (x / z). Beat IDs come from the [
 | `t13` | `weiher` 897.2 / −845.3, station 3 | Gather for all four station lines. The group stays through the last line or until it is skipped. |
 | `t14` | Walk to `quelle` 1062 / −836.7 | Leave the uphill walk to the [walking remarks](#walking-remarks-t3t14) and the waiting bark if triggered. Arrival opens station 4. |
 | `t15` | `quelle`, station 4 | Gather for all four station lines and `imhoff.t.pause`. After the farewell finishes or is skipped, the group continues via `p-aufstieg` and the pause timer starts. |
-| `t16` | Trough 1059.3 / −833.1 | Gerold falls silent. Give the trough its pause. At 9 s the player notices the glint. After 10 s, entering the 1.6 m radius (or already standing there) advances to the compass. |
+| `t16` | Trough 1059.3 / −833.1 | Gerold falls silent. Give the trough its pause. At 5 s the player notices the glint (rehearsal 2, 15 Dec: 9 s was a dead wait for a player already at the trough). Then entering the 1.6 m radius (or already standing there) advances to the compass. |
 | `t17` | Trough, handoff to Laub | The group and dogs despawn. The compass clink is captioned, then Laub speaks. The player touches the water to trigger the shift. Keep Gerold silent. |
 | `t18` | Spring in 1789 | The arrival shot of the palace, then the player and Laub react and Laub introduces himself while the player is free to look around. Keep Gerold silent. |
 | `t19`–`t20` | First fight and completion | **FIKTION.** Three Nebellinge rise at the water (`laub.t.probe`); then the completion card and the hand-over: „Der Hof“ begins there (no fade, no return). |

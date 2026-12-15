@@ -430,6 +430,11 @@ body.kq-in-combat .kq-prompt.show {
 body.kq-in-combat .kq-prompt.show.kq-prompt--fight {
   opacity: 1;
 }
+/* while a line is on the one-line strip at the very bottom, the lesson prompt sits above it instead
+   of behind it (rehearsal 2: Laub's „Achtung“ hid the first „Zuschlagen“ prompt for his whole line) */
+html:not([data-kq-touch]) body.kq-in-combat:has(.kqs-dlg.kqs-show) .kq-prompt.show.kq-prompt--fight {
+  bottom: 92px;
+}
 .kq-prompt kbd {
   font-family: var(--sc);
   border: 1px solid rgba(239, 230, 210, 0.7);

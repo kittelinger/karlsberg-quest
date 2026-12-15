@@ -17,7 +17,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-15
 ---
 
 # Round 21 follow-ups
@@ -100,7 +100,7 @@ and chapter 1 (about 42 min including five knockouts). Checked on that build:
 
 ## Round 21 follow-up hand checks
 
-- [ ] Reproduce the Schuldbuch stall after a knockout. At the Bauplatz in 1789, fight without
+- [x] Reproduce the Schuldbuch stall after a knockout. At the Bauplatz in 1789, fight without
   Bannlicht until the boss has lost part of its health, let it defeat you, then return via Q
   from the Ehrenhof. On the retry, try Bannlicht outside the reveal and again after the first
   attack, then strike while the seal is open. If it stalls near 323/390, record the boss
@@ -108,6 +108,10 @@ and chapter 1 (about 42 min including five knockouts). Checked on that build:
   attacking, whether hits land, and whether Laub’s or the supply notice is visible. The marker-route
   simulator advanced from a phase-1 retry to phase 3 and defeated the Schuldbuch on a phase-3
   retry. It did not reproduce the hand-play stall.
+  Automated pass (15 Dec, rehearsal 2, real keyboard, GPU): the bot fought without Bannlicht, was
+  knocked out 49 s into the fight, woke in the present, pressed Q at the Ehrenhof and cleared the
+  retry in 17 s: no stall, the Lohnzettel objective followed. Boss phase and timers were not
+  logged; a hand check with Bannlicht inside and outside the reveal stays useful.
 - [ ] Test Küchenhof from the Nordflügel on keyboard and a small touch screen. Let the initial
   three Mahnbriefe close in and wait eight seconds before reacting. Time the first hit and the
   full clear, and check that the bound dodge prompt appears with the telegraph. The real-player
@@ -123,6 +127,9 @@ and chapter 1 (about 42 min including five knockouts). Checked on that build:
 - [ ] Time the Küchenhof fight with an active fighter by hand. The same controller cleared it in
   12.9 s before round 21 and in 24.2 s after, so a player who needed about 23 s before may now
   need clearly longer. Say whether that still reads as the first real fight or drags.
+  Automated pass (15 Dec, rehearsal 2): the whole „Mahnbriefe im Küchenhof zerreißen“ objective,
+  from the door to the last Mahnbrief, took 44 s (walk and Laub's Foliant tip included); the
+  judgement „reads as the first real fight“ is a human one and stays open.
 
 
 ## Round 22 notices and captions

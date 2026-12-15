@@ -128,6 +128,52 @@ heavy lock. Shots, logs and the per-line voice record: `../kq-rehearsal-shots/20
 - TASK-087: ticked with screenshots (the spring house, wall and trough are on the right of the
   path when walking up from the Weiher).
 
+## Rehearsal 3 (final, automated)
+
+Same keyboard bot as rehearsal 2, on `origin/main` 7dbe8f52 (all demo fixes #266 to #278 in), reference GPU
+(Apple M5 Pro, ANGLE Metal), Hoch, `?nosave` only, under `heavy.sh --exclusive`, one continuous run
+from the title („Neues Spiel“, name card) through the tour, the shift, „Der Hof“ and the Schuldbuch
+fight to the beat after it (`k1_5`). Two full runs: 1440 × 900 (`A2`) and 1366 × 768 (`B`).
+Shots and logs: `../kq-rehearsal-shots/2026-12-15-final/` (outside the repo; `A2-*`, `B-*`, and the
+first, abandoned 1440 run `A-*`).
+
+| Check | 1440 × 900 | 1366 × 768 |
+| --- | --- | --- |
+| Title → Der Hof (`k1_0`) | 667 s | 632 s |
+| Schuldbuch fight (Laub's brief to the Lohnzettel) | about 80 s (54 s to a knockout, retry 19 s) | knockout at 1152 s, hand-over done at 1201 s |
+| Whole run to `k1_5` | 1234 s | 1201 s |
+| Console errors, page errors, rejections | 0 | 0 |
+| Line appearances / unvoiced | 102 / 4 | 100 / 5 |
+| Era shift to 1789 (slowest frame) | 117 ms | 117 ms |
+| Return to 1789 after the knockout (slowest frame) | 133 ms | 133 ms |
+| Bleiche prompt „Rock nehmen“ | on arrival at the marker, no wait | same |
+| Fight prompt above Laub's strip (t19) | prompt 768–808, strip 806–890: visible, above | prompt 636–676, strip 674–758: visible, above |
+
+- **Voice:** the first lines of `t2`, `t2b`, `t3` and `k1_0c` all played a clip within 0.1 s of
+  appearing. The unvoiced readings are later pages of a long Laub clip (`t18` ×2, `k1_0`, `k1_0c`),
+  each with a clip started 1–7 s earlier; in `B` one more is `t11`'s first line, which the bot
+  skipped into (see below). No murmur found.
+- **Frames:** the 10 slowest rAF frames over the run are the world build right after „Neues Spiel“
+  (233, 233, 233, 200, 183 ms in the first 6 s), the Bleiche pickup (167 ms) and then the era
+  shifts (117 ms to 1789, 133 ms back), 100–83 ms at the Ehrenhof gate. Over the whole run 47 (A2)
+  and 50 (B) frames took more than 33 ms after the first 6 s. 150 ms was the previous worst; the
+  shift is now 117 ms. `kq.perf`'s per-beat average is still unreliable (TASK-245).
+- **Trail and way marker:** at the tour shift `kq.travel.trail()` reads empty (0 points, hidden) from
+  the start of the shift (`t18`) until after it and returns (2 points, visible) in `t20`; the same on
+  the return after the knockout. No old-era trail shows in the new era.
+- **Navigation aids (logged):** `kq.teleport` 1× (A2: after the knockout, Bauplatz, 142 m), 3× in B
+  (Hang `t9` 17 m, Küchenhof 19 m, Bauplatz); `kq.story.goto('tour','t11')` 1× in B (see below).
+- **Tour `t10` (Ricke und Kitz) is the one fragile stop for the bot:** it must crouch, frame both
+  deer in the photo mode and the chestnut hint („F Wirf eine Kastanie …“) appears; the bot only
+  manages it by luck (A2 passed in 42 s, the abandoned first run `A` stood 14 min in the stop, B
+  needed a skip). A player sees the deer, so this is not a stuck state, but nothing advances
+  until the photo is taken: the 60 s tip says „Gleich gehen wir weiter“ and then nothing happens.
+  For TASK-245: a timeout that sets `tour.reh.weg`, or the presenter knows to take the photo.
+- **Cosmetic (TASK-245):** the fight prompt „Maus links Zuschlagen“ is faint on the bright
+  meadow and touches the strip (2 px overlap at 1440 × 900); Laub's strip shows only „Ac“ at that
+  moment (typewriter); the `A`/`B` first minute has hitches of 200–233 ms while the world builds.
+- Verdict: no demo-breaking problem found; no code change.
+
 ## Demo morning checklist (21 Dec)
 
 - [ ] Demo laptop on power, display sleep off, notifications off, browser updated the day before.

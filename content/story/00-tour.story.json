@@ -309,13 +309,18 @@
       "id": "t10",
       "title_de": "Ricke und Kitz",
       "enter": [
-        { "do": "flag", "set": { "tour.reh.briefed": null, "tour.reh.nah": null }, "onResume": false },
+        { "do": "flag", "set": { "tour.reh.briefed": null, "tour.reh.nah": null, "tour.reh.mahnt": null, "tour.reh.spaet": null }, "onResume": false },
         { "do": "npc", "op": "gather", "group": "fuehrung", "face": { "x": 698, "z": -773 } },
         { "do": "sound", "sound": "deer-rustle", "x": 704, "z": -779, "caption": "[Leises Rascheln im Laub]" },
         { "do": "cinematic", "id": "tour.reh", "ref": "reh", "skippable": true },
         { "do": "objective", "id": "tour.reh", "text": "Ricke und Kitz am Hang fotografieren", "x": 716, "z": -761 }
       ],
       "on": [
+        {
+          "id": "uhr",
+          "when": { "not": { "flag": "tour.reh.photo" } },
+          "do": [{ "do": "flag", "set": { "tour.reh.mahnt": true }, "delay": 60 }]
+        },
         {
           "id": "reh-naht",
           "when": { "all": [
@@ -357,9 +362,10 @@
         },
         {
           "id": "zweiter-tipp",
-          "when": { "all": [{ "flag": "tour.reh.briefed" }, { "not": { "flag": "tour.reh.photo" } }, { "not": { "flag": "tour.reh.weg" } }, { "timer": 60 }] },
+          "when": { "all": [{ "flag": "tour.reh.briefed" }, { "not": { "flag": "tour.reh.photo" } }, { "not": { "flag": "tour.reh.weg" } }, { "any": [{ "timer": 60 }, { "flag": "tour.reh.mahnt" }] }] },
           "do": [
-            { "do": "say", "id": "imhoff.t.reh.tipp", "speaker": "imhoff", "text": "Wer noch ein Foto will: jetzt. Gleich gehen wir weiter." }
+            { "do": "say", "id": "imhoff.t.reh.tipp", "speaker": "imhoff", "text": "Wer noch ein Foto will: jetzt. Gleich gehen wir weiter." },
+            { "do": "flag", "set": { "tour.reh.spaet": true }, "delay": 30 }
           ]
         },
         {
@@ -416,6 +422,7 @@
       "complete": {
         "any": [
           { "flag": "tour.reh.done" },
+          { "all": [{ "flag": "tour.reh.spaet" }, { "not": { "flag": "tour.reh.photo" } }] },
           { "all": [
             { "any": [{ "flag": "tour.reh.aus" }, { "timer": 80 }, { "all": [{ "flag": "tour.reh.weg" }, { "timer": 60 }] }] },
             { "not": { "flag": "tour.reh.photo" } },
@@ -424,7 +431,7 @@
         ]
       },
       "exit": [
-        { "do": "flag", "set": { "tour.reh.briefed": null } },
+        { "do": "flag", "set": { "tour.reh.briefed": null, "tour.reh.mahnt": null, "tour.reh.spaet": null } },
         { "do": "prompt", "key": null, "text": null },
         { "do": "npc", "op": "hold", "group": "fuehrung" }
       ]
@@ -433,6 +440,7 @@
       "id": "t11",
       "title_de": "Zum Weiher",
       "enter": [
+        { "do": "flag", "set": { "tour.reh.mahnt": null, "tour.reh.spaet": null }, "onResume": false },
         { "do": "say", "id": "imhoff.t.weiter", "speaker": "imhoff", "text": "So. Lassen wir die zwei in Ruhe. Weiter zum Weiher.", "delay": 1 },
         { "do": "fade", "to": 1, "seconds": 0.8 },
         { "do": "npc", "op": "walk", "npc": "imhoff", "route": "p-fuehrung", "to": "weiher", "speed": 1.9, "wait": { "for": "player", "r": 25, "bark": "imhoff.bark.wait" }, "delay": 0.9 },

@@ -569,6 +569,84 @@
       "serviceKey": "f16d7439704c466f6bf1bff082d0fafba702390612e7148f161a8416070527e6",
       "sha256Raw": "598148c6c0a2a7a3c75c70c141705b1cd00abb646b98cfc71fca88c9c607d4f7"
     },
+    "imhoff.t.foto": {
+      "files": {
+        "opus": "imhoff.t.foto.5111ff51.webm",
+        "aac": "imhoff.t.foto.8c0ec0ad.m4a"
+      },
+      "textHash": "750af316",
+      "speechHash": "750af316",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 147,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:20.034Z",
+      "chars": 65,
+      "credits": 0,
+      "durationMs": 5356,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "4c8e5ef0bc7f687093947f446fbeadc46cc8cfc6e0bfa355752bbec1c5e19cfd",
+      "sha256Raw": "8d79530fbbbf5d650bedbc6cb66a78b558f423dc1556807ea82fc8202e1ef402"
+    },
+    "imhoff.t.foto.danke": {
+      "files": {
+        "opus": "imhoff.t.foto.danke.ae2164c3.webm",
+        "aac": "imhoff.t.foto.danke.3c3aba2d.m4a"
+      },
+      "textHash": "6d0e35ed",
+      "speechHash": "6d0e35ed",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 79,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:20.255Z",
+      "chars": 22,
+      "credits": 0,
+      "durationMs": 1518,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "363b8270411c1eb747f580fad42a3220c57a426f80a667d979144486a69aaf40",
+      "sha256Raw": "f1cf140db4ce7b7a72f097286d823c84e51fa6cce2a270767ac76ba36f243ef6"
+    },
+    "imhoff.t.foto.spaeter": {
+      "files": {
+        "opus": "imhoff.t.foto.spaeter.c7a54791.webm",
+        "aac": "imhoff.t.foto.spaeter.113ebdf1.m4a"
+      },
+      "textHash": "3a5433a5",
+      "speechHash": "3a5433a5",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 84,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:20.492Z",
+      "chars": 25,
+      "credits": 0,
+      "durationMs": 2248,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "49639505800696312de91db63cd6b78ad86f3dfd2ffcc956bdeea80f5c8dd8f3",
+      "sha256Raw": "d8118b083fd16716818a4d95b1bfd0a685191c5f6835298bb3f548fc186d32bc"
+    },
     "imhoff.t.kastanie1": {
       "files": {
         "opus": "imhoff.t.kastanie1.e00c4548.webm",
@@ -725,6 +803,58 @@
       "serviceKey": "c19d8d7b77db4acbdb311ede9a3d9ba14abacc74568c8327fc19cc2b244d6922",
       "sha256Raw": "b3febf5e6721af54e958d0ed2c61d38c9f6b6b77366bf0815c56748b4d599e0c"
     },
+    "imhoff.t.reh.flucht": {
+      "files": {
+        "opus": "imhoff.t.reh.flucht.268aef02.webm",
+        "aac": "imhoff.t.reh.flucht.92f4cb67.m4a"
+      },
+      "textHash": "50bc6696",
+      "speechHash": "50bc6696",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 147,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:46.963Z",
+      "chars": 65,
+      "credits": 0,
+      "durationMs": 4168,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "2b79a09bf766b010b6c4e34b2cdb8cf90980cdf2538e327e633218537f7cc75f",
+      "sha256Raw": "ab80ccbd1cb3c48a30924d0997ed8e39b8ddebfbef26c1687a0033eef0a93f05"
+    },
+    "imhoff.t.reh.flucht.tipp": {
+      "files": {
+        "opus": "imhoff.t.reh.flucht.tipp.10503f5e.webm",
+        "aac": "imhoff.t.reh.flucht.tipp.9db6219d.m4a"
+      },
+      "textHash": "4bff695d",
+      "speechHash": "4bff695d",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 181,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:46.696Z",
+      "chars": 87,
+      "credits": 0,
+      "durationMs": 7223,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "4201135cce84c8261220c37bf137e0d108beccfc0247c094fb95fd0fe29d8900",
+      "sha256Raw": "999e3b91e87ca6a2964e9d059dddf248cd8615cbe24c39c41371df29e892229b"
+    },
     "imhoff.t.reh.schnell": {
       "files": {
         "opus": "imhoff.t.reh.schnell.1e75faaf.webm",
@@ -750,6 +880,32 @@
       },
       "serviceKey": "d766ec208c3949db21b8318ddb3a55e5257a62cf5d1daf11ee725b1ebbe8f6d3",
       "sha256Raw": "f5a6123eb6398791951b2af8d89400e1f5905cdb86aa5ff2acccecc25f3326f9"
+    },
+    "imhoff.t.reh.tipp": {
+      "files": {
+        "opus": "imhoff.t.reh.tipp.4b54292c.webm",
+        "aac": "imhoff.t.reh.tipp.813ce156.m4a"
+      },
+      "textHash": "a7e56af1",
+      "speechHash": "a7e56af1",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 131,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:46.385Z",
+      "chars": 55,
+      "credits": 0,
+      "durationMs": 3156,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "152b7204fb8ad317fab2adf2669e4666fd25ba09ed1812f4579b76d0d50b8f0d",
+      "sha256Raw": "a59a8d580d6f90a2bb6a198d4f7931e612a3c2a4281b93b49f4d061454957fc9"
     },
     "imhoff.t.reh1": {
       "files": {
@@ -1219,6 +1375,266 @@
       "serviceKey": "c0a72b377b98cac0f7181966c0f00d2a0f8d4085668565919a5121cf92dbd915",
       "sha256Raw": "29644aa8391ce265e4b15067131574b81f9074c4c0b776106ddeb64aab5c0d2b"
     },
+    "imhoff.t.walk.abzweig": {
+      "files": {
+        "opus": "imhoff.t.walk.abzweig.f6249ff1.webm",
+        "aac": "imhoff.t.walk.abzweig.a672d1ac.m4a"
+      },
+      "textHash": "52abe101",
+      "speechHash": "52abe101",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 103,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:47.200Z",
+      "chars": 37,
+      "credits": 0,
+      "durationMs": 2248,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "5e463a6fbb6278e2c6479a9adaaaadd2e1b9605e03f6f367db025a8af5f81129",
+      "sha256Raw": "6b0ddde5853d4357684fafe3ffc43a2523419ca2cedaef664336a014d694b4a1"
+    },
+    "imhoff.t.walk.damm-ufer": {
+      "files": {
+        "opus": "imhoff.t.walk.damm-ufer.d527e4dd.webm",
+        "aac": "imhoff.t.walk.damm-ufer.554caf40.m4a"
+      },
+      "textHash": "81cd7216",
+      "speechHash": "81cd7216",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 151,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:48.848Z",
+      "chars": 68,
+      "credits": 0,
+      "durationMs": 4039,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "bc527007b17c4cc2c9083d38261fbfb27b3e534eb3565a6c279de2fc9705c87f",
+      "sha256Raw": "29e3562e7525b5c0984cbc2e08682127719f9f420a20f8bdcbe6daa5bc82c86b"
+    },
+    "imhoff.t.walk.felsen-talseite": {
+      "files": {
+        "opus": "imhoff.t.walk.felsen-talseite.1f151441.webm",
+        "aac": "imhoff.t.walk.felsen-talseite.2bb0df5f.m4a"
+      },
+      "textHash": "5419e2be",
+      "speechHash": "5419e2be",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 175,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:47.760Z",
+      "chars": 83,
+      "credits": 0,
+      "durationMs": 4674,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "1d8f99d4c3ed7436fb587f298c588ac88e5745e2ce805f7e19027722bc90721d",
+      "sha256Raw": "6cb662684b5c96a183449d7ec68328555d2f7fcc6bc19e8e5cfe0363dd59c374"
+    },
+    "imhoff.t.walk.felsen-voraus": {
+      "files": {
+        "opus": "imhoff.t.walk.felsen-voraus.8fd3e955.webm",
+        "aac": "imhoff.t.walk.felsen-voraus.9eafeb47.m4a"
+      },
+      "textHash": "78130896",
+      "speechHash": "78130896",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 128,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:48.028Z",
+      "chars": 53,
+      "credits": 0,
+      "durationMs": 3232,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "d29fb9e03671269b6da6a1717bbb4a64195799c4ec539bc370fcec0575baa6c6",
+      "sha256Raw": "8b1ca06cdd4bb003cff6cd1f3c34e78201fb7636e5fcf24ca48a6a421d9ebd9b"
+    },
+    "imhoff.t.walk.felsen-weg": {
+      "files": {
+        "opus": "imhoff.t.walk.felsen-weg.7a7caee4.webm",
+        "aac": "imhoff.t.walk.felsen-weg.bbaa999e.m4a"
+      },
+      "textHash": "03c5d659",
+      "speechHash": "03c5d659",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 139,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:47.488Z",
+      "chars": 60,
+      "credits": 0,
+      "durationMs": 5288,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "03be4a312fa8af7a2a38a21e27de03f59d4b1bba21fbe14c617ae94ac0873430",
+      "sha256Raw": "075a1c7afa612f37db5848d0c81c72957e1f16e2fa3df9b15635efae7b63c69e"
+    },
+    "imhoff.t.walk.hang-laub": {
+      "files": {
+        "opus": "imhoff.t.walk.hang-laub.1febdf87.webm",
+        "aac": "imhoff.t.walk.hang-laub.5d2a3cbe.m4a"
+      },
+      "textHash": "f6ec40fa",
+      "speechHash": "f6ec40fa",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 179,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:48.314Z",
+      "chars": 86,
+      "credits": 0,
+      "durationMs": 5456,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "1bc34e2cc2e14ea29b67255631204019a261e77d81af01afe7557b5544c2770c",
+      "sha256Raw": "09e7534ce6375bf147eb4b07ed0be8b78f2bcf2523487dcf725fa1368d945315"
+    },
+    "imhoff.t.walk.hang-leise": {
+      "files": {
+        "opus": "imhoff.t.walk.hang-leise.7cd946eb.webm",
+        "aac": "imhoff.t.walk.hang-leise.54f5ae44.m4a"
+      },
+      "textHash": "4404886f",
+      "speechHash": "4404886f",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 151,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:48.586Z",
+      "chars": 68,
+      "credits": 0,
+      "durationMs": 4168,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "5c489cb55f06ce6eaa6264488c086fef022cb8aec5806ba7d1bf6dad847255c2",
+      "sha256Raw": "054250da550a9fd3a21eea6fdb4dd3bfd2d497cac7abb7811e4fcff6878e45a9"
+    },
+    "imhoff.t.walk.quelle-kurve": {
+      "files": {
+        "opus": "imhoff.t.walk.quelle-kurve.6620b3a5.webm",
+        "aac": "imhoff.t.walk.quelle-kurve.396f3ff2.m4a"
+      },
+      "textHash": "c35c0fe5",
+      "speechHash": "c35c0fe5",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 153,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:49.643Z",
+      "chars": 69,
+      "credits": 0,
+      "durationMs": 3384,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "5f3fe0ced3f28e3acf8cee2e82317ed09dcd91b009e74c5a3ba92415c1410983",
+      "sha256Raw": "9c4ab8dfd96a70b376a15cec2eac896fc2441e9b68010d51e65925c6ff84202c"
+    },
+    "imhoff.t.walk.quelle-messstab": {
+      "files": {
+        "opus": "imhoff.t.walk.quelle-messstab.540a36ed.webm",
+        "aac": "imhoff.t.walk.quelle-messstab.cce213b8.m4a"
+      },
+      "textHash": "ce945d8a",
+      "speechHash": "ce945d8a",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 156,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:49.391Z",
+      "chars": 71,
+      "credits": 0,
+      "durationMs": 5502,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "5167f45a23699675990b59f2c7d892c9fda0f71ed40a5df753171dccd85dd9ee",
+      "sha256Raw": "e96ba5fd42298c3a90c787d5aa13e91216ff9ca09a8d0bb061ce876129d67048"
+    },
+    "imhoff.t.walk.quelle-weiher": {
+      "files": {
+        "opus": "imhoff.t.walk.quelle-weiher.401c311b.webm",
+        "aac": "imhoff.t.walk.quelle-weiher.3b9246bf.m4a"
+      },
+      "textHash": "c8056d45",
+      "speechHash": "c8056d45",
+      "speaker": "imhoff",
+      "provider": "moss",
+      "voiceId": "moss:imhoff:7021a50b:6301",
+      "lineMaxTokens": 157,
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:49.098Z",
+      "chars": 72,
+      "credits": 0,
+      "durationMs": 3433,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "dd258fff7c1bf42c47ce4b3beb45d51810f07de27b43617f25e4e2eaff982869",
+      "sha256Raw": "036bf8810684347fe88451c3cc7be1c16d854087177cb8564dc21fb85c5327f3"
+    },
     "imhoff.t.weiter": {
       "files": {
         "opus": "imhoff.t.weiter.8e680870.webm",
@@ -1321,6 +1737,31 @@
       "serviceKey": "dab5b696b48087033ed80688916971758fa70c4449fe37cb2e0534b0213864fc",
       "sha256Raw": "6e6223068fbd531a51a8976681fb7ee9795f3f188f99f87ba8069b3bf1870c52"
     },
+    "laub.combat.bossOpening.q.k1.lohn.buch": {
+      "files": {
+        "opus": "laub.combat.bossOpening.q.k1.lohn.buch.ea1038f7.webm",
+        "aac": "laub.combat.bossOpening.q.k1.lohn.buch.8ab7a24c.m4a"
+      },
+      "textHash": "ea70c6b5",
+      "speechHash": "ea70c6b5",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T01:07:49.911Z",
+      "chars": 67,
+      "credits": 0,
+      "durationMs": 4229,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "913ef6870b36df8d1201cfce47b4e11634d04aedb97bacc53c27794a000c1c5a",
+      "sha256Raw": "78b27ab9b6bc4ab9fa92227871c1a6722c0a590339947c5d06ac8630c96fefba"
+    },
     "laub.k1.baerenkaesten": {
       "files": {
         "opus": "laub.k1.baerenkaesten.e9d35143.webm",
@@ -1371,6 +1812,81 @@
       "serviceKey": "d1a12356b46b8490751be0c54c9a85c1fb89de316141de1ae008442c859c7d3e",
       "sha256Raw": "fb93f53969efc7d07d975ee0b0d85f2b89440727cd61f3319611a1d8eda97f94"
     },
+    "laub.k1.bleiche": {
+      "files": {
+        "opus": "laub.k1.bleiche.54ab107f.webm",
+        "aac": "laub.k1.bleiche.4e6fe0d0.m4a"
+      },
+      "textHash": "c695ae14",
+      "speechHash": "c695ae14",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:21.502Z",
+      "chars": 113,
+      "credits": 0,
+      "durationMs": 6225,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "6f8728cf90e48460fce6b15915c3cc0d8a2d880577daac9e323e53bdc2ed9672",
+      "sha256Raw": "bc9b3358139b9e21e8d26dd627c13efddf9af9e8047204311da8b92a08a51392"
+    },
+    "laub.k1.brief": {
+      "files": {
+        "opus": "laub.k1.brief.fb946b5e.webm",
+        "aac": "laub.k1.brief.817147e9.m4a"
+      },
+      "textHash": "374e76c1",
+      "speechHash": "374e76c1",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:22.830Z",
+      "chars": 119,
+      "credits": 0,
+      "durationMs": 9994,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "c11ccfbf1d258fd1e1d5c601fccf3e450c1658301bb813bbb506798a0f2f970f",
+      "sha256Raw": "05617db65092366e7c52c83fb8dee025f4a0fcc5ac8c9c3e1d0883401cc8d712"
+    },
+    "laub.k1.brunnenstube": {
+      "files": {
+        "opus": "laub.k1.brunnenstube.17c699fc.webm",
+        "aac": "laub.k1.brunnenstube.1608dc37.m4a"
+      },
+      "textHash": "c199fa2e",
+      "speechHash": "c199fa2e",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:20.810Z",
+      "chars": 92,
+      "credits": 0,
+      "durationMs": 6802,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "81d18dcc00fa28750e122e5af76cf36495efe2623f615cbd82efb396a49b7920",
+      "sha256Raw": "ca76d64aa011de44e40bc4c5790407e8d26fe4fb9c89b18ba96f968d3e398285"
+    },
     "laub.k1.dunkel": {
       "files": {
         "opus": "laub.k1.dunkel.196e5457.webm",
@@ -1395,6 +1911,31 @@
       },
       "serviceKey": "90d36ed6ff4e97b99c0a3aa0e8ea642360a51a09300929e018a61b90e0e7dacb",
       "sha256Raw": "c1a66bcd1d1e47c7b433c812d6f5274881946366b2e6cb5a8b0c91840903df9b"
+    },
+    "laub.k1.ende": {
+      "files": {
+        "opus": "laub.k1.ende.c95f0e4c.webm",
+        "aac": "laub.k1.ende.8c425c31.m4a"
+      },
+      "textHash": "f17ea383",
+      "speechHash": "f17ea383",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:26.470Z",
+      "chars": 93,
+      "credits": 0,
+      "durationMs": 6928,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "df163afa446fe1a7925c41d45982c6fcfb0303629d6c1c3231d9ea637fb739fb",
+      "sha256Raw": "e3eaff108ad10b10184a2c38fe3088635b3b940481e9f12783cecb34e859b74b"
     },
     "laub.k1.enge": {
       "files": {
@@ -1446,6 +1987,56 @@
       "serviceKey": "16684b0d42f8c7f6e74fb84865ccabbc287805f907fe870350ee0236e9f13804",
       "sha256Raw": "eed3ff8d5141cd45548a3abb5eee058782a7e36776805ba15e116054bb8efefc"
     },
+    "laub.k1.enge.kreis": {
+      "files": {
+        "opus": "laub.k1.enge.kreis.5b491352.webm",
+        "aac": "laub.k1.enge.kreis.d0ca9c2c.m4a"
+      },
+      "textHash": "622cc1f6",
+      "speechHash": "622cc1f6",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:26.142Z",
+      "chars": 59,
+      "credits": 0,
+      "durationMs": 4160,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "680be11e3fdfa5eedcb0cf8b25351a95db3a3cf3618b3fc96875778d867f9045",
+      "sha256Raw": "fd46a46d878a714bf276c7c38f5948f21a2f7da2136ab6dca70c0903a70d0267"
+    },
+    "laub.k1.erlaubnis": {
+      "files": {
+        "opus": "laub.k1.erlaubnis.92a8c9c1.webm",
+        "aac": "laub.k1.erlaubnis.cdee2dcd.m4a"
+      },
+      "textHash": "9f362c9a",
+      "speechHash": "9f362c9a",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:23.209Z",
+      "chars": 138,
+      "credits": 0,
+      "durationMs": 10400,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "06a7c89fa578eb82b59141399d24e182e7bebdb58a0a232f31b6f48b7149421a",
+      "sha256Raw": "1aee0b2e73780243608bf02a3a0786c9642ea723b357d5b5fd83be4ddd084cef"
+    },
     "laub.k1.feenschloss": {
       "files": {
         "opus": "laub.k1.feenschloss.f4fb252f.webm",
@@ -1495,6 +2086,56 @@
       },
       "serviceKey": "4f2550277412969e6437b0bb7af53956edc6b8c70705a995c072ad416f398404",
       "sha256Raw": "269b1ae8fd9e3dedff37b4c0b87c28ec07f7d4a8700e045f377e20f285a2b81c"
+    },
+    "laub.k1.flug": {
+      "files": {
+        "opus": "laub.k1.flug.f8c5c241.webm",
+        "aac": "laub.k1.flug.ff1c72cb.m4a"
+      },
+      "textHash": "4726aff5",
+      "speechHash": "4726aff5",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:24.647Z",
+      "chars": 98,
+      "credits": 0,
+      "durationMs": 6820,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "262af269297ab815dfec4e56834b015ee9eb1e8f65e9c8a59abbdd8d4b55b667",
+      "sha256Raw": "9430b77c9988d6380a60d589d687b41298d4dadaf5b6a8e4c3d8ea3d44c79bd8"
+    },
+    "laub.k1.fremde": {
+      "files": {
+        "opus": "laub.k1.fremde.e65a246d.webm",
+        "aac": "laub.k1.fremde.39f5065e.m4a"
+      },
+      "textHash": "660ea285",
+      "speechHash": "660ea285",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:21.191Z",
+      "chars": 152,
+      "credits": 0,
+      "durationMs": 11060,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "b04042f486cfc2ddadea225ebff9ee222a943061587d766b03307162d51021cb",
+      "sha256Raw": "1a655f36a50d4ab46363055ba20c1c4022caeece6c3dd6e8844605f59b24896b"
     },
     "laub.k1.gagern": {
       "files": {
@@ -1621,6 +2262,31 @@
       "serviceKey": "e81497e2c3ccffbd993527af842441dea8d49626d5956837616a77d40782aee8",
       "sha256Raw": "af0e0226fee4a06cd7f517713dd1a7b04aec43481a44580996709bed28d94da7"
     },
+    "laub.k1.kastanie": {
+      "files": {
+        "opus": "laub.k1.kastanie.2661ec9f.webm",
+        "aac": "laub.k1.kastanie.5430743d.m4a"
+      },
+      "textHash": "6a3c11fa",
+      "speechHash": "6a3c11fa",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:21.785Z",
+      "chars": 83,
+      "credits": 0,
+      "durationMs": 5018,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "f4e78e58b39478c5479e137518e9bee60d966f86af7258e5db7b6f7351346a98",
+      "sha256Raw": "6647b85169cdebfe1b8e2dfc970c200a9a097addec713adcfa5618f0785eddd2"
+    },
     "laub.k1.kasuar": {
       "files": {
         "opus": "laub.k1.kasuar.c3ba0fce.webm",
@@ -1670,6 +2336,31 @@
       },
       "serviceKey": "b12d39074974a055ca47ab5bfd82c4f7e7dfa14341182b0935a27d84aee15179",
       "sha256Raw": "f8380c1700dc445911a4fc04e274d3e33532e71b2a9b9f7cc7a4b019a3e77a79"
+    },
+    "laub.k1.musterung": {
+      "files": {
+        "opus": "laub.k1.musterung.695d06f2.webm",
+        "aac": "laub.k1.musterung.82e33769.m4a"
+      },
+      "textHash": "dfd1f3a2",
+      "speechHash": "dfd1f3a2",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:23.931Z",
+      "chars": 92,
+      "credits": 0,
+      "durationMs": 7158,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "c503994f7c0a3898a5c82b30c003bf71c5f269d970766a5f9650d31aac9afcc5",
+      "sha256Raw": "831ba2d52cfa1761eca421651d484c166515ab87c83523004db9a5589d951245"
     },
     "laub.k1.nach_rondell": {
       "files": {
@@ -1746,6 +2437,31 @@
       "serviceKey": "815cdd8cf5ad792a4a080d5761f92706302f42aa89a79e631f1c7c356cebdfd6",
       "sha256Raw": "9b2b3302e70b9c05eeb18f661182842d66ec042d8592bb43eea5ba715075d43a"
     },
+    "laub.k1.papier": {
+      "files": {
+        "opus": "laub.k1.papier.e6840802.webm",
+        "aac": "laub.k1.papier.279b9289.m4a"
+      },
+      "textHash": "1d0417a4",
+      "speechHash": "1d0417a4",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:22.461Z",
+      "chars": 188,
+      "credits": 0,
+      "durationMs": 12865,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "4505e304b9c4de210380549d9733d0a83eab4bbfa7482edbb75a97de38414fd0",
+      "sha256Raw": "31ac26967a011c32700f61bee206484cc782af08f8d3b6f6b7dd6b68c2fa2fef"
+    },
     "laub.k1.registratur": {
       "files": {
         "opus": "laub.k1.registratur.591a9c7c.webm",
@@ -1770,6 +2486,31 @@
       },
       "serviceKey": "374f15f67215bc13de91ef0b0aba35638bf873f05846e0445d4beae3ebbb6f99",
       "sha256Raw": "d2a1c6e4322ae1aa7bdbb3209f9d3bc58db2066f5aa4763686910d428d7e7512"
+    },
+    "laub.k1.rock.geliehen": {
+      "files": {
+        "opus": "laub.k1.rock.geliehen.f8cb1047.webm",
+        "aac": "laub.k1.rock.geliehen.2ad91cb4.m4a"
+      },
+      "textHash": "85a956d1",
+      "speechHash": "85a956d1",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:22.042Z",
+      "chars": 49,
+      "credits": 0,
+      "durationMs": 2925,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "878c8e7ff37b808876e9de08ef216bfbcfa2f31d73d4d12263d46c451b4be3a3",
+      "sha256Raw": "d5a1948fac320390228bf2b4d5df4965a922ef355aae9bd1c6dc70dfc1fd1c6a"
     },
     "laub.k1.schuldbuch": {
       "files": {
@@ -1846,6 +2587,56 @@
       "serviceKey": "b624eed826dcab7baaf0c16842ece5e82a1754420bcc24dc09dde483521af023",
       "sha256Raw": "bac898a97672b29ccc58d55ff7bae699de719a8674b56415a5256dc714288f97"
     },
+    "laub.k1.umgang": {
+      "files": {
+        "opus": "laub.k1.umgang.61756ca9.webm",
+        "aac": "laub.k1.umgang.19d6f58d.m4a"
+      },
+      "textHash": "82ad4ed9",
+      "speechHash": "82ad4ed9",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:23.593Z",
+      "chars": 141,
+      "credits": 0,
+      "durationMs": 10070,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "cb205a56bd59a47a0607eb2b404e12e3b18868cf5dc534f52447b49a1a0d8107",
+      "sha256Raw": "c26363c4912cdd547802ee68683c5df5d0ae3717dcf5b166204268cdf800c6dc"
+    },
+    "laub.k1.wahrhaftig": {
+      "files": {
+        "opus": "laub.k1.wahrhaftig.06c29b61.webm",
+        "aac": "laub.k1.wahrhaftig.cf28d420.m4a"
+      },
+      "textHash": "332ff412",
+      "speechHash": "332ff412",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:24.320Z",
+      "chars": 135,
+      "credits": 0,
+      "durationMs": 10236,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "98f5b85095635ce069a9f146ff86d2f84086d013da64d439c7084ef610827973",
+      "sha256Raw": "d2719dc4114f1c5d96d5cc25f59d89eb8d4c2d81bd167d3d2b4a66adbe652ba5"
+    },
     "laub.k1.wasser": {
       "files": {
         "opus": "laub.k1.wasser.1e4b7fe1.webm",
@@ -1870,6 +2661,31 @@
       },
       "serviceKey": "653dbbf73e512de321b9be1ef0a97412de3088093d588d215000170336164736",
       "sha256Raw": "57031556de3f8d4888b32975ef75de781fa6b52c9c14d8abb0ca321e5b43188e"
+    },
+    "laub.k1.zaehl.1": {
+      "files": {
+        "opus": "laub.k1.zaehl.1.b94a041b.webm",
+        "aac": "laub.k1.zaehl.1.be470016.m4a"
+      },
+      "textHash": "088d8f05",
+      "speechHash": "088d8f05",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:25.788Z",
+      "chars": 88,
+      "credits": 0,
+      "durationMs": 5326,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "f6a03720adeb5e1b1608e9b19e36721b0907fbb15326fc5c4181fc27d5838858",
+      "sha256Raw": "cc98e5a42a2832707c12884cd103729a0a617b555aafa90833f788a542b43f72"
     },
     "laub.k1.zaehl.2": {
       "files": {
@@ -4443,6 +5259,31 @@
       "serviceKey": "40a6d4f4e794675191683fd43105534f17d5e7b5f4f0417373f8c13337f1e283",
       "sha256Raw": "805789f2c2e14e1d0ae57891eb1715d9235bf19a208de30830179bfb3253577a"
     },
+    "laub.t.probe": {
+      "files": {
+        "opus": "laub.t.probe.40ef94f5.webm",
+        "aac": "laub.t.probe.ab04e336.m4a"
+      },
+      "textHash": "72fdb183",
+      "speechHash": "72fdb183",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:18.837Z",
+      "chars": 76,
+      "credits": 0,
+      "durationMs": 6273,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "35b752867cc61b955e6ef943535d5c3c364e92f9e43858abe101fd3af804a23b",
+      "sha256Raw": "712ba05a063adba24fb03d9bd39d3106f469190246ff62e5e9779b825a99e238"
+    },
     "laub.t.quelle": {
       "files": {
         "opus": "laub.t.quelle.a682f5c6.webm",
@@ -4493,9 +5334,84 @@
       "serviceKey": "9536f93ee2fcab7451dbd1e91be4bc5fc3f0a7f49ad3aa6b8153631af1dedc58",
       "sha256Raw": "c8fce54a186f4332617c58fa57b44466ef4eecc9d12cd7d86a70a6036bedae67"
     },
+    "marlene.k1.abend": {
+      "files": {
+        "opus": "marlene.k1.abend.7cb00bdd.webm",
+        "aac": "marlene.k1.abend.e3cdd62a.m4a"
+      },
+      "textHash": "b70cfaa8",
+      "speechHash": "b70cfaa8",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:12.560Z",
+      "chars": 68,
+      "credits": 0,
+      "durationMs": 5565,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "c59c4aa91245712b7620fc4049808061793a6b9b3b11c796f4d29985f503155a",
+      "sha256Raw": "65797b31a27316ecbbed5b2be23365d909e2f70c6766ec1c8a426470742ff017"
+    },
+    "marlene.k1.baerenzwinger": {
+      "files": {
+        "opus": "marlene.k1.baerenzwinger.c21613b5.webm",
+        "aac": "marlene.k1.baerenzwinger.4aaae7cb.m4a"
+      },
+      "textHash": "eb4e7bb0",
+      "speechHash": "eb4e7bb0",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:12.299Z",
+      "chars": 78,
+      "credits": 0,
+      "durationMs": 5967,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "27fdbfee2a49b554886865be32996452a52ff016ba4cc056ff1fc54c17d213b1",
+      "sha256Raw": "39c1c9e41f1f25a78b16f04089119fc2d3169a595e3a28a080719d31ace4bb66"
+    },
+    "marlene.k1.flug": {
+      "files": {
+        "opus": "marlene.k1.flug.b5af7cfd.webm",
+        "aac": "marlene.k1.flug.cc4249d4.m4a"
+      },
+      "textHash": "5b75ba1b",
+      "speechHash": "5b75ba1b",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:12.863Z",
+      "chars": 124,
+      "credits": 0,
+      "durationMs": 8303,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "8b00fbe19579b99ef12e59fed7a26f46ece60ed5cffc3e19b8386cc088f6645c",
+      "sha256Raw": "d18b6b56bf3493e21bf76b4df0a09e9fbdbc8cc95c419f5910506bcb0b4d5d46"
+    },
     "marlene.t.cameo": {
       "files": {
-        "opus": "marlene.t.cameo.0fefdab4.webm",
+        "opus": "marlene.t.cameo.a3d8bc4a.webm",
         "aac": "marlene.t.cameo.b5d3f348.m4a"
       },
       "textHash": "69c9e28b",
@@ -4505,7 +5421,7 @@
       "voiceId": "moss:marlene:306617d9:205",
       "model": "MOSS-TTS-v1.5@cdd3b91",
       "licence": "apache-2.0-model",
-      "date": "2026-11-22T20:39:07.674Z",
+      "date": "2026-12-15T00:47:11.205Z",
       "chars": 83,
       "credits": 0,
       "durationMs": 5474,
@@ -4517,6 +5433,81 @@
       },
       "serviceKey": "1f7d460ca8d97c341107048f7059b5e0c48e51ec80812c97b4a1951980e23281",
       "sha256Raw": "d633cd5882a493480993e01c70538543db05069b9e626b37615b562a1de91352"
+    },
+    "marlene.t.messstab": {
+      "files": {
+        "opus": "marlene.t.messstab.ee99ad60.webm",
+        "aac": "marlene.t.messstab.d26af860.m4a"
+      },
+      "textHash": "e98fbaef",
+      "speechHash": "e98fbaef",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:11.448Z",
+      "chars": 63,
+      "credits": 0,
+      "durationMs": 4054,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "b8829b2b8895286ea3844ad203e2de689f375939913042dee3c6601d9b1f51c0",
+      "sha256Raw": "5141eac2ae9dae7a9e0eefd6188f49ff3c66f17498075b63da0c5e488e98fedf"
+    },
+    "marlene.t.stab": {
+      "files": {
+        "opus": "marlene.t.stab.c5d44741.webm",
+        "aac": "marlene.t.stab.cfceccd1.m4a"
+      },
+      "textHash": "a8020f59",
+      "speechHash": "a8020f59",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:11.771Z",
+      "chars": 110,
+      "credits": 0,
+      "durationMs": 9472,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "ce378ce6184c11e03db08266b79b95cabbb6d41cb635677b33127b40ee38dff1",
+      "sha256Raw": "e324462bc4e4eafab57ca70d1df219eea9de5837e824110d1845f17f4e747243"
+    },
+    "marlene.t.stab.b": {
+      "files": {
+        "opus": "marlene.t.stab.b.d5caf00b.webm",
+        "aac": "marlene.t.stab.b.450303db.m4a"
+      },
+      "textHash": "5b689c4a",
+      "speechHash": "5b689c4a",
+      "speaker": "marlene",
+      "provider": "moss",
+      "voiceId": "moss:marlene:306617d9:205",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:47:12.029Z",
+      "chars": 91,
+      "credits": 0,
+      "durationMs": 5312,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "99d980fa74a5ad23206d18bc11c3fd4cecf820f4d14744394705ba2134f587bf",
+      "sha256Raw": "0f70ced78da2846cf043a3dd92b93aa817e9adc82940ba52c0e5dcd0b90efffd"
     },
     "mats.t.01": {
       "files": {
@@ -4743,6 +5734,481 @@
       },
       "serviceKey": "fc0bfadd6e653185760cc65abe0a4c25c281b53ea75b092dea8a5977fdd07200",
       "sha256Raw": "a03169d5dad68237cbf6f1772efadb5a67892df2a03c67c8eb65894003ff9299"
+    },
+    "quest.q.k1.ankunft.history.0": {
+      "files": {
+        "opus": "quest.q.k1.ankunft.history.0.b536f6d6.webm",
+        "aac": "quest.q.k1.ankunft.history.0.8f6b9446.m4a"
+      },
+      "textHash": "419c5057",
+      "speechHash": "419c5057",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:28.013Z",
+      "chars": 153,
+      "credits": 0,
+      "durationMs": 10654,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "baaba8d289778d663eca74dff7dac311dff1a632ca1691bdfa39e6c850f3aee1",
+      "sha256Raw": "203632b59f745b0b16b185bbfe3de5f3a79b74cebb381a69a6b700fe60d274ce"
+    },
+    "quest.q.k1.ankunft.turnin_lines.0": {
+      "files": {
+        "opus": "quest.q.k1.ankunft.turnin_lines.0.ad034232.webm",
+        "aac": "quest.q.k1.ankunft.turnin_lines.0.97fa5cb4.m4a"
+      },
+      "textHash": "dcc304cb",
+      "speechHash": "dcc304cb",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:27.636Z",
+      "chars": 65,
+      "credits": 0,
+      "durationMs": 4480,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "6958b7b244d21914a912ed54c6efb7ec7a0827e3a98ef1ec8afb08fef742a38c",
+      "sha256Raw": "d8b5067280c97974b0088975a5ee9105a4f49f04adaf3d62ff0c6bc460e9fe9f"
+    },
+    "quest.q.k1.brief.history.0": {
+      "files": {
+        "opus": "quest.q.k1.brief.history.0.ecee41cf.webm",
+        "aac": "quest.q.k1.brief.history.0.23b680c1.m4a"
+      },
+      "textHash": "c9a565cd",
+      "speechHash": "c9a565cd",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:29.246Z",
+      "chars": 255,
+      "credits": 0,
+      "durationMs": 17055,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "0ed4d73ea2541a629f4546103902eaa7d4d77b2158df67acc46b26336444acc6",
+      "sha256Raw": "cbe01df6bab9d187d3a05d3ad95f0f58cf01ab8697d89e66327c768356b56f60"
+    },
+    "quest.q.k1.brief.history.1": {
+      "files": {
+        "opus": "quest.q.k1.brief.history.1.d6c39323.webm",
+        "aac": "quest.q.k1.brief.history.1.171df3e8.m4a"
+      },
+      "textHash": "9a36b43a",
+      "speechHash": "9a36b43a",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:29.689Z",
+      "chars": 194,
+      "credits": 0,
+      "durationMs": 14041,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "4711c359f732701de55414cb0a34ad949311c211879436a2899bd8c1eda2f28a",
+      "sha256Raw": "c3bcffb97b252986d56ad572834647d8a6ad5cefbde948bdb5d7811e28de7ced"
+    },
+    "quest.q.k1.brief.history.2": {
+      "files": {
+        "opus": "quest.q.k1.brief.history.2.99d686ff.webm",
+        "aac": "quest.q.k1.brief.history.2.b426dc53.m4a"
+      },
+      "textHash": "09375385",
+      "speechHash": "09375385",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:30.231Z",
+      "chars": 250,
+      "credits": 0,
+      "durationMs": 20080,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "6ea653c7c08d121bd7d3973c7813bf1516dfa687361cd61c2bcea5e627101d3c",
+      "sha256Raw": "609b94cbad1a51a44921f7e4db7b4a8fba967d1556115b3fb607242326a2aca8"
+    },
+    "quest.q.k1.brief.offer.0": {
+      "files": {
+        "opus": "quest.q.k1.brief.offer.0.8e4b6287.webm",
+        "aac": "quest.q.k1.brief.offer.0.796c11b5.m4a"
+      },
+      "textHash": "05444adc",
+      "speechHash": "05444adc",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:28.753Z",
+      "chars": 79,
+      "credits": 0,
+      "durationMs": 6480,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "09e2ec81521b01048806bd54bc1e6d4638e713f113baaa0d4dc16694719fde0e",
+      "sha256Raw": "c6730721db48766c4872772b00b11c4a5c99c6c3c898ca74f37e3401a3139485"
+    },
+    "quest.q.k1.festplaene.history.1": {
+      "files": {
+        "opus": "quest.q.k1.festplaene.history.1.f213eb6a.webm",
+        "aac": "quest.q.k1.festplaene.history.1.627145b7.m4a"
+      },
+      "textHash": "8a7f3ae9",
+      "speechHash": "8a7f3ae9",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:34.321Z",
+      "chars": 167,
+      "credits": 0,
+      "durationMs": 11927,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "88620d5042cafed47457e1dedaef6146be843ef15762b3a4c90057f73e9388cf",
+      "sha256Raw": "c30868f882bf5d184bf723b14be7e5b05a75853bcff9f87aa40de91eca9a3853"
+    },
+    "quest.q.k1.festplaene.history.2": {
+      "files": {
+        "opus": "quest.q.k1.festplaene.history.2.9b0ddd29.webm",
+        "aac": "quest.q.k1.festplaene.history.2.0f52d217.m4a"
+      },
+      "textHash": "b402a7fe",
+      "speechHash": "b402a7fe",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:34.727Z",
+      "chars": 179,
+      "credits": 0,
+      "durationMs": 12071,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "6508a91952e67025aed19b567e522a17bcdd7510b7f9be65466a8603327b270a",
+      "sha256Raw": "897c292778b8ee4838fe3340d25d49a3e7dc8ea784c20e86e1cb24685641a93b"
+    },
+    "quest.q.k1.hundenamen.history.1": {
+      "files": {
+        "opus": "quest.q.k1.hundenamen.history.1.1f416779.webm",
+        "aac": "quest.q.k1.hundenamen.history.1.accb8f7d.m4a"
+      },
+      "textHash": "dbf596ff",
+      "speechHash": "dbf596ff",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:35.015Z",
+      "chars": 60,
+      "credits": 0,
+      "durationMs": 4804,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "3de00ff7e55f959c59d6e4df38447159dc96d3c98a56e7f4fe6eaa91ec58d353",
+      "sha256Raw": "fc7c3315c573f7e7c077d06bd4c1261df464f45ea37854ab8140ab9f00344a79"
+    },
+    "quest.q.k1.karlslust.history.0": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.history.0.4d23543f.webm",
+        "aac": "quest.q.k1.karlslust.history.0.4ab5a501.m4a"
+      },
+      "textHash": "e6be6aba",
+      "speechHash": "e6be6aba",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:32.432Z",
+      "chars": 219,
+      "credits": 0,
+      "durationMs": 16378,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "5a760d859ef5335a6dedfddddbecd20d16b0dfe95335bdfc07c78ac9abfe5c1a",
+      "sha256Raw": "180aea40db1595bf3173da9e8306d138a3ce3e10ef5fe73abf1a93bc93ea6ab2"
+    },
+    "quest.q.k1.karlslust.history.1": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.history.1.40de61fd.webm",
+        "aac": "quest.q.k1.karlslust.history.1.2dbf5bc9.m4a"
+      },
+      "textHash": "1fdaa9ba",
+      "speechHash": "1fdaa9ba",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:32.884Z",
+      "chars": 199,
+      "credits": 0,
+      "durationMs": 14682,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "4ce9ecd1b91a1a707c1c65dbeb4bc47f29fc7753115deeeacfe204c9aea5dcc2",
+      "sha256Raw": "95e5fba8ac67439849bc36a55bcc2ae1ee57879c890fbed5bef18da53301e97a"
+    },
+    "quest.q.k1.karlslust.history.2": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.history.2.365d3383.webm",
+        "aac": "quest.q.k1.karlslust.history.2.29fe9888.m4a"
+      },
+      "textHash": "8e4e1bad",
+      "speechHash": "8e4e1bad",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:33.476Z",
+      "chars": 292,
+      "credits": 0,
+      "durationMs": 22072,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "a5c11ed3c420479b6cd59d6af49e360a543a08594f0c5eb33b4b4f558e000f04",
+      "sha256Raw": "ad9634138884c51a51e5712485c9da08ec876cf85b3dc1af9f669509b042264f"
+    },
+    "quest.q.k1.karlslust.history.3": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.history.3.84f4cb8d.webm",
+        "aac": "quest.q.k1.karlslust.history.3.a22c0065.m4a"
+      },
+      "textHash": "e2d20d69",
+      "speechHash": "e2d20d69",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:33.907Z",
+      "chars": 143,
+      "credits": 0,
+      "durationMs": 13087,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "62b147322b7ab125b57767c47dded9c58c3d7ca0fe54a449e0b669a0a6004d09",
+      "sha256Raw": "4024af7716ca0669bdc7f82802ff532e1aad9c09412b03f1e133db23b0a91bd3"
+    },
+    "quest.q.k1.karlslust.offer.0": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.offer.0.5a909a57.webm",
+        "aac": "quest.q.k1.karlslust.offer.0.504b0b8e.m4a"
+      },
+      "textHash": "052f8fe2",
+      "speechHash": "052f8fe2",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:30.941Z",
+      "chars": 100,
+      "credits": 0,
+      "durationMs": 7354,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "c4d42ec4612d8265c42d1e9a92cc78dc6ffe8826b2090312acbe155231beb33f",
+      "sha256Raw": "62dca7fa8c3851c75574e0536f21e83b83d39ded92ddb5dde22e2d806f40789d"
+    },
+    "quest.q.k1.karlslust.offer.1": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.offer.1.54cd34bd.webm",
+        "aac": "quest.q.k1.karlslust.offer.1.8ae22448.m4a"
+      },
+      "textHash": "c869612c",
+      "speechHash": "c869612c",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:31.242Z",
+      "chars": 75,
+      "credits": 0,
+      "durationMs": 6773,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "1a2dd08721cc76c375e7126ac36273e496fdea7d4c22690781c93af39af4cd68",
+      "sha256Raw": "82f3f0c658ca2c04901d77d0a5fd50027def7491ebd7e61150c5816fa079b197"
+    },
+    "quest.q.k1.karlslust.progress.0": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.progress.0.f0e9dce6.webm",
+        "aac": "quest.q.k1.karlslust.progress.0.5437cc43.m4a"
+      },
+      "textHash": "afb5115b",
+      "speechHash": "afb5115b",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:31.533Z",
+      "chars": 74,
+      "credits": 0,
+      "durationMs": 5218,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "dce87cf93b2b115924eaa692df01b50dc885049688571f0580870373b40e4f02",
+      "sha256Raw": "b73c66f15daa3b9fd16f459b871ab7e0e1f78e755d42e950f37bc2042f38c830"
+    },
+    "quest.q.k1.karlslust.turnin_lines.0": {
+      "files": {
+        "opus": "quest.q.k1.karlslust.turnin_lines.0.7d16ab47.webm",
+        "aac": "quest.q.k1.karlslust.turnin_lines.0.6d1e328c.m4a"
+      },
+      "textHash": "953723a9",
+      "speechHash": "953723a9",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:31.840Z",
+      "chars": 97,
+      "credits": 0,
+      "durationMs": 6285,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "7e8a3661c3c57661ee418a3294c7dae3e06b111be23759909d012a144b8cdb88",
+      "sha256Raw": "4641741cb4070284b8d65bb137ae1375d3eedea749425584c04c8f1b7d643fed"
+    },
+    "quest.q.k1.kleider.history.0": {
+      "files": {
+        "opus": "quest.q.k1.kleider.history.0.67d0ba3c.webm",
+        "aac": "quest.q.k1.kleider.history.0.0bbe9aa9.m4a"
+      },
+      "textHash": "0c0a3d44",
+      "speechHash": "0c0a3d44",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:28.454Z",
+      "chars": 201,
+      "credits": 0,
+      "durationMs": 14803,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "6d2cb0dcacf1d7ab1ebbd851a771476960d4526e721e33539eaa17d3091627f1",
+      "sha256Raw": "38a44a4a9e0a1faca4feb28680a47f8d25ba742e6e15b04b06256c46ac27b8ae"
+    },
+    "quest.q.k1.zwinger.history.1": {
+      "files": {
+        "opus": "quest.q.k1.zwinger.history.1.febac014.webm",
+        "aac": "quest.q.k1.zwinger.history.1.1afa42ca.m4a"
+      },
+      "textHash": "73c4831b",
+      "speechHash": "73c4831b",
+      "speaker": "laub",
+      "provider": "moss",
+      "voiceId": "moss:laub:537c2310:102",
+      "model": "MOSS-TTS-v1.5@cdd3b91",
+      "licence": "apache-2.0-model",
+      "date": "2026-12-15T00:45:30.618Z",
+      "chars": 164,
+      "credits": 0,
+      "durationMs": 10474,
+      "attribution": "MOSS-TTS-v1.5, OpenMOSS, Apache-2.0",
+      "engine": {
+        "model": "MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a",
+        "tokenizer": "MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782",
+        "warmup": "v1"
+      },
+      "serviceKey": "97c807991b8532a6eb033c17dd53a6dc1488efb81c73019e8897b5f102d8e8f7",
+      "sha256Raw": "854a508dc741ef1af4caa4a40ef593064ddf0843e2115bc796c53c99972dd70c"
     },
     "solld.t.01": {
       "files": {

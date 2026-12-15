@@ -25,6 +25,18 @@ updated: 2026-12-09
 
 > Core dev team task (not community).
 
+## Progress 2026-12-15 (Laub, Marlene and Imhoff, local MOSS)
+
+- [x] Demo path voiced (PR `feat/voice-laub-demo`): `laub.t.probe`, `marlene.t.messstab`, `marlene.t.stab`,
+  `marlene.t.stab.b`, Imhoff's `imhoff.t.*` tour lines (group photo, rain walk, `walk.*`), every new K1 line of
+  Laub and Marlene (`laub.k1.*` incl. `brief`, `erlaubnis`, `musterung`; `marlene.k1.*`; `quest.q.k1.*`), and
+  `laub.combat.bossOpening.q.k1.lohn.buch`. The boss lesson is spoken from code, so `collectLines` now lists it
+  (`CODE_LINES` in `scripts/voice/lib.ts`, checked against `bossOpeningLesson('schuldbuch', false)`); with
+  Bullet-Time the longer text has no clip and murmurs.
+- Marlene's voice got `postprocess.maxPauseSec` 0.45 like Laub and Imhoff.
+- Each clip was checked by ASR (whisper-large-v3-turbo WER), speech duration per character, pauses, loudness
+  and clipping instead of by ear; failing takes were re-rolled.
+
 ## Train 33 recording follow-up
 
 - Record Mats's revised `mats.t.walk.quelle-wasser` line at the upper brook approach using the

@@ -9,11 +9,17 @@
  * partial). An Opus file that fails to decode is retried once as AAC, and Opus is then skipped for
  * the rest of the session; only when every file fails does the line murmur.
  */
+import { isBarkLine } from '../../../content/triggers';
 import type { AudioManager } from '../../../audio/audio';
 import { type LineTexts, type VoiceFormat, type VoiceManifest, type VoiceManifestEntry, Lru, clipCandidates, clipSeconds, clipUrl, entryKey, lookupClip, manifestUrl, opusPlayable, parseVoiceManifest } from './voiceManifest';
 
-/** Decoded clips kept (≈ 1 MB per 5 s of mono speech): a beat's lines plus the warmed ambient barks. */
-const CACHE_MAX = 40;
+/** Decoded story clips kept (≈ 1 MB per 5 s of mono speech): a beat's lines and the next beat's. */
+const CACHE_MAX = 16;
+/**
+ * Decoded ambient bark clips kept, in a cache of their own: a bark warm-up (about 53 clips) must
+ * never evict the beat clips above, or the first line of the next beat murmurs again.
+ */
+const BARK_CACHE_MAX = 64;
 /** Parallel fetch + decode jobs. */
 const CONCURRENCY = 3;
 /** Overflow drops the oldest background preloads (an old beat's lines). */
@@ -69,6 +75,9 @@ export class VoiceClips implements ClipProvider {
   private state: VoiceClipStats['manifest'] = 'idle';
   private manifest: VoiceManifest | null = null;
   private readonly cache = new Lru<string, AudioBuffer>(CACHE_MAX);
+  private readonly barkCache = new Lru<string, AudioBuffer>(BARK_CACHE_MAX);
+  /** Entry keys of bark lines (they live in `barkCache`). */
+  private readonly barkKeys = new Set<string>();
   private readonly inflight = new Set<string>();
   private readonly failed = new Set<string>();
   private readonly queue: { entry: VoiceManifestEntry; urgent: boolean }[] = [];
@@ -122,14 +131,14 @@ export class VoiceClips implements ClipProvider {
 
   cached(id: string): boolean {
     const entry = this.manifest?.lines[id];
-    return !!entry && this.cache.has(entryKey(entry));
+    return !!entry && this.store(entryKey(entry)).has(entryKey(entry));
   }
 
   stats(): VoiceClipStats {
     return {
       manifest: this.state,
       lines: this.manifest ? Object.keys(this.manifest.lines).length : 0,
-      cached: this.cache.size,
+      cached: this.cache.size + this.barkCache.size,
       loading: this.inflight.size,
       queued: this.queue.length,
       failed: this.failed.size,
@@ -154,7 +163,9 @@ export class VoiceClips implements ClipProvider {
     if (!m) return;
     for (const l of lines) {
       const entry = l.text !== undefined ? clipEntry(lookupClip(m, l.id, l.text, l.speaker)) : l.id && Object.prototype.hasOwnProperty.call(m.lines, l.id) ? m.lines[l.id] : undefined;
-      if (entry) this.want(entry, false);
+      if (!entry) continue;
+      if (l.id && isBarkLine(l.id)) this.barkKeys.add(entryKey(entry));
+      this.want(entry, false);
     }
     this.pump();
   }
@@ -166,7 +177,8 @@ export class VoiceClips implements ClipProvider {
     const r = lookupClip(this.manifest, id, text, speaker);
     if (r.kind === 'stale') this.stale++;
     if (r.kind !== 'clip') return null;
-    const buffer = this.cache.get(entryKey(r.entry));
+    if (isBarkLine(r.id)) this.barkKeys.add(entryKey(r.entry));
+    const buffer = this.store(entryKey(r.entry)).get(entryKey(r.entry));
     if (!buffer) {
       // too late for this line; a repeat of it will have it
       this.want(r.entry, true);
@@ -176,9 +188,14 @@ export class VoiceClips implements ClipProvider {
     return { id: r.id, entry: r.entry, buffer, seconds: clipSeconds(r.entry, buffer.duration) };
   }
 
+  /** The cache a clip lives in: barks apart from the story's own lines. */
+  private store(key: string): Lru<string, AudioBuffer> {
+    return this.barkKeys.has(key) ? this.barkCache : this.cache;
+  }
+
   private want(entry: VoiceManifestEntry, urgent: boolean): void {
     const f = entryKey(entry);
-    if (this.cache.has(f) || this.inflight.has(f) || this.failed.has(f)) return;
+    if (this.store(f).has(f) || this.inflight.has(f) || this.failed.has(f)) return;
     const queued = this.queue.findIndex((q) => entryKey(q.entry) === f);
     if (urgent) {
       if (queued >= 0) this.queue.splice(queued, 1);
@@ -222,7 +239,7 @@ export class VoiceClips implements ClipProvider {
       try {
         const ctx = await new Promise<AudioContext>((resolve) => this.audio.onUnlock(resolve));
         const buffer = await ctx.decodeAudioData(data);
-        this.cache.set(key, buffer);
+        this.store(key).set(key, buffer);
         this.lastFormat = c.format;
         return;
       } catch (err) {

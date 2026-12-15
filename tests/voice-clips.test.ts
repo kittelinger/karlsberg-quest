@@ -243,4 +243,24 @@ describe('VoiceClips', () => {
     expect(c.stats().lastFormat).toBe('legacy');
     expect(c.take('a', 'Hallo')).not.toBeNull();
   });
+
+  it('a bark warm-up never evicts the story beat clips (barks have their own bounded cache)', async () => {
+    const mk = (id: string) => [id, { files: { opus: `${id}.webm`, aac: `${id}.m4a` }, textHash: textHash('x'), durationMs: 1200 }] as const;
+    const beat = ['t1.01', 't1.02', 't1.03'];
+    const barks = Array.from({ length: 70 }, (_, i) => `hanne.bark.${String(i).padStart(2, '0')}`);
+    const s = server({ gate: false, manifest: { version: 1, lines: Object.fromEntries([...beat, ...barks].map(mk)) } });
+    const c = new VoiceClips(fakeAudio(), './', s.fetchFn, false);
+    c.preload(beat.map((id) => ({ id })));
+    await settle();
+    await vi.waitFor(() => expect(beat.every((id) => c.cached(id))).toBe(true));
+    for (let i = 0; i < barks.length; i += 6) {
+      c.preload(barks.slice(i, i + 6).map((id) => ({ id })));
+      await vi.waitFor(() => expect(c.cached(barks[Math.min(i + 5, barks.length - 1)]!)).toBe(true));
+    }
+    expect(beat.every((id) => c.cached(id))).toBe(true);
+    // the bark cache is bounded: the oldest barks are gone, the newest stay
+    expect(c.cached(barks[0]!)).toBe(false);
+    expect(c.cached(barks[69]!)).toBe(true);
+    expect(c.stats().cached).toBeLessThanOrEqual(16 + 64);
+  });
 });

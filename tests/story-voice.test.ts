@@ -202,6 +202,17 @@ it('warms the ambient bark clips in small chunks after a game starts', async () 
   expect(all.every((id) => id?.includes('.bark.'))).toBe(true);
 });
 
+it('re-warms the bark clips on a second game start', async () => {
+  const { events, preload, content } = await setupStoryVoice();
+  content.dialogue.set('hanne.bark.01', { id: 'hanne.bark.01', speaker: 'hanne', text_de: 'x', trigger: { event: 'bark:npc-near' } } as never);
+  events.emit('game:start', { resumed: false });
+  vi.advanceTimersByTime(3100);
+  preload.mockClear();
+  events.emit('game:start', { resumed: false });
+  vi.advanceTimersByTime(3100);
+  expect(preload.mock.calls.flatMap(([l]) => l.map((x) => x.id))).toContain('hanne.bark.01');
+});
+
 it('can replay a recording immediately on an explicit voice audition', async () => {
   const { hooks, take, dialogue } = await setupStoryVoice();
   const text = 'Willkommen an der Quelle.';

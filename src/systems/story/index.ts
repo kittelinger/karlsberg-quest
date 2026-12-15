@@ -755,7 +755,10 @@ class StoryRuntime {
    * has no beat to warm it, so its first play murmured (rehearsal 2).
    */
   private warmBarks(): void {
-    if (!this.clips || this.barkWarm) return;
+    if (!this.clips) return;
+    // a second game:start restarts the warm-up (clips already cached are skipped by the loader)
+    clearTimeout(this.barkWarm);
+    this.barkWarm = 0;
     const ids = [...this.ctx.content.dialogue.keys()].filter(isBarkLine);
     const CHUNK = 6;
     const step = (at: number): void => {

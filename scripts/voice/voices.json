@@ -29,7 +29,12 @@
       "provider": "moss",
       "reference": "laub-ref.wav",
       "seed": 102,
-      "lineSeeds": { "laub.bark.enter_fire.02": 1022, "laub.end.fest_verbrennen": 1021, "laub.horn.search": 1021, "laub.k4.weiter": 1021 },
+      "lineSeeds": {
+        "laub.bark.enter_fire.02": 1022,
+        "laub.end.fest_verbrennen": 1021,
+        "laub.horn.search": 1021,
+        "laub.k4.weiter": 1021
+      },
       "language": "German",
       "instruction": "A middle-aged man with a warm baritone voice, slightly formal, with dry humour. He speaks at a natural, brisk conversational pace.",
       "params": {
@@ -112,7 +117,9 @@
       "serviceVoice": "guest-test",
       "refSha256": "7acb49ed513b9c26b8fb645714b794fd62981bac1f5d99622ca98527c0d2fec5",
       "seed": 7,
-      "lineSeeds": { "player.t.wind": 8 },
+      "lineSeeds": {
+        "player.t.wind": 8
+      },
       "language": "German",
       "params": {
         "max_tokens": 150
@@ -254,7 +261,10 @@
       },
       "name": "MOSS casting peter-s7502",
       "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-peter-s7502 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick.",
-      "model": null
+      "model": null,
+      "lineSeeds": {
+        "peter.k4.05": 7511
+      }
     },
     "liese": {
       "provider": "moss",
@@ -445,7 +455,10 @@
       },
       "name": "MOSS casting wachen-s7801",
       "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-wachen-s7801 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'wachen' for: wache, wache2, soldat, soldat2, gardist, gardist-tor, kommissaer, menge, fuhrmann2.",
-      "model": null
+      "model": null,
+      "lineSeeds": {
+        "echo.k3.fackel.03": 7811
+      }
     },
     "fuhrmann2": {
       "provider": "moss",
@@ -639,6 +652,162 @@
       "name": "MOSS casting gaertnerei-s8002",
       "note": "TASK-014 casting 2026-12-15: synthetic MOSS design kq014-gaertnerei-s8002 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance), owner delegated the pick. Shared group voice 'gaertnerei' for: gaertner, hofgaertner, fuhrmann, mann, feuerwerker, handwerker.",
       "model": null
+    },
+    "pikeur": {
+      "provider": "moss",
+      "reference": "jostalt-ref.wav",
+      "seed": 8101,
+      "language": "German",
+      "$designInstruction": "Ein sehr alter Mann, über sechzig, der als Junge Hunde am Hof betreut hat und viel zu lange allein gelaufen ist. Dieselbe Person wie der freche Hundejunge, nur fünfzig Jahre älter: tiefere, raue, müde, warme Stimme, langsam, mit Pausen, ohne Eile. Er duzt sein Gegenüber. Wenn er von den Hunden spricht, wird er zart.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting jostalt-s8101",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-jostalt-s8101 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Old Jost (the pikeur of the finale, `jost.k4.*`, the unidentified `stimme`).",
+      "model": null
+    },
+    "stimme": {
+      "provider": "moss",
+      "reference": "jostalt-ref.wav",
+      "seed": 8101,
+      "language": "German",
+      "$designInstruction": "Ein sehr alter Mann, über sechzig, der als Junge Hunde am Hof betreut hat und viel zu lange allein gelaufen ist. Dieselbe Person wie der freche Hundejunge, nur fünfzig Jahre älter: tiefere, raue, müde, warme Stimme, langsam, mit Pausen, ohne Eile. Er duzt sein Gegenüber. Wenn er von den Hunden spricht, wird er zart.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting jostalt-s8101",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-jostalt-s8101 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Old Jost (the pikeur of the finale, `jost.k4.*`, the unidentified `stimme`).",
+      "model": null
+    },
+    "hanned": {
+      "provider": "moss",
+      "reference": "hanned-ref.wav",
+      "seed": 8202,
+      "language": "German",
+      "$designInstruction": "Eine Frau Anfang vierzig von heute, Mutter eines Teenagers. Warme, trockene, etwas müde Stimme, saarländisch gefärbt, direkt und freundlich, natürlich gesprochen, nicht gespielt.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting -hanned-s8202",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-hanned-s8202 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Present-day double of a 1789 figure; keeps its own identity (08-stimmen.md section 8).",
+      "model": null
+    },
+    "peterd": {
+      "provider": "moss",
+      "reference": "peterd-ref.wav",
+      "seed": 8302,
+      "language": "German",
+      "$designInstruction": "Ein fünfzehnjähriger Junge von heute, mitten im Stimmbruch. Etwas gelangweilt, schnoddrig, aber nicht unfreundlich, natürlich gesprochen, nicht gespielt.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting -peterd-s8302",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-peterd-s8302 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Present-day double of a 1789 figure; keeps its own identity (08-stimmen.md section 8).",
+      "model": null
+    },
+    "liesed": {
+      "provider": "moss",
+      "reference": "liesed-ref.wav",
+      "seed": 8402,
+      "language": "German",
+      "$designInstruction": "Eine Frau Mitte fünfzig von heute, die gern näht und alles in die Hand nimmt. Warme, herzliche, praktische Stimme, ein bisschen resolut, natürlich gesprochen, nicht gespielt.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting -liesed-s8402",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-liesed-s8402 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Present-day double of a 1789 figure; keeps its own identity (08-stimmen.md section 8).",
+      "model": null
+    },
+    "mannd": {
+      "provider": "moss",
+      "reference": "mannd-ref.wav",
+      "seed": 8502,
+      "language": "German",
+      "$designInstruction": "Ein Mann Mitte vierzig von heute, der als Hobby zeichnet. Freundliche, ruhige, leicht verlegene Stimme, ein bisschen nerdig, natürlich gesprochen, nicht gespielt.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting -mannd-s8502",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-mannd-s8502 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Present-day double of a 1789 figure; keeps its own identity (08-stimmen.md section 8).",
+      "model": null
+    },
+    "herzogd": {
+      "provider": "moss",
+      "reference": "herzogd-ref.wav",
+      "seed": 8603,
+      "language": "German",
+      "$designInstruction": "Ein pensionierter Autohändler Ende sechzig von heute mit Schiebermütze und leichtem Schnupfen. Rauhe, heisere, behäbige Stimme, laut und gutmütig, ein bisschen vorlaut, saarländisch gefärbt, natürlich gesprochen, nicht gespielt.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting -herzogd-s8603",
+      "note": "TASK-014 casting round 2 (2026-12-15): synthetic MOSS design kq014b-herzogd-s8603 (written description + seed, no reference, no real person) picked by objective metrics (F0, WER, pace, tails, MFCC distance to every cast voice), owner delegated the pick. Present-day double of a 1789 figure; keeps its own identity (08-stimmen.md section 8).",
+      "model": null
+    },
+    "schuegens": {
+      "provider": "moss",
+      "reference": "wachen-ref.wav",
+      "seed": 7801,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Wachmann im ausgehenden achtzehnten Jahrhundert. Fester mittlerer Ton, deutliche Anlaute. Ein Zuruf trägt über einen Hof. Zum Kameraden spricht er leiser, trocken und dienstlich. Natürlich gesprochenes Deutsch, auch für die Soldaten der Februarnacht und des Sommers.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting wachen-s7801",
+      "note": "TASK-014 casting round 2: shares the guards' service voice (seed 7801). Schügens is the Leibjäger of a sourced paraphrase (M1910 p. 422 f.); a service voice fits a huntsman reporting to the Duke.",
+      "model": null
+    },
+    "pfeffel": {
+      "provider": "moss",
+      "reference": "dienerschaft-ref.wav",
+      "seed": 7902,
+      "language": "German",
+      "$designInstruction": "Ein erwachsener Bediensteter auf einem deutschen Hof um 1789. Helle, unaufdringliche Mittellage. Er ist gewohnt, im Gehen eine Nachricht weiterzugeben. Vor der Herrschaft ist er genau und höflich, unter Kollegen knapp und trocken. Leise, aber gut verständlich.",
+      "scaleMaxTokensToText": true,
+      "params": {
+        "max_tokens": 1000
+      },
+      "postprocess": {
+        "maxPauseSec": 0.45
+      },
+      "name": "MOSS casting dienerschaft-s7902",
+      "note": "TASK-014 casting round 2: shares the household voice (seed 7902). Pfeffel speaks one sourced paraphrase (M1910 p. 423), an urgent official message.",
+      "model": null,
+      "lineSeeds": {
+        "echo.k2.orangerie.03": 7911
+      }
     }
   },
   "$alternatives": {

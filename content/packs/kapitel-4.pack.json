@@ -1430,7 +1430,7 @@
     },
     {
       "id": "jost.k4.01",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Du riechst immer noch nach Regen von morgen. Jetzt weiß ich, warum. Du kommst von morgen.",
       "trigger": {
         "event": "npc:talk",
@@ -1442,7 +1442,7 @@
     },
     {
       "id": "jost.k4.02",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Die Meute reißt nicht. Sie stellt. Das hab ich dir gesagt, da war ich dreizehn.",
       "trigger": {
         "event": "npc:talk",
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "jost.k4.03",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Ich hab sie rausgelassen, in der Nacht vom Feuer. Dann bin ich ihnen nach. Ich hab sie nie wieder eingefangen. Wer nicht abgeblasen wird, läuft weiter. Und ich bin mitgelaufen.",
       "trigger": {
         "event": "npc:talk",
@@ -1464,7 +1464,7 @@
     },
     {
       "id": "jost.k4.04",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Was keiner mehr weiß, frisst der Berg. Wer zu lang drin ist in dem, was keiner mehr weiß, den frisst er mit. Wir haben jeden heimgetrieben, bevor es so weit war. Jeden.",
       "trigger": {
         "event": "npc:talk",
@@ -1476,7 +1476,7 @@
     },
     {
       "id": "jost.k4.05",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Nur den Geometer nicht. Der hat sich nicht hingelegt.",
       "trigger": {
         "event": "npc:talk",
@@ -1488,7 +1488,7 @@
     },
     {
       "id": "jost.k4.06",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Jetzt haben sie Namen. Gut. Diane. Sultan. Fanfare. Rauhreif. Bijou. Jetzt hat sie einer beim Namen genannt, der nicht ich bin.",
       "trigger": {
         "event": "npc:talk",
@@ -1499,7 +1499,7 @@
     },
     {
       "id": "jost.k4.07",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Da. Abblasen musst du. Ich kann’s nicht. Ich hab’s nie gelernt, ich kann nur anblasen.",
       "trigger": {
         "event": "npc:talk",
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "jost.k4.08",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Die Chronik ist voll, glaub ich. Was du damit machst, ist deine Sache. Ich hab nur aufgepasst.",
       "trigger": {
         "event": "story:beat",
@@ -1521,7 +1521,7 @@
     },
     {
       "id": "jost.k4.09",
-      "speaker": "jost",
+      "speaker": "pikeur",
       "text_de": "Tief Luft. Drei lange Töne, und jeden halten. Mehr ist es nicht.",
       "trigger": {
         "event": "story:beat",

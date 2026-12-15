@@ -233,7 +233,7 @@ describe('Kapitel 4: Jost hands over the horn and the player blows it', () => {
     // the horn is in the bag before it is blown: the hand-over pays it, the beat before ends on it
     expect(story.beats.find((b) => b.id === 'k4_13')!.complete).toEqual({ quest: { id: 'q.k4.stellen', state: 'done' } });
     expect(lines.get('jost.k4.07')!.text_de).toContain('Abblasen musst du');
-    expect(lines.get('jost.k4.09')).toMatchObject({ speaker: 'jost', once: true });
+    expect(lines.get('jost.k4.09')).toMatchObject({ speaker: 'pikeur', once: true });
     // Jost and the resting hounds stay until the horn has been blown
     const before = story.beats.find((b) => b.id === 'k4_13')!;
     expect(JSON.stringify(before.exit)).not.toMatch(/despawn|hunt:tableau/);

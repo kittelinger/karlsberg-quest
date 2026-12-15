@@ -76,7 +76,7 @@ test.describe('art foundation', () => {
     await expect(list).toContainText('Herbststräucher und trockene Blütenstände (FIKTION): Karlsberg Quest — CC0-1.0');
     await expect(list.locator('a').first()).toHaveAttribute('href', /^https:\/\/polyhaven\.com\//);
     const voiceSummary = page.getByTestId('voice-licences-summary');
-    await expect(voiceSummary).toContainText('Stimmen von Quirin Laub, Marlene, Gerold Imhoff, Herr Soll, Jost Fendel, Mats, Jost, Kanzlist Soll, Hanne, Mannlich (Vorleser), Peter, Liese, Erzählerin des Epilogs, Wachen und Soldaten, Dienerschaft und Gärtner und Handwerker: synthetisch, lokal erzeugt mit MOSS-TTS-v1.5 (Apache-2.0); Ausgabe CC0. Keine echte Person, keine nachgeahmte Stimme.');
+    await expect(voiceSummary).toContainText('Stimmen von Quirin Laub, Marlene, Gerold Imhoff, Herr Soll, Jost Fendel, Mats, Jost, Kanzlist Soll, Hanne, Mannlich (Vorleser), Peter, Liese, Erzählerin des Epilogs, Wachen und Soldaten, Dienerschaft, Gärtner und Handwerker, Jost als alter Mann, Hanne Matz, Peter Matz, Liese Wendling, Christian Mann und Carl Herzog: synthetisch, lokal erzeugt mit MOSS-TTS-v1.5 (Apache-2.0); Ausgabe CC0. Keine echte Person, keine nachgeahmte Stimme.');
     await expect(voiceSummary).toContainText('Die Stimme von Jan Eric Rippel wird mit Erlaubnis des Sprechers verwendet, ist nicht unter CC0 lizenziert und darf außerhalb von Karlsberg Quest nicht weiterverwendet werden.');
     await expect(page.getByTestId('voice-licences')).toContainText('Seed 102, Referenz 537c2310');
   });

@@ -15,6 +15,14 @@ const E = { museum: 'museum', burn: 'burn', keep: 'keep' };
 
 const line = (id, block, text, cond) => say(id, 'epilog', text, ep(block, cond), { once: false });
 
+/** 6.3 Gegenstand per ending: [flag.k3_objekt value, museum, burn, keep]; also copied to the fallback epilogue by --story. */
+const OBJEKTE = [
+  ['tuergriff', 'Daneben: ein Türgriff. Er war an der Tür zum Festsaal. Die Wand dahinter hat Matthes gemauert.', 'Den Türgriff habe ich behalten. Eine Tür, die es nicht mehr gibt, braucht trotzdem einen Griff.', 'Der Türgriff liegt im Rucksack bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe.'],
+  ['dukat', 'Daneben: ein Dukat mit dem Bild des Schlosses. Einen solchen bekam ein Bauer aus Rohrbach, oder auch nicht.', 'Den Dukaten habe ich Marlene gegeben. Sie sagt, sie kauft sich nichts davon.', 'Der Dukat liegt im Rucksack. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich.'],
+  ['uhr', 'Daneben: eine vergoldete Uhr mit Alabaster. Sie geht noch. Sie weiß nicht, was passiert ist.', 'Die Uhr habe ich behalten, im Rucksack. Ich ziehe sie jeden Sonntag auf.', 'Die Uhr tickt im Rucksack, neben der Bussole. Laub sagt, sie geht vor.'],
+  ['nichts', 'Daneben: nichts. Das Fach ist leer, und auf dem Schild steht: „Was nicht gerettet wurde.“', 'Gerettet habe ich nichts. Das ist auch eine Antwort.', 'Im Rucksack ist Platz für etwas, das ich nicht genommen habe.'],
+];
+
 const dialogue = [
   // 1. Übergang (der Morgen und die Abdrücke im Raureif: k4_14, cue end-prints)
   ...seq(beat('end.morgen'), [
@@ -53,12 +61,7 @@ const dialogue = [
     ...(slot.offen ? [line(`epilog.${slot.id}.offen`, slot.id, slot.offen, { flag: slot.deeds[0][0].flag, value: 'offen' })] : []),
   ]),
   // 6.3 Gegenstand (flag.k3_objekt) per ending
-  ...[
-    ['tuergriff', 'Daneben: ein Türgriff. Er war an der Tür zum Festsaal. Die Wand dahinter hat Matthes gemauert.', 'Den Türgriff habe ich behalten. Eine Tür, die es nicht mehr gibt, braucht trotzdem einen Griff.', 'Der Türgriff liegt im Rucksack bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe.'],
-    ['dukat', 'Daneben: ein Dukat mit dem Bild des Schlosses. Einen solchen bekam ein Bauer aus Rohrbach, oder auch nicht.', 'Den Dukaten habe ich Marlene gegeben. Sie sagt, sie kauft sich nichts davon.', 'Der Dukat liegt im Rucksack. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich.'],
-    ['uhr', 'Daneben: eine vergoldete Uhr mit Alabaster. Sie geht noch. Sie weiß nicht, was passiert ist.', 'Die Uhr habe ich behalten, im Rucksack. Ich ziehe sie jeden Sonntag auf.', 'Die Uhr tickt im Rucksack, neben der Bussole. Laub sagt, sie geht vor.'],
-    ['nichts', 'Daneben: nichts. Das Fach ist leer, und auf dem Schild steht: „Was nicht gerettet wurde.“', 'Gerettet habe ich nichts. Das ist auch eine Antwort.', 'Im Rucksack ist Platz für etwas, das ich nicht genommen habe.'],
-  ].flatMap(([v, a, b, c]) => [
+  ...OBJEKTE.flatMap(([v, a, b, c]) => [
     line(`epilog.objekt.${v}.museum`, 'objekt', a, { ending: E.museum, flag: 'flag.k3_objekt', value: v }),
     line(`epilog.objekt.${v}.burn`, 'objekt', b, { ending: E.burn, flag: 'flag.k3_objekt', value: v }),
     line(`epilog.objekt.${v}.keep`, 'objekt', c, { ending: E.keep, flag: 'flag.k3_objekt', value: v }),
@@ -91,6 +94,8 @@ if (process.argv.includes('--story')) {
     deeds: slot.deeds.map(([d, text]) => ({ flag: d.flag, eq: d.eq, text })),
     text: { offen: slot.offen },
   }));
+  if (!e.object) throw new Error('fallback epilogue has no object block');
+  e.object.text = Object.fromEntries(OBJEKTE.map(([v, museum, burn, keep]) => [v, { museum, burn, keep }]));
   writeFileSync(file, JSON.stringify(story, null, 2) + '\n');
   console.log('wrote 05-enden.story.json epilogue');
 } else if (updated !== source) {

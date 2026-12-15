@@ -37,6 +37,19 @@ updated: 2026-12-09
 - Each clip was checked by ASR (whisper-large-v3-turbo WER), speech duration per character, pauses, loudness
   and clipping instead of by ear; failing takes were re-rolled.
 
+- [x] Rest of Laub and Marlene voiced (PR `feat/voice-laub-rest`): chapters 2 to 4, quest lines, Laub's barks and
+  horn lines, Marlene's `marlene.gen.*` barks, endings, and the stale re-recordings `laub.k2.augen`,
+  `laub.k2.augen.dunkel`, `laub.k2.sichern`, `laub.k2.gitter`, `laub.k3.draussen`, `laub.k3.jaguar`,
+  `laub.k4.x.kuppe`, `laub.k4.x.relief`, `laub.k4.x.brecher`, `laub.k4.hof-retry`, `laub.k4.x.rueckweg`. The `speech.json` override of `laub.k4.x.allee` was dropped (its words differed from the
+  subtitle). The orphaned entries
+  `laub.k1.enge` and `laub.k2.sicher` are pruned. `laub.k4.graben.ambush` is no longer in the content.
+- Skipped on purpose: `marlene.k4.ruf` (its `speech.json` override adds words the subtitle does not show, which
+  `tests/campaign-text.test.ts` rejects; align override and subtitle first; Marlene's K4 present-day lines are
+  on hold anyway), `marlene.end.morgen` and `marlene.end.behalten` (listed above for rewriting).
+  `laub.k3.x.strohmann_2` and `laub.k3.x.hanne_pforte` keep their existing clips, which still say "E": replace
+  the wording and re-record them with the Chapter 4 pass. Imhoff's lines outside `imhoff.t.*` are not part of
+  this batch. Speakers without a cast voice are still open (another PR).
+
 ## Train 33 recording follow-up
 
 - Record Mats's revised `mats.t.walk.quelle-wasser` line at the upper brook approach using the

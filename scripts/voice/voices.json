@@ -29,6 +29,7 @@
       "provider": "moss",
       "reference": "laub-ref.wav",
       "seed": 102,
+      "lineSeeds": { "laub.bark.enter_fire.02": 1022, "laub.end.fest_verbrennen": 1021, "laub.horn.search": 1021, "laub.k4.weiter": 1021 },
       "language": "German",
       "instruction": "A middle-aged man with a warm baritone voice, slightly formal, with dry humour. He speaks at a natural, brisk conversational pace.",
       "params": {

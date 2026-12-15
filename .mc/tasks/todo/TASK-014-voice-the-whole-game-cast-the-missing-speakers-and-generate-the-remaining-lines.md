@@ -329,3 +329,30 @@ a line is current when its manifest `textHash` equals the live display text.
   (a handwritten note signed by Jost, not speech), `marlene.k4.ruf` (override and subtitle differ),
   `soll.k3.05` (addresses a surveyor), the Mannlich quotations (held until 1 Jan 2027, PRD Q-10) and the
   tour walk lines `solld.t.*`, `jostd.t.*`, `mats.t.*` (demo path, separate change).
+
+### Casting round 2 (2026-12-15, agent on the owner's delegation, picks by objective metrics)
+
+Written description plus seed only, no reference, no real person. Candidates were rendered through
+`run_batch.sh` (heavy lock) and ranked on F0 (parselmouth), whisper-large-v3-turbo WER, characters per second,
+tail, longest pause, and the z-scored MFCC 1-12 distance to every cast voice (clip means over up to 30
+production clips per speaker; median between-voice distance in the cast 4.16, 10th percentile 3.07).
+
+| Role | Pick | F0 Hz | WER | Nearest cast voices (distance) | Why |
+| --- | --- | ---: | ---: | --- | --- |
+| Old Jost (`pikeur`, `jost.k4.01` to `09`, `stimme`) | `kq014b-jostalt-s8101` | 86 | 0.06 | diener 3.15, gaertner 3.8, laub 5.16 | The only one of three seeds that sounds old: the other two were 176 Hz (female range) and 260 Hz (a boy, 2.25 from the young Jost). The 0.06 is „bin's“ heard as „Just“. Same character, fifty years on, so deep and slow rather than close to the boy's MFCC (7.3). |
+| `hanned` (Hanne Matz, mother) | `kq014b-hanned-s8202` | 118 | 0.00 | hanne 3.69, gaertner 3.79 | The other seed was 94 Hz (male range). |
+| `peterd` (Peter Matz, 15) | `kq014b-peterd-s8302` | 142 | 0.09 | solld 3.31, laub 3.42 | Natural pace (14.6 cps), no tail; the other seed sat 2.58 from the gardener voice. |
+| `liesed` (Liese Wendling) | `kq014b-liesed-s8402` | 150 | 0.07 | gaertner 3.55, soll 4.04 | The other seed was 88 Hz (male range). |
+| `mannd` (Christian Mann) | `kq014b-mannd-s8502` | 156 | 0.11 | solld 2.93, gaertner 3.16 | Four seeds, all with WER 0.11 to 0.17 (the ASR writes „habe“ for „hab“); this one has the shortest pause and a natural pace. |
+| `herzogd` (Carl Herzog) | `kq014b-herzogd-s8603` | 114 | 0.00 | diener 2.94, gaertner 3.22 | Four seeds; the first two sat 2.3 and 2.9 from the servants, this one has the retired dealer's rough voice and the best separation with WER 0. |
+
+Mapped without a new voice: `schuegens` uses the guards' voice (a Leibjäger's sourced paraphrase, M1910 p. 422 f.)
+and `pfeffel` the household voice (one urgent official paraphrase, p. 423). `esebeck`, `landremont` and
+`herzog` quote Mannlich verbatim and stay on hold with the other Mannlich quotations (PRD Q-10, 1 Jan 2027).
+`stimme` („Leg dich hin.“) uses old Jost's voice: the finale reveals that it is him. The `jost.k4.*` lines now
+carry the speaker `pikeur` (display name unchanged: „Jost“), so they take the old voice.
+The credit spotlight lines of the modern doubles (`*.fest`) stay murmur, see the audit above.
+
+ASR cannot judge `peter.k4.05` („Hü.“) and `echo.k3.fackel.03` („Ça ira!“), and a spoken-form override must keep
+the subtitle's letters. They are accepted as takes if the duration (0.3 to 3 s) and loudness are sane and the take is
+not noise, a tail or a repeat. This is a documented exception to the WER rule, nothing else.

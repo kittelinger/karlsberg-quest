@@ -80,7 +80,7 @@ describe('voice credits in LICENSES.json', () => {
     const synthetic = credits.filter((c) => c.speaker !== 'player');
     const speakers = synthetic.map((c) => c.speaker);
     expect(speakers.sort()).toEqual(expect.arrayContaining(['imhoff', 'jostd', 'laub', 'marlene', 'mats', 'solld']));
-    expect(speakers).toEqual(expect.arrayContaining(['jost', 'soll', 'hanne', 'mannlich', 'peter', 'liese', 'epilog', 'wache', 'diener', 'gaertner']));
+    expect(speakers).toEqual(expect.arrayContaining(['jost', 'soll', 'hanne', 'mannlich', 'peter', 'liese', 'epilog', 'wache', 'diener', 'gaertner', 'pikeur', 'stimme', 'hanned', 'peterd', 'liesed', 'mannd', 'herzogd', 'schuegens', 'pfeffel']));
     expect(new Set(speakers).size).toBe(speakers.length);
     for (const c of synthetic) {
       expect(c).toMatchObject({ provider: 'moss', tool: 'MOSS-TTS-v1.5 (OpenMOSS)', toolLicence: 'Apache-2.0', outputLicence: 'CC0-1.0', generatedLocally: true, note: 'synthetic voice, no real person' });
@@ -105,7 +105,7 @@ describe('voice credits in LICENSES.json', () => {
 describe('voice licence summary', () => {
   it('credits the synthetic voices and the player under their respective output licences', () => {
     expect(voiceLicencesSummary(credits)).toBe([
-      'Stimmen von Quirin Laub, Marlene, Gerold Imhoff, Herr Soll, Jost Fendel, Mats, Jost, Kanzlist Soll, Hanne, Mannlich (Vorleser), Peter, Liese, Erzählerin des Epilogs, Wachen und Soldaten, Dienerschaft und Gärtner und Handwerker: synthetisch, lokal erzeugt mit MOSS-TTS-v1.5 (Apache-2.0); Ausgabe CC0. Keine echte Person, keine nachgeahmte Stimme.',
+      'Stimmen von Quirin Laub, Marlene, Gerold Imhoff, Herr Soll, Jost Fendel, Mats, Jost, Kanzlist Soll, Hanne, Mannlich (Vorleser), Peter, Liese, Erzählerin des Epilogs, Wachen und Soldaten, Dienerschaft, Gärtner und Handwerker, Jost als alter Mann, Hanne Matz, Peter Matz, Liese Wendling, Christian Mann und Carl Herzog: synthetisch, lokal erzeugt mit MOSS-TTS-v1.5 (Apache-2.0); Ausgabe CC0. Keine echte Person, keine nachgeahmte Stimme.',
       'Die Stimme von Jan Eric Rippel wird mit Erlaubnis des Sprechers verwendet, ist nicht unter CC0 lizenziert und darf außerhalb von Karlsberg Quest nicht weiterverwendet werden.',
     ].join(' '));
   });

@@ -1028,22 +1028,22 @@
         "tuergriff": {
           "museum": "Daneben: ein Türgriff. Er war an der Tür zum Festsaal. Die Wand dahinter hat Matthes gemauert.",
           "burn": "Den Türgriff habe ich behalten. Eine Tür, die es nicht mehr gibt, braucht trotzdem einen Griff.",
-          "keep": "Der Türgriff liegt in der Schublade bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe."
+          "keep": "Der Türgriff liegt im Rucksack bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe."
         },
         "dukat": {
           "museum": "Daneben: ein Dukat mit dem Bild des Schlosses. Einen solchen bekam ein Bauer aus Rohrbach, oder auch nicht.",
           "burn": "Den Dukaten habe ich Marlene gegeben. Sie sagt, sie kauft sich nichts davon.",
-          "keep": "Der Dukat liegt in der Schublade. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich."
+          "keep": "Der Dukat liegt im Rucksack. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich."
         },
         "uhr": {
           "museum": "Daneben: eine vergoldete Uhr mit Alabaster. Sie geht noch. Sie weiß nicht, was passiert ist.",
-          "burn": "Die Uhr steht bei mir zu Hause. Ich ziehe sie jeden Sonntag auf.",
-          "keep": "Die Uhr tickt in der Schublade, neben der Bussole. Laub sagt, sie geht vor."
+          "burn": "Die Uhr habe ich behalten, im Rucksack. Ich ziehe sie jeden Sonntag auf.",
+          "keep": "Die Uhr tickt im Rucksack, neben der Bussole. Laub sagt, sie geht vor."
         },
         "nichts": {
           "museum": "Daneben: nichts. Das Fach ist leer, und auf dem Schild steht: „Was nicht gerettet wurde.“",
           "burn": "Gerettet habe ich nichts. Das ist auch eine Antwort.",
-          "keep": "In der Schublade ist Platz für etwas, das ich nicht genommen habe."
+          "keep": "Im Rucksack ist Platz für etwas, das ich nicht genommen habe."
         }
       }
     },

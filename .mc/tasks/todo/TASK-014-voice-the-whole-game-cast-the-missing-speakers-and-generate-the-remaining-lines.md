@@ -147,10 +147,10 @@ reassess its wording before the next chapter 4 batch.
 5. Keep within the size budget; if needed, lower bitrates or skip barks.
 
 ## Acceptance Criteria
-- [ ] Every speaker with 3 or more text-final lines has a cast voice (owner-picked for the main characters)
-- [ ] All text-final lines voiced; blocked lines listed
-- [ ] Credits per voice in `LICENSES.json`; `tests/voice-assets.test.ts` green; size under 60 MB
-- [ ] `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build` pass
+- [x] Every speaker with 3 or more text-final lines has a cast voice (agent-picked by objective metrics on the owner's delegation; the owner may override)
+- [x] All text-final lines voiced; blocked lines listed (see "Casting result": skipped lines and speakers without a voice)
+- [x] Credits per voice in `LICENSES.json`; `tests/voice-assets.test.ts` green; size under 60 MB (39 MB after #268, 50 MB after #269)
+- [x] `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build` pass
 
 ## Plan
 
@@ -302,6 +302,8 @@ and the epilogue narrator have no voice yet. Next step is the owner's: render th
 batches, pick one seed per role by ear and run `moss-run` for the auditions (commands under
 "Owner commands"). After that, agents can queue chapter batches; the 333 ungenerated lines of the
 already cast speakers also need an owner `moss-run`.
+- 2026-12-15 — Agent run on the owner's delegation. 20 designs rendered, 10 picks registered, 253 lines voiced (K1 91 in #268; K2-K4 116, barks 9, epilogue 37 in #269), 22 clips re-rolled once and 2 twice. `public/voice/` is about 39 MB after #268 and about 50 MB after #269. `hanne`'s reference carries a long hesitation that sometimes shows up as 1-3 s pauses below the -50 dB pause-cap threshold; re-rolls fixed them. `peter.k4.05` („Hü.“) and `echo.k3.fackel.03` („Ça ira!“) could not be voiced (a spoken-form override must keep the subtitle's letters), so they stay murmur. Still open: older Jost (`jost.k4.*`), modern doubles, named historical persons, Mannlich quotations (page-image check).
+
 %% mc-links: [[SPR-001]] %%
 
 - Record `laub.k1.enge.kreis`, the short boundary rule Laub gives before the first Die Enge wave.

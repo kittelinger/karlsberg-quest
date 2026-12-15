@@ -1147,7 +1147,14 @@ class Travel {
       this.journeyLocks.add(owner);
       this.endJourney();
     };
-    ev.on('shift:begin', () => lockJourney('shift'));
+    ev.on('shift:begin', () => {
+      lockJourney('shift');
+      // the route search pauses during and after the shift: the old era's trail and marker go now
+      this.trail.clear();
+      this.wayBlocked = false;
+      this.setWayMarker(null);
+      this.trailFor = '';
+    });
     const quietAfterReturn = () => {
       this.offCourseFor = 0;
       this.quietFor = 0;

@@ -22,6 +22,7 @@ This is the single, living source of truth for the game. It lives in the repo, n
 
 | Version | Date | Change |
 | --- | --- | --- |
+| unreleased | 2026-12-15 | **1.0 stays German-only (D-013).** English localisation moves from M9 to 1.1 ([TASK-247](../.mc/tasks/todo/TASK-247-english-localisation-1-1.md)); the rating self-check draft is [`release/rating.md`](release/rating.md) and the press kit is [`press/README.md`](press/README.md). |
 | unreleased | 2026-12-14 | **Mist right after Laub's introduction.** The guided first fight starts with no pause after Laub's introduction in 1789 (0.4 s earlier); his „Achtung“ comes with the mist. The rest of the wait after the time shift is the spoken introduction itself. |
 | unreleased | 2026-12-09 | **Group photo pose.** While the phone is up at the car park photo, the tour group looks into the lens and waves now and then, each visitor on their own rhythm, so about a third wave at a time and never all at once. Reduced motion keeps the look without waves. The pose ends when the phone goes down or the group walks on. |
 | unreleased | 2026-12-09 | **Short-screen HUD.** Palace room labels stay on one line, and the shortest phone hides compass distances during the radio. Indoor lead bends advance with a clear next leg within 1.6 m. The staff tutorial waits during fire and fights. Room announcements expire on leaving, and a pickup notice covered by the radio for its entire lifetime is dropped. |
@@ -844,10 +845,10 @@ gantt
 | M6 | Chapter 1 "Der Hof" + mobile | The 1789 court, Hanne's wages, the menagerie; touch walking (R-3); mobile LOD pass | Ch. 1 is playable on desktop and on one mid-range phone |
 | M7 | Chapter 2 "Die Flucht" | The winter night race, Nikel Pfeiffer, the Parforcejagd set piece | Ch. 2 is playable; the hunt is tuned for a long chase |
 | M8 | Chapter 3 + Chapter 4 + endings | The slice grown into Ch. 3; wandering stones, Steinfraß, three endings | Full campaign of 5–7 hours playable end to end |
-| M9 | 1.0 release | English localisation, rating self-check (IARC / USK), full playtest, press kit | 1.0 is public; no open blocker bugs |
+| M9 | 1.0 release | ~~English localisation~~ (moved to 1.1, D-013, [TASK-247](../.mc/tasks/todo/TASK-247-english-localisation-1-1.md)), rating self-check (IARC / USK; draft in [`release/rating.md`](release/rating.md)), full playtest, press kit ([`press/README.md`](press/README.md)) | 1.0 is public (German only); no open blocker bugs |
 | M-RPG | Action-RPG rework (D-008) | Quest givers and quest chains for all chapters, real-time combat against spectral enemies, XP / levels / talents / loot, the Journal replacing the Chronik board | **Done 2026-11-16 (v0.3.1):** all chapters play as quest chains from new game to credits in the campaign e2e; no quiz remains. Open: §14 of `docs/ACTION-RPG.md` |
 
-**Cut order if time runs short** (cut first at the top): voice acting → English localisation → Röntgenblick skill → menagerie side quests → Ch. 4 shrinks to the epilogue → mobile moves after 1.0.
+**Cut order if time runs short** (cut first at the top): voice acting → English localisation (cut on 2026-12-15, D-013) → Röntgenblick skill → menagerie side quests → Ch. 4 shrinks to the epilogue → mobile moves after 1.0.
 
 ## 11. Risks & open questions
 
@@ -868,13 +869,13 @@ gantt
 ### 11.2 Open questions
 
 - **Q-1 Name:** "Karlsberg Quest", "Die Asche vom Karlsberg", "Hundskarl", or "Saarpfalz-Chroniken"? **Lean:** keep "Karlsberg Quest" as the working title and decide at M4.
-- **Q-2 Rating:** 16+ (D-001) gives room for real dread but loses schools and families, which IDEA.md wanted. A 12+ version would reach them. **Lean:** design for 16+, keep gentle mode, and recheck before M5 what a free browser game needs under German youth-protection law.
+- **Q-2 Rating:** 16+ (D-001) gives room for real dread but loses schools and families, which IDEA.md wanted. A 12+ version would reach them. **Lean:** design for 16+, keep gentle mode, and recheck before M5 what a free browser game needs under German youth-protection law. Draft answers for the IARC questionnaire and the USK self-check: [`release/rating.md`](release/rating.md) (2026-12-15).
 - ~~**Q-3 Engine path**~~ → answered by D-005.
 - **Q-4 Capacity:** how many hours a week go into this? The milestone dates assume about 20.
 - **Q-5 Art:** own work, open-licence assets, or AI-generated with a licence check? **Lean:** AI-assisted concepts, final portraits by hand or with a clear licence trail.
 - ~~**Q-6 Voice**~~ → the compass and other speakers use locally generated dialogue clips. The
   procedural audio policy in D-007 and D-009 still applies to sound effects and ambience.
-- **Q-7 Languages:** German first; English at 1.0? **Lean:** yes.
+- ~~**Q-7 Languages**~~ → **decided 2026-12-15 (D-013): 1.0 is German-only; English follows in 1.1** ([TASK-247](../.mc/tasks/todo/TASK-247-english-localisation-1-1.md)). The i18n layer (`src/i18n/`) is ready; the story, quest and codex text is not translated. Reasons: the cut order puts English right after voice acting; all voice acting is German and was only just finished; a rushed translation of all story, quest and codex text in the last two weeks is a quality risk; the setting and first audience are regional.
 - **Q-8 Review partner:** who checks history before release: the Historisches Museum, the city of Homburg, or the Landesdenkmalamt? **Lean:** ask at M4.
 - **Q-9 Learning goals:** keep IDEA.md's goals (explain LiDAR, "look, don't dig") as secondary goals? **Lean:** yes (written for the earlier surveyor concept; recheck for the tour).
 - **Q-10 Mannlich quotes:** most echo quotes come from the 1910 German edition of Mannlich's memoirs, translated by Eugen Stollreither (d. 31 Mar 1956, [Deutsche Biographie](https://www.deutsche-biographie.de/sfz127799.html)). The translation is protected until 31 Dec 2026 and public domain from 1 Jan 2027. **Lean:** keep the quotes short (quotation right) and publish after 1 Jan 2027, or shorten `echo.k2.warnung`, `echo.k3.koenig` and `echo.k3.galerie` before any earlier release.
@@ -903,6 +904,7 @@ gantt
 
 | # | Date | Decision | Why | Replaces |
 | --- | --- | --- | --- | --- |
+| D-013 | 2026-12-15 | **1.0 is German-only; English localisation moves to 1.1.** M9 keeps the rating self-check, the full playtest and the press kit. The i18n layer stays; no English strings ship in 1.0. | The cut order puts English right after voice acting; the voice acting is German and was only just finished; a hurried translation of all story, quest and codex text in the last two weeks risks quality; the setting and first audience are regional. Owner delegated the decision to the agents. | Q-7 lean ("English at 1.0") |
 | D-012 | 2026-11-28 | **Travel in time once and stay.** The first touch of the Karlsbergquelle is the journey: no look at 1789 that fades back to the present, no second touch. The tour (the tutorials) ends at the jump and „Der Hof“ begins in 1789 at the spring, outside the palace. The day at the court has no oil timer, so the first return to the present is the story's own. The Q loop, the Quelle as home and wake spot and the chapter openers of the later chapters stay as they are; removing the present from a whole chapter or from the game would be a new design (notes in TASK-089). | Owner: "it does not make sense that we travel in time, then just 'look' and travel back. i just want to travel once and stay there." Scope set by the coordinator while the owner's answer is pending. | The glimpse at the end of the tour and the dawn opening of „Der Hof“ (round 11, idea 1) |
 | D-011 | 2026-11-25 | **Bauwagen as a hidden easter egg.** Restore the old spot beside the track for optional exploration in the present. Keep it off the tour, maps, objectives, Bussole guidance and main story. | Owner decision for TASK-007 | The proposed move of hub functions to the trailer |
 | D-010 | 2026-11-20 | **Guided-tour opening and party endings.** The prologue is a guided tour of the Karlsberg (a tutorial, no combat) with a real-person guide (placeholder name in the repo); the player is an ordinary visitor; the first time travel happens at the Karlsbergquelle during a break, which becomes the home base; the three endings stay and each closes with a party on today's palace plateau. No surveyor, Feldstation or Bauwagen. The tour is the default start since v0.7.0. Decisions: [`design/tour/README.md`](design/tour/README.md) | Owner redesign of the opening | The surveyor prologue "Vermessung", the field station hub (§6.3) |

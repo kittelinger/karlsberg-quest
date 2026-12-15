@@ -124,3 +124,6 @@ Repeat the marked views on the reference GPU with keyboard and mouse.
 - [ ] Phone campaign (TASK-209): play the full route on a physical iPhone and Android phone.
   Check first-run frame pacing, browser bars and gesture gutters, two-thumb reach,
   foreground audio and graphics recovery while the tab and portrait pauses overlap.
+- [ ] Rating self-check (PRD M9, Q-2): the owner submits the IARC questionnaire with the draft answers in
+  [`docs/release/rating.md`](../../../docs/release/rating.md) (needs the owner's account) and decides the
+  bottle-label placeholder and the age statement it lists under "Open points".

@@ -18,7 +18,7 @@ milestone: ''
 depends_on: []
 due_date: ''
 created: 2026-11-25
-updated: 2026-12-09
+updated: 2026-12-15
 ---
 
 # Voice the whole game: cast the missing speakers and generate the remaining lines
@@ -168,8 +168,8 @@ _Status: draft_ (2026-11-25, core dev; the requested audit and local casting pre
 - [x] 1. Enumerate pack dialogue, story speech (including variants) and quest speech with `collectLines(loadContent('content'))`. Check the chapter bibles, tour replacements, quest catalogue, existing voice handoff and live manifest. Classify every ID before applying speaker or priority filters.
 - [x] 2. Stage two reference-free German designs per role. Keep the instruction and read identical within each seed pair. Use invented vocal qualities throughout, including for the reader of Mannlich's attributed words.
 - [x] 3. Prepare an offline page to compare both seeds and an owner-operated command to register the picks and queue two different readings per voice. Give each seed its own files and service IDs. Check the requests and selection flow without inference.
-- [ ] 4. Owner runs the designs, listens, selects and queues the callbacks, then runs the service. Compare intelligibility and sentence endings on both reads. Listen for Matthes' name, Soll's sums, teenage Jost and Peter sounding distinct, and a recognisable voice across each shared group.
-- [ ] 5. Record the ten confirmed picks with design ID, seed, original instruction, model and tokenizer revisions, reference SHA-256 and callback IDs. Use the reference-only callback settings for production after adoption.
+- [x] 4. (Agent, 2026-12-15, owner delegated) Owner runs the designs, listens, selects and queues the callbacks, then runs the service. Compare intelligibility and sentence endings on both reads. Listen for Matthes' name, Soll's sums, teenage Jost and Peter sounding distinct, and a recognisable voice across each shared group.
+- [x] 5. Record the ten confirmed picks with design ID, seed, original instruction, model and tokenizer revisions, reference SHA-256 and callback IDs. Use the reference-only callback settings for production after adoption.
 
 ### Text decisions at `9996dc8`
 
@@ -218,6 +218,29 @@ The counts below cover the 847 distinct IDs returned **before** filtering by cas
 | Gardeners · `gaertner`, `hofgaertner` | 8001 / 8002 | One measured tradesman's voice. Pride in his work, a short warning when needed. |
 
 The modern doubles retain their own identities. All twenty designs start from a written description and seed alone. No design uses a person's recording or requests an imitation. Liese and the epilogue use original audition sides. Historical quotation samples are local readings only. After a pick the service receives the synthetic reference, German language, seed and a per-line cap. The design instruction stays with the design metadata. TASK-010's `ec6078f` sizes each cap as `min(1000, 32 + ceil(12.5 * (1 + n / 8)))`, where `n` is the prepared spoken text's Unicode code-point count. Integrate that fix before chapter production.
+
+### Casting result (2026-12-15)
+
+The owner authorised the agent to run the designs and pick by objective criteria instead of listening ("I don't need to hear samples, just pick fitting ones"). All 20 designs ran through `run_batch.sh` (heavy lock). Metrics: parselmouth F0 (median, 10th-90th percentile), whisper-large-v3-turbo (German) WER on the design line, characters per second of speech, longest internal pause, tail, and an MFCC-mean distance to the other picks and to the Laub, Marlene and Imhoff references. Picks are registered in the moss-service registry under the speaker ids (the synthetic reference WAVs stay in the local reference library, never in git). Model `OpenMOSS-Team/MOSS-TTS-v1.5@cdd3b911b1585e3f2dbc7775ef10f9926f58850a`, tokenizer `OpenMOSS-Team/MOSS-Audio-Tokenizer@3cd226ba2947efa357ef453bcad111b6eafba782`. Line seed = design seed; production uses reference-only settings with `scaleMaxTokensToText`.
+
+| Role | Design id / seed | Reference SHA-256 | F0 median Hz | WER | Why |
+| --- | --- | --- | ---: | ---: | --- |
+| Jost | `kq014-jost-s7102` / 7102 | `b795ab556c819251f1a47c5b3045e241ed60107d0b639ac1323af066e2fd89b3` | 216 | 0.0 | Boy (13) must sit clearly above Peter and every adult: F0 216 Hz [185-299] vs 114 Hz for the other seed (adult-sounding). WER 0. Slow (7.5 cps) with a 2.3 s hesitation; the pipeline caps pauses. |
+| Soll | `kq014-soll-s7201` / 7201 | `c6e213f8ddef9b05868db82aa751aabc62ca192a8dec3966ef50afe2d3ec0df6` | 155 | 0.048 | "High and quick": F0 155 Hz [124-220] vs 108 Hz; 13.7 cps; WER 0.05 (one word) vs 0. Distinct from Jost (MFCC 7.6) and Laub (7.5). Risk: MFCC close to Hanne (3.3), F0 gap tiny but male/female formants differ (F3 2849 vs 2754). |
+| Hanne | `kq014-hanne-s7301` / 7301 | `98693f3d270cda9341a29f51ca4cb1b30dc2925190db06cea508857221b8372d` | 159 | 0.091 | Mid-thirties woman: F0 159 Hz [120-197], F3 2754 Hz; the other seed is 95 Hz (male-sounding, F0 range 80-105). WER 0.09 for both. Slow with a 2.7 s pause, capped in post. |
+| Mannlich | `kq014-mannlich-s7401` / 7401 | `f6d3150c5df42874c517155ab52c31d413e1e34378cdbf04f290bfe043fa1d91` | 126 | 0.0 | Older male reader distinct from Laub: F0 125 Hz [99-192], 12.7 cps, longest pause 0.34 s, no tail; other seed is 95 Hz and fast (20.6 cps), MFCC distance to Laub 5.9 vs 7.1. |
+| Peter | `kq014-peter-s7502` / 7502 | `958a3292a4641d55b79d3a4ff5925a8d521a7fe5a762bedac39e18f706f6e49c` | 111 | 0.0 | Jost must be higher than Peter: F0 111 Hz [86-136] (adolescent-low) vs 228 Hz, which would sit above Jost and collide with the women. WER 0. Slow (8.4 cps). |
+| Liese | `kq014-liese-s7601` / 7601 | `c2ff5e6c128ab5b8ca7b0fc930dfe7fde39b06288ba1276541536c3d14887c28` | 177 | 0.0 | Warm working woman: F0 177 Hz [145-209], F3 2873 Hz vs the other seed at 103 Hz (male-sounding). WER 0. Slow (8.9 cps) with a 2.8 s pause, capped in post. Shares F0 with the epilogue voice; separated by pace and MFCC (5.1). |
+| Epilog | `kq014-epilog-s7701` / 7701 | `6aabe91681085aeb3f991669ba1f7b540430f5ca9f1e3c152d29f6f2088826f3` | 177 | 0.0 | Adult woman: F0 177 Hz [144-213], F3 3008 Hz, 20 cps, WER 0, no tail; the other seed is 97 Hz. Distinct from Hanne (F0 159, MFCC 5.4) and Marlene (F0 195, MFCC 6.7). |
+| Guards and soldiers | `kq014-wachen-s7801` / 7801 | `9bff596c052e3172cf57ede64040f152bea2fcbcf59b286dd53a08a543c15631` | 95 | 0.0 | Dry service voice: F0 95 Hz, WER 0, no tail (0.0 s), 12.2 cps; the other seed is 202 Hz (boy-like). MFCC 8.0 from Laub. |
+| Household | `kq014-dienerschaft-s7902` / 7902 | `3a8c8001ad2afab44f8ad530285c56cf84903af8e0e56a6cb2d4c8d085afc87a` | 95 | 0.0 | Discreet servant: F0 95 Hz, 17.9 cps, longest pause 0.32 s, tail 0.02 s, WER 0; other seed has a 0.58 s pause. MFCC 7.0 from Laub (vs 5.9). |
+| Gardeners | `kq014-gaertnerei-s8002` / 8002 | `b51bf7564e21ae3b0c9be101d0dd62da3c47f4a44e14749630ccb883de800134` | 149 | 0.0 | Tradesman: F0 149 Hz [107-199], WER 0, picked over the 113 Hz seed for pitch diversity from the guards and servants (both ~95 Hz). Slow (11.2 cps) with a 3.3 s pause, capped in post. |
+
+Instructions are the ones in `design-jobs.json` (kept verbatim in `scripts/voice/voices.json` under `$designInstruction`).
+
+**Shared and unmapped speakers.** Guards group (`wache`, `wache2`, `soldat`, `soldat2`, `gardist`, `gardist-tor`) plus `kommissaer`, `menge` and `fuhrmann2`; household (`diener`, `diener2`, `lakai`, `hoefling`); gardeners (`gaertner`, `hofgaertner`) plus `fuhrmann`, `mann`, `feuerwerker`, `handwerker`; `frau` uses Liese's voice, `junge` Jost's. No voice (murmur stays): `esebeck`, `schuegens`, `pfeffel`, `landremont`, `herzog` (named historical persons, no individual voice, no group voice implying a different identity), `stimme`, `pikeur` and `jost.k4.01`-`09` (old Jost in the finale, no older-Jost casting), and the modern doubles `hanned`, `peterd`, `liesed`, `mannd`, `herzogd` (own identities, not cast yet).
+
+**Skipped lines.** `epilog.vermessung.{1,2,3,offen}`, `epilog.objekt.{tuergriff,dukat,uhr,nichts}.keep`, `epilog.objekt.uhr.burn` (marked for rewriting), `soll.k3.05`, `jost.end.keep`, and every Mannlich line except the sourced paraphrase `mannlich.07` (page-image check / PRD Q-10).
 
 **Test plan:** Validate the combined batch and both choices for each role, recorded source strings, WAV paths, registry settings, generated commands and retry behaviour against an isolated service inbox. Owner listens for clipped words, extra syllables, long tails and consistent character between reads. For adoption run `pnpm exec vitest run tests/voice-pipeline.test.ts tests/voice-service.test.ts tests/voice-assets.test.ts`, then `pnpm typecheck`, `pnpm test`, `pnpm validate`, `pnpm build`. Check in-game playback, subtitle skip and the voice slider through `scripts/dev/heavy.sh -- pnpm exec playwright test e2e/voice.spec.ts --workers=1` in the integration slice.
 

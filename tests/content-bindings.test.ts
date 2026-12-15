@@ -22,12 +22,12 @@ it('matches key instructions in dialogue, quest hints and Codex to the action th
     ['map', /Karte verglichen\? ([A-Z])\./g],
   ];
   for (const [action, pattern] of checks) {
-    const matches = instructions.filter((line) => action !== 'shift' || !/Kommissär, [A-Z] halten/.test(line))
+    const matches = instructions
       .flatMap((line) => [...line.matchAll(pattern)].map((match) => ({ line, key: match.slice(1).find(Boolean) })));
     expect(matches.length, action).toBeGreaterThan(0);
     for (const { line, key } of matches) expect(key, line).toBe(binding(action));
   }
   expect(instructions.filter((text) => /\[(?:[ECXL]|Leertaste|Umschalt)\]/.test(text))).toEqual([]);
-  expect(instructions.flatMap((s) => [...s.matchAll(/Kommissär, ([A-Z]) halten|Halten Sie ([A-Z])\. Ich halte die Luft/g)])
-    .map((m) => m[1] ?? m[2])).toEqual([binding('listen'), binding('listen')]);
+  // Laub's spoken lines stay control-neutral (a clip cannot follow a rebinding or touch): the prompt carries the key.
+  expect(instructions.filter((text) => /Kommissär, [A-Z] halten|Halten Sie [A-Z]\. Ich halte die Luft|mit ihr, [A-Z]\.|Gehen Sie hin, [A-Z]\.|mit [A-Z]\.$/.test(text))).toEqual([]);
 });

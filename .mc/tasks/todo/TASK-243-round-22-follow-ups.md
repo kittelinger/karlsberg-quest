@@ -28,8 +28,10 @@ updated: 2026-12-10
 - [x] Give the tour group a pose for the group photo and verify it through the viewfinder.
   The group looks into the lens and waves now and then while the phone is up (PR #259).
 - [ ] Review Marlene's portrait in the ending.
-- [ ] Record and check the replacement February and July radio takes. The authored wording
+- [x] Record and check the replacement February and July radio takes. The authored wording
   changed for the patrol reaction, the carriage approach and the warning about lantern light.
+  Recorded in #266 to #269 as `laub.k2.augen`, `laub.k2.augen.dunkel`, `laub.k2.sichern` and
+  `laub.k3.draussen`; each matches the live text hash (checked 2026-12-15 with the voice dry run).
 - [ ] Hand-play the July escape retry and the February bend and Registratur entrance with
   physical input and recordings. Confirm that the room name is current at the Damm,
   Ehrenhof and Forsthaus and that the listening ring retires before Soll's arrival.

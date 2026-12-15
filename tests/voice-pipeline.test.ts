@@ -1,5 +1,5 @@
 /** Voice pipeline (scripts/voice): pure parts only — no network, no ffmpeg. */
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -184,6 +184,12 @@ describe('real content', () => {
     expect(line?.source).toBe('code');
     expect(line?.speaker).toBe('laub');
     expect(line?.text).toBe(bossOpeningLesson('schuldbuch', false));
+  });
+  it('the other code-spoken Laub lines carry the live strings', () => {
+    const live = (file: string, key: string) =>
+      readFileSync(join(ROOT, file), 'utf8').match(new RegExp(`'${key.replace(/\./g, '\\.')}': '([^']+)'`))?.[1];
+    expect(byId.get('laub.return.deadline')?.text).toBe(live('src/systems/story/strings.ts', 'story.return.warning'));
+    expect(byId.get('laub.skill.relief.3')?.text).toBe(live('src/systems/skills/strings.ts', 'skills.laub.relief.3'));
   });
   it('the committed priority starts with Laub’s tour lines at the Quelle', () => {
     const sel = selectLines(lines, priority as PriorityConfig);

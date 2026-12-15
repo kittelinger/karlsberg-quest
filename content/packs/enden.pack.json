@@ -224,7 +224,7 @@
     {
       "id": "epilog.vermessung.1",
       "speaker": "epilog",
-      "text_de": "Im November vermaß ich für Marlene den Wald über dem Schloss. Einen Trichter im Westen habe ich vom Rand aus gemeldet und nicht angefasst, das Klügste, was ich in jenem Herbst getan habe.",
+      "text_de": "Auf der Führung vermaß ich für Marlene einen Trichter im Westen. Ich habe ihn vom Rand aus gemeldet und nicht angefasst. Gegraben habe ich nicht.",
       "trigger": {
         "event": "epilog:line",
         "block": "vermessung",
@@ -236,7 +236,7 @@
     {
       "id": "epilog.vermessung.2",
       "speaker": "epilog",
-      "text_de": "Im November vermaß ich für Marlene den Wald über dem Schloss. An drei Kohlplatten setzte ich Messpunkte: Dort hatten Köhler wochenlang gewohnt, für ein Schloss, das sie nie betreten haben.",
+      "text_de": "Auf der Führung setzte ich für Marlene Messpunkte an drei Kohlplatten. Dort hatten Köhler wochenlang gewohnt, für ein Schloss, das sie nie betreten haben.",
       "trigger": {
         "event": "epilog:line",
         "block": "vermessung",
@@ -248,7 +248,7 @@
     {
       "id": "epilog.vermessung.3",
       "speaker": "epilog",
-      "text_de": "Im November vermaß ich für Marlene den Wald über dem Schloss. Über dem Weiherdamm löschte ich die ersten Lichter, bevor ich wusste, was sie waren.",
+      "text_de": "Auf der Führung waren über dem Weiherdamm Lichter. Ich habe sie gelöscht, bevor ich wusste, was sie waren.",
       "trigger": {
         "event": "epilog:line",
         "block": "vermessung",
@@ -260,7 +260,7 @@
     {
       "id": "epilog.vermessung.offen",
       "speaker": "epilog",
-      "text_de": "Im November vermaß ich für Marlene den Wald über dem Schloss. In der Punktwolke liefen Spuren quer über den Hof, und ich hielt sie für einen Messfehler.",
+      "text_de": "Ich war auf einer Führung. Das Reh habe ich fotografiert, den Rest habe ich mir gemerkt.",
       "trigger": {
         "event": "epilog:line",
         "block": "vermessung",
@@ -586,7 +586,7 @@
     {
       "id": "epilog.objekt.tuergriff.keep",
       "speaker": "epilog",
-      "text_de": "Der Türgriff liegt in der Schublade bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe.",
+      "text_de": "Der Türgriff liegt im Rucksack bei der Bussole. Manchmal fasse ich ihn an, bevor ich hinausgehe.",
       "trigger": {
         "event": "epilog:line",
         "block": "objekt",
@@ -625,7 +625,7 @@
     {
       "id": "epilog.objekt.dukat.keep",
       "speaker": "epilog",
-      "text_de": "Der Dukat liegt in der Schublade. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich.",
+      "text_de": "Der Dukat liegt im Rucksack. Er ist das einzige Geld, das der Hof je zurückgezahlt hat, und auch nur an mich.",
       "trigger": {
         "event": "epilog:line",
         "block": "objekt",
@@ -651,7 +651,7 @@
     {
       "id": "epilog.objekt.uhr.burn",
       "speaker": "epilog",
-      "text_de": "Die Uhr steht bei mir zu Hause. Ich ziehe sie jeden Sonntag auf.",
+      "text_de": "Die Uhr habe ich behalten, im Rucksack. Ich ziehe sie jeden Sonntag auf.",
       "trigger": {
         "event": "epilog:line",
         "block": "objekt",
@@ -664,7 +664,7 @@
     {
       "id": "epilog.objekt.uhr.keep",
       "speaker": "epilog",
-      "text_de": "Die Uhr tickt in der Schublade, neben der Bussole. Laub sagt, sie geht vor.",
+      "text_de": "Die Uhr tickt im Rucksack, neben der Bussole. Laub sagt, sie geht vor.",
       "trigger": {
         "event": "epilog:line",
         "block": "objekt",
@@ -703,7 +703,7 @@
     {
       "id": "epilog.objekt.nichts.keep",
       "speaker": "epilog",
-      "text_de": "In der Schublade ist Platz für etwas, das ich nicht genommen habe.",
+      "text_de": "Im Rucksack ist Platz für etwas, das ich nicht genommen habe.",
       "trigger": {
         "event": "epilog:line",
         "block": "objekt",

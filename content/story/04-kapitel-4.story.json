@@ -96,7 +96,7 @@
           "do": "say",
           "id": "laub.k4.x.grau_2",
           "speaker": "laub",
-          "text": "Wenn es zu grau wird: Q halten. Im Heute frisst er nicht. Langweilig, aber sicher."
+          "text": "Wenn es zu grau wird, gehen Sie zur Quelle zurück. Im Heute frisst er nicht. Langweilig, aber sicher."
         }
       ]
     },
@@ -391,7 +391,7 @@
               "do": "say",
               "id": "laub.k4.x.kuppe_2", "until": {"any": [{"have": {"clue": "clue.k4.hohenburg"}}, {"not": {"era": "1796"}}]},
               "speaker": "laub",
-              "text": "Ein Geometer steht auf einer Kuppe und schaut. Das ist der ganze Beruf. Die Kuppe ist im Westen, das Schauen geht mit E."
+              "text": "Ein Geometer steht auf einer Kuppe und schaut. Das ist der ganze Beruf. Die Kuppe ist im Westen, dort bleiben Sie stehen und schauen."
             }
           ]
         },
@@ -403,7 +403,7 @@
               "do": "say",
               "id": "laub.k4.x.rueckwaerts", "until": {"any": [{"have": {"clue": "echo.k4.rueckwaerts"}}, {"not": {"era": "1796"}}]},
               "speaker": "laub",
-              "text": "Und jetzt halten Sie E. Halten. Ich will Ihnen zeigen, in welche Richtung die Steine früher gefahren sind.",
+              "text": "Und jetzt halten Sie die Erinnerung fest. Halten. Ich will Ihnen zeigen, in welche Richtung die Steine früher gefahren sind.",
               "delay": 2
             }
           ]
@@ -703,7 +703,7 @@
               "do": "say",
               "id": "laub.k4.x.ruhe", "until": {"any": [{"have": {"clue": "clue.k4.laub_1840"}}, {"not": {"era": "1796"}}]},
               "speaker": "laub",
-              "text": "Hier frisst er nicht. Hier erinnere ich mich zu gut. Halten Sie E. Ich halte die Luft an, falls ich welche habe."
+              "text": "Hier frisst er nicht. Hier erinnere ich mich zu gut. Halten Sie die Erinnerung fest. Ich halte die Luft an, falls ich welche habe."
             }
           ]
         }

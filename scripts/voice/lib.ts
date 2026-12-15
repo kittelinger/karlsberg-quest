@@ -203,8 +203,9 @@ export function collectLines(content: ContentSet): VoiceLine[] {
   let order = lines.length;
   // Only in a content set that has the quest the line belongs to (fixtures without it get no code lines).
   const quests = new Set(content.quests.flatMap((q) => (q.data.quests ?? []).map((x) => x.id)));
-  for (const { quest, ...c } of CODE_LINES)
-    if (quests.has(quest) && !lines.some((l) => l.id === c.id)) lines.push({ ...c, chapter: 'k1', beats: [], source: 'code', file: 'src/systems/combat/strings.ts', quest, order: order++ });
+  for (const { quest, file, chapter, ...c } of CODE_LINES)
+    if ((quest ? quests.has(quest) : quests.size > 0) && !lines.some((l) => l.id === c.id))
+      lines.push({ ...c, chapter: chapter === undefined ? 'k1' : chapter, beats: [], source: 'code', file, ...(quest ? { quest } : {}), order: order++ });
   return lines;
 }
 
@@ -212,8 +213,12 @@ export function collectLines(content: ContentSet): VoiceLine[] {
  * Lines spoken from code, not from content files (they have no story or pack row). The text must equal
  * the game's live string; tests/voice-pipeline.test.ts compares it with `bossOpeningLesson('schuldbuch', false)`.
  */
-export const CODE_LINES: readonly { id: string; speaker: string; text: string; quest: string }[] = [
-  { id: 'laub.combat.bossOpening.q.k1.lohn.buch', speaker: 'laub', quest: 'q.k1.lohn', text: 'Bannlicht öffnet das Siegel. Oder schlagen Sie nach seinem Hieb zu.' },
+export const CODE_LINES: readonly { id: string; speaker: string; text: string; file: string; quest?: string; chapter?: string | null }[] = [
+  { id: 'laub.combat.bossOpening.q.k1.lohn.buch', speaker: 'laub', quest: 'q.k1.lohn', file: 'src/systems/combat/strings.ts', text: 'Bannlicht öffnet das Siegel. Oder schlagen Sie nach seinem Hieb zu.' },
+  // `story.return.warning`, emitted by the story system under this id at the final Q hold.
+  { id: 'laub.return.deadline', speaker: 'laub', file: 'src/systems/story/strings.ts', chapter: null, text: 'Erledigen Sie Ihre offenen Aufgaben jetzt. Nach der Rückkehr zur Quelle ist es dafür zu spät.' },
+  // `skills.laub.relief.3`, emitted by the skills system as `laub.skill.relief.3`.
+  { id: 'laub.skill.relief.3', speaker: 'laub', file: 'src/systems/skills/strings.ts', chapter: null, text: 'So sehen Sie die Hänge und die alten Linien im Boden, auch wo kein Schatten fällt.' },
 ];
 
 function collectContentLines(content: ContentSet): VoiceLine[] {

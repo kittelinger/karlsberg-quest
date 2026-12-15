@@ -231,7 +231,7 @@
           "do": "say",
           "id": "laub.k3.x.strohmann_2", "until": {"have": {"clue": "clue.k3.fackel"}},
           "speaker": "laub",
-          "text": "Liegen geblieben. Jetzt zum Kommissär, E halten. Ich wünschte, ich könnte Ihnen sagen, dass es diesmal anders ausgeht.",
+          "text": "Liegen geblieben. Jetzt zum Kommissär, und sehen Sie von dort genau hin. Ich wünschte, ich könnte Ihnen sagen, dass es diesmal anders ausgeht.",
           "delay": 1.5
         }
       ]
@@ -767,7 +767,7 @@
               "do": "say",
               "id": "laub.k3.x.hanne_pforte", "until": {"quest": {"id": "q.k3.festsaal", "objective": "pforte"}},
               "speaker": "laub",
-              "text": "Hanne steht an der Pforte. Sprechen Sie mit ihr, E. Sie wartet nicht auf Dank. Sie wartet darauf, dass jemand fragt."
+              "text": "Hanne steht an der Pforte. Sprechen Sie mit ihr. Sie wartet nicht auf Dank. Sie wartet darauf, dass jemand fragt."
             }
           ]
         }
@@ -893,7 +893,7 @@
           "id": "jost-wartet",
           "when": { "all": [{ "quest": { "id": "q.k3.hunde", "state": "ready" } }, { "timer": 30 }] },
           "do": [
-            { "do": "say", "id": "laub.k3.x.jost", "until": {"any": [{"talked": {"npc": "jost", "chapter": "k3z"}}, {"quest": {"id": "q.k3.hunde", "state": "done"}}, {"not": {"era": "1793-07"}}]}, "speaker": "laub", "text": "Der Junge an den Türen. Jost. Gehen Sie hin, E. Er hat etwas für Ihren Stab." }
+            { "do": "say", "id": "laub.k3.x.jost", "until": {"any": [{"talked": {"npc": "jost", "chapter": "k3z"}}, {"quest": {"id": "q.k3.hunde", "state": "done"}}, {"not": {"era": "1793-07"}}]}, "speaker": "laub", "text": "Der Junge an den Türen. Jost. Gehen Sie hin und sprechen Sie ihn an. Er hat etwas für Ihren Stab." }
           ]
         }
       ]

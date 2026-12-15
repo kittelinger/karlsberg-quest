@@ -46,8 +46,7 @@ updated: 2026-12-15
 - Skipped on purpose: `marlene.k4.ruf` (its `speech.json` override adds words the subtitle does not show, which
   `tests/campaign-text.test.ts` rejects; align override and subtitle first; Marlene's K4 present-day lines are
   on hold anyway), `marlene.end.morgen` and `marlene.end.behalten` (listed above for rewriting).
-  `laub.k3.x.strohmann_2` and `laub.k3.x.hanne_pforte` keep their existing clips, which still say "E": replace
-  the wording and re-record them with the Chapter 4 pass. Imhoff's lines outside `imhoff.t.*` are not part of
+  `laub.k3.x.strohmann_2` and `laub.k3.x.hanne_pforte` were re-worded and re-recorded afterwards (see the audit below). Imhoff's lines outside `imhoff.t.*` are not part of
   this batch. Speakers without a cast voice are still open (another PR).
 
 ## Train 33 recording follow-up
@@ -119,23 +118,9 @@ reassess its wording before the next chapter 4 batch.
 
 ### Re-recording requested
 
-- `laub.k4.graben.ambush` is unvoiced. “Vorsicht. Da regt sich was im Graben.” plays at the
-  trench after the Steinplatz receipt. Record it with Laub’s next batch.
-- `laub.k4.x.kuppe` has new wording again. Use the live southwest view line for its replacement take.
-
-- `laub.k4.x.relief`: The current directions in `04-kapitel-4.story.json` lead northeast to the well.
-  The recording predates that route change and is already rejected by its subtitle hash. Use the live dialogue.
-- Round 22 (PR #220) rewrote four voiced Laub lines; their old clips are rejected by the subtitle
-  hash and murmur until re-recorded from the live text: `laub.k2.augen` (patrol reaction),
-  `laub.k2.sichern` (carriage approach), `laub.k3.draussen` (July lantern warning) and
-  `laub.k4.x.kuppe` (Westblick). New and unvoiced: `laub.k4.hof-retry` (the quarry wake recap) and `laub.k2.augen.dunkel` (the patrol
-  warning when the lantern is already out).
-  Changed text in speakers without a voice yet: `jost.k2.03` and Soll's first `q.k3.buch` offer line.
-- TASK-208 refreshed six subtitle hashes for typography and matched `laub.k4.x.brecher` to the
-  words in its shipped recording. Those seven clips can stay in use.
-- When Chapter 4 is re-recorded, replace the literal E instructions in `laub.k3.x.strohmann_2`
-  and `laub.k3.x.hanne_pforte` with control-neutral advice. The current prompts name the active
-  control on keyboard and touch.
+All re-recordings listed here earlier (`laub.k2.*`, `laub.k3.draussen`, `laub.k4.x.kuppe`,
+`laub.k4.x.relief`, `laub.k4.x.brecher`, `laub.k4.hof-retry`, `jost.k2.03`, Soll's `q.k3.buch` offer) are done and
+current; see "Recording follow-ups, audited 2026-12-15" at the end of this file.
 
 ### Proposed steps
 
@@ -306,24 +291,41 @@ already cast speakers also need an owner `moss-run`.
 
 %% mc-links: [[SPR-001]] %%
 
-- Record `laub.k1.enge.kreis`, the short boundary rule Laub gives before the first Die Enge wave.
-- Record `laub.tut.foliant` for the first Foliant. The control prompt is a separate caption.
-- Record the revised Schuldbuch lesson `laub.combat.bossOpening.q.k1.lohn.buch`. Laub names Bannlicht before the strike.
+### Recording follow-ups, audited 2026-12-15 (after #266 to #269)
 
-### Round 24 recording
+Checked with `KQ_MOSS_MODE=service node scripts/voice/generate.mjs --dry-run --offline --max-lines 2000 --ids '*'`:
+a line is current when its manifest `textHash` equals the live display text.
 
-- [ ] Record `laub.return.deadline` from the live `story.return.warning` text. The new
-  warning plays at the final Q hold with unfinished side quests.
-- [ ] Re-record `laub.k3.jaguar` and Hanne's changed jaguar quest lines. The errand now
-  teaches aiming and two Bannlichter in that order.
-
-### Round 25 recording
-
-- [ ] Re-record `laub.k3.draussen` with the shorter garden warning from the July pack.
-- [ ] Record the updated `skills.laub.relief.3` in the present-day relief mode. The DGM1 Codex entry supplies the description of the relief features.
-- [ ] The `q.k3.strohmann` offer's second line is now „Vorne hat er Arme aus Dreschflegeln. Bleiben Sie in Bewegung.“ (the weak spot stays in the voiced `laub.k3.x.strohmann`).
-- [ ] Review the existing `laub.k3.festsaal` clip in its new place (it now opens the Festsaal explanation). Its recorded words still match. `marlene.k3.morgen` is retired and needs no recording.
-
-### Round 26 recording
-
-- [ ] Record the revised Steinbrecher briefing `laub.k4.x.brecher` in the K4 story without its opening „Hinter Ihnen.“ (said at every angle now): „Der da ist aus der Hofmauer gemacht. Achten Sie auf die Fugen! Wo der Mörtel leuchtet.“ The old clip can be trimmed.
+- [x] Done in #266 to #269 and current: `laub.k1.enge.kreis`,
+  `laub.combat.bossOpening.q.k1.lohn.buch`, `laub.k3.jaguar` and Hanne's jaguar quest lines,
+  `laub.k3.draussen`, the `q.k3.strohmann` offer lines, `laub.k3.festsaal` (words unchanged, clip kept),
+  `laub.k4.x.brecher` (re-recorded without the opening „Hinter Ihnen.“), `laub.k2.augen`,
+  `laub.k2.sichern`, `laub.k2.gitter`, `laub.k4.x.kuppe`, `laub.k4.x.relief`, `laub.k4.x.rueckweg`,
+  `laub.k4.hof-retry`, `hofgaertner.k1.04`, `laub.k1.brief`, `laub.k1.erlaubnis`, `laub.k1.musterung`.
+  The February and July radio takes of TASK-243 are the `laub.k2.augen`, `laub.k2.sichern` and
+  `laub.k3.draussen` clips above.
+- [x] Retired, no clip needed: `laub.tut.foliant` (no longer in the content), `laub.k4.graben.ambush`,
+  `marlene.k3.morgen`.
+- [x] `laub.return.deadline` (from `story.return.warning`) and `laub.skill.relief.3` are spoken from
+  code strings. `CODE_LINES` in `scripts/voice/lib.ts` lists them now (checked against the strings in
+  `tests/voice-pipeline.test.ts`) and both have clips.
+- [x] Control names left the spoken text: `laub.k3.x.hanne_pforte`, `laub.k3.x.jost`,
+  `laub.k3.x.strohmann_2`, `laub.k4.x.kuppe_2`, `laub.k4.x.rueckwaerts`, `laub.k4.x.ruhe`,
+  `laub.k4.x.grau_2` and `laub.bark.lantern_low.03` no longer say „E“ or „Q“ (the on-screen prompts
+  carry the key). `laub.k1.flug` keeps „Taste 1“ on purpose: the story system swaps in the live
+  binding or the touch wording, and the spoken clip names the default key.
+- [x] Ending and epilogue text, rewritten against `content/bible/06-enden.md` and voiced:
+  `epilog.vermessung.{1,2,3,offen}` now tell the Führung (the old „Im November vermaß ich“ frame
+  belonged to the retired surveyor prologue; the three deeds keep their old-save flags, the default
+  line is „Ich war auf einer Führung. Das Reh habe ich fotografiert, den Rest habe ich mir gemerkt.“),
+  `epilog.objekt.{tuergriff,dukat,uhr,nichts}.keep` and `epilog.objekt.uhr.burn` say Rucksack instead of
+  Schublade or Haus (the keep ending carries Chronik and Bussole in the rucksack). Also voiced:
+  `marlene.end.morgen` (dawn at the Quelle, no overnight stay in the current text) and
+  `marlene.end.behalten` (the current text no longer places the horn in the Bauwagen), the party lines
+  `jostd.end.*`, `solld.end.nach`.
+- Left as murmur on purpose, with reasons: the five credit-spotlight lines `jostd.fest`, `solld.fest`,
+  `mats.fest.*` (the credits plan holds each spotlight 3.75 s and `tests/party.test.ts` requires the clip
+  plus the display time to fit; the clips ran 2.1 to 2.8 s plus 2.4 s display time), `jost.end.keep`
+  (a handwritten note signed by Jost, not speech), `marlene.k4.ruf` (override and subtitle differ),
+  `soll.k3.05` (addresses a surveyor), the Mannlich quotations (held until 1 Jan 2027, PRD Q-10) and the
+  tour walk lines `solld.t.*`, `jostd.t.*`, `mats.t.*` (demo path, separate change).

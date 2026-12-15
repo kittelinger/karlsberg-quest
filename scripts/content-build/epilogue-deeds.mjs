@@ -14,11 +14,11 @@ export const DEED_SLOTS = [
   {
     id: 'vermessung',
     deeds: [
-      [done('q.p.trichter'), 'Im November vermaß ich für Marlene den Wald über dem Schloss. Einen Trichter im Westen habe ich vom Rand aus gemeldet und nicht angefasst, das Klügste, was ich in jenem Herbst getan habe.'],
-      [done('q.p.meiler'), 'Im November vermaß ich für Marlene den Wald über dem Schloss. An drei Kohlplatten setzte ich Messpunkte: Dort hatten Köhler wochenlang gewohnt, für ein Schloss, das sie nie betreten haben.'],
-      [done('q.p.irrlichter'), 'Im November vermaß ich für Marlene den Wald über dem Schloss. Über dem Weiherdamm löschte ich die ersten Lichter, bevor ich wusste, was sie waren.'],
+      [done('q.p.trichter'), 'Auf der Führung vermaß ich für Marlene einen Trichter im Westen. Ich habe ihn vom Rand aus gemeldet und nicht angefasst. Gegraben habe ich nicht.'],
+      [done('q.p.meiler'), 'Auf der Führung setzte ich für Marlene Messpunkte an drei Kohlplatten. Dort hatten Köhler wochenlang gewohnt, für ein Schloss, das sie nie betreten haben.'],
+      [done('q.p.irrlichter'), 'Auf der Führung waren über dem Weiherdamm Lichter. Ich habe sie gelöscht, bevor ich wusste, was sie waren.'],
     ],
-    offen: 'Im November vermaß ich für Marlene den Wald über dem Schloss. In der Punktwolke liefen Spuren quer über den Hof, und ich hielt sie für einen Messfehler.',
+    offen: 'Ich war auf einer Führung. Das Reh habe ich fotografiert, den Rest habe ich mir gemerkt.',
   },
   {
     id: 'hof',

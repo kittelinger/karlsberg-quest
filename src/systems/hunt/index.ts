@@ -1431,7 +1431,7 @@ class Hunt {
         const a = sim.agents[e.idx]!;
         const text = ctx.t(`hunt.kennel.${e.kind}`);
         if (e.kind === 'sniff') this.audio.snuffle(this.pos3(a.x, a.z, 0.8));
-        else this.audio.bay('growl', this.pos3(a.x, a.z, 0.8), 0.85);
+        else this.audio.bay('growl', this.pos3(a.x, a.z, 0.8), 0.85, true);
         this.caption(`kennel-${e.kind}`, text, 0, 2000);
         // the bars and the dark passage hide the hound, so the arrow shows also when it is ahead
         this.arrow('hound', a.x, a.z, text, 1.8, true);

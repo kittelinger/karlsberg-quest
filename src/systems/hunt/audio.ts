@@ -57,11 +57,14 @@ export class HuntAudio {
     return hornSustain(this.am, this.am.bus('sfx'), { partial: 4, gain: 0.34, max });
   }
 
-  /** A spectral hound voice: long howl, short bark or low growl. `pitch` varies per hound. */
-  bay(kind: 'howl' | 'bark' | 'growl', p: V3, pitch = 1): void {
+  /**
+   * A spectral hound voice: long howl, short bark or low growl. `pitch` varies per hound; `near`
+   * brings a growl forward (the kennel gate, over the roar of the burning palace).
+   */
+  bay(kind: 'howl' | 'bark' | 'growl', p: V3, pitch = 1, near = false): void {
     const ctx = this.am.ctx;
     if (!ctx || !this.on) return;
-    const s = this.src(p, kind === 'growl' ? 3 : 10, 4000);
+    const s = this.src(p, kind === 'growl' && !near ? 3 : 10, 4000);
     if (!s) return;
     const t = ctx.currentTime + 0.01;
     const out = ctx.createGain();
@@ -138,6 +141,7 @@ export class HuntAudio {
     } else {
       dur = 1.4;
       const base = 85 * pitch;
+      const loud = near ? 2.4 : 1;
       f1.frequency.value = 300;
       f2.frequency.value = 520;
       f1.Q.value = 1.2;
@@ -148,12 +152,12 @@ export class HuntAudio {
       const am = ctx.createOscillator();
       am.frequency.value = 27;
       const ag = ctx.createGain();
-      ag.gain.value = 0.18;
+      ag.gain.value = 0.18 * loud;
       am.connect(ag).connect(out.gain);
       am.start(t);
       am.stop(t + dur + 0.1);
       out.gain.setValueAtTime(0.0001, t);
-      out.gain.exponentialRampToValueAtTime(0.3, t + 0.2);
+      out.gain.exponentialRampToValueAtTime(0.3 * loud, t + 0.2);
       out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     }
     for (const o of oscs) {
@@ -175,12 +179,12 @@ export class HuntAudio {
   /** A nose at the bars: a run of short, sharp breaths in, then one blown out. */
   snuffle(p: V3): void {
     if (!this.on) return;
-    const s = this.src(p, 5, 2500);
+    const s = this.src(p, 10, 2500);
     if (!s) return;
     for (let i = 0; i < 5; i++) {
-      noiseBurst(this.am, s.input, { freq: 1900 + Math.random() * 500, q: 2.4, duration: 0.09, gain: 0.2, attack: 0.03, when: i * 0.19 });
+      noiseBurst(this.am, s.input, { freq: 1900 + Math.random() * 500, q: 2.4, duration: 0.11, gain: 0.75, attack: 0.03, when: i * 0.19 });
     }
-    noiseBurst(this.am, s.input, { freq: 800, q: 1.2, duration: 0.35, gain: 0.16, attack: 0.04, when: 1.05 });
+    noiseBurst(this.am, s.input, { freq: 800, q: 1.2, duration: 0.35, gain: 0.55, attack: 0.04, when: 1.05 });
   }
 
   /** A soft paw step; frost adds the crunch of hoar frost. */

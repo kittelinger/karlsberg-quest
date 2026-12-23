@@ -172,6 +172,17 @@ export class HuntAudio {
     noiseBurst(this.am, s.input, { freq: 1050 * r, q: 2, duration: fast ? 0.12 : 0.2, gain: gain * 0.8, attack: 0.04, when: fast ? 0.14 : 0.24 });
   }
 
+  /** A nose at the bars: a run of short, sharp breaths in, then one blown out. */
+  snuffle(p: V3): void {
+    if (!this.on) return;
+    const s = this.src(p, 5, 2500);
+    if (!s) return;
+    for (let i = 0; i < 5; i++) {
+      noiseBurst(this.am, s.input, { freq: 1900 + Math.random() * 500, q: 2.4, duration: 0.09, gain: 0.2, attack: 0.03, when: i * 0.19 });
+    }
+    noiseBurst(this.am, s.input, { freq: 800, q: 1.2, duration: 0.35, gain: 0.16, attack: 0.04, when: 1.05 });
+  }
+
   /** A soft paw step; frost adds the crunch of hoar frost. */
   paw(p: V3, frost: boolean, gain = 0.1): void {
     if (!this.on) return;

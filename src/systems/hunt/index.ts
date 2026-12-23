@@ -253,7 +253,7 @@ export interface HuntHooks {
   /** Spurenleser: what the pack's prints at the player tell (null = none). */
   readTracks(): (PackReading & { text: string }) | null;
   /** K3 Zwinger: the Gittertüren (placed, open, E prompt shown), the release path and the nearest a hound came. */
-  kennel(): { placed: boolean; open: boolean; prompt: boolean; x: number; z: number; nx: number; nz: number; path: XZ[]; nearest: number } | null;
+  kennel(): { placed: boolean; open: boolean; prompt: boolean; /** The bars hound's tell. */ tell: string | null; x: number; z: number; nx: number; nz: number; path: XZ[]; nearest: number } | null;
   /** Finale / drive / parforce controller state. */
   mode(): { mode: PackMode; phase?: string; calm?: number; pressure?: number; rests?: number; rideIns?: number; bites?: number; lunges?: number } | null;
   /** The staged picture of the endings (cue 'hunt:tableau'): kind and per-hound lie/gone. */
@@ -1427,6 +1427,16 @@ class Hunt {
         } else this.caption('hunt.sound.sniff', sniff, 0, e.duration * 1000);
         break;
       }
+      case 'kennel-tell': {
+        const a = sim.agents[e.idx]!;
+        const text = ctx.t(`hunt.kennel.${e.kind}`);
+        if (e.kind === 'sniff') this.audio.snuffle(this.pos3(a.x, a.z, 0.8));
+        else this.audio.bay('growl', this.pos3(a.x, a.z, 0.8), 0.85);
+        this.caption(`kennel-${e.kind}`, text, 0, 2000);
+        // the bars and the dark passage hide the hound, so the arrow shows also when it is ahead
+        this.arrow('hound', a.x, a.z, text, 1.8, true);
+        break;
+      }
       case 'stand-warning': {
         const a = sim.agents[e.idx]!;
         this.audio.bay('bark', this.pos3(a.x, a.z, 0.8), 1.3);
@@ -1554,7 +1564,9 @@ class Hunt {
     const p = ctx.player.position;
     const frost = ctx.era.current === '1793-02' || ctx.world.look.snow > 0.3;
     // lying / faded hounds (finale) are silent
-    const hounds = sim.agents.filter((a) => a.kind === 'hound' && a.lie < 0.3 && a.gone < 0.5).map((a) => ({ a, d: Math.hypot(a.x - p.x, a.z - p.z) }));
+    // the one at the kennel's bars holds its breath: its sniff and growl are the sound there
+    const watcher = sim.ctl instanceof KennelMode ? sim.ctl.watcher : null;
+    const hounds = sim.agents.filter((a) => a.kind === 'hound' && a !== watcher && a.lie < 0.3 && a.gone < 0.5).map((a) => ({ a, d: Math.hypot(a.x - p.x, a.z - p.z) }));
     hounds.sort((u, v) => u.d - v.d);
     hounds.forEach(({ a, d }, rank) => {
       let st = this.agentAudio.get(a);
@@ -2051,6 +2063,7 @@ class Hunt {
           placed: true,
           open: self.gate.isOpen,
           prompt: self.gatePrompt,
+          tell: c instanceof KennelMode ? c.tell : null,
           x: f.x,
           z: f.z,
           nx: f.nx,

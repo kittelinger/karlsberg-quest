@@ -1112,7 +1112,8 @@ Round-4 (polish: set dressing) integration rules:
   `stand` (K1 narrows: an arc behind, two hounds across the way out, the rider 40 m back; they
   engage within 14 m, never catch while you hold the ground (the strays are the fight), a break-out
   draws a lunge, > 22 m away = caught); `kennel` (K3 Zwinger: hounds pace behind the bars of
-  `target`; E at the Gittertüren (`kennelGate.ts`, in the KB-B23 yard wall at `via[0]`, prompt
+  `target`; one stands at the bars and, as the player nears, sniffs and growls (`KENNEL_TELL`, sim event
+  `kennel-tell`: sound, caption and arrow only, no alert); E at the Gittertüren (`kennelGate.ts`, in the KB-B23 yard wall at `via[0]`, prompt
   3–7.5 m outside, `flags['e.owner'] = 'hunt-gate'`) or story cue `hunt:release` opens them —
   the leaves swing out (they stay open: slice `kennelOpen`), the hounds, bunched at the bars, burst
   out along `via` bent 4.5 m past the player (`kennelRoute`, pure), drawn as real dogs

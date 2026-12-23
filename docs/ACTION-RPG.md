@@ -2356,6 +2356,15 @@ to stand still while a Streuner swings; after that it is answered like a nose gr
 required Zwinger Streuner encounter ground is exempt, and no other required fight lies within
 20 m of a patrol nose, so on the shipped routes the fight warning comes only from a fight that
 is dragged into a patrol. The kennel release and the 1796 lie-down keep their own rules.
+
+The closed kennel gate (July, `k3_8`) has a tell of its own, and it asks nothing of the player.
+One hound stands at the bars. Within 14 m the barking stops for 4 s and it sniffs („[Schnüffeln
+am Gitter]“); within 8 m of the gate, at least 2 s later, it growls („[Knurren hinter dem
+Gitter]“), then the pack breaks loose again. Each approach is told once; more than 20 m away
+arms it again. The wording differs from the patrols' cues, there is no alert, chip or chase, and
+„Riegel ziehen“ and the release work at every moment of it (`KENNEL_TELL` in
+`src/systems/hunt/modes.ts`).
+
 `PATROL_SNIFF.enabled` (`src/systems/hunt/sniff.ts`) switches the nose and the fight warning off.
 
 | Sneak patrol | Nose | Side beat (x/z) |

@@ -59,7 +59,7 @@ Streuner encounter keeps its required fight clear of the new noise warning.
   A positional sniff or growl could add tension if it leaves the latch and release available.
   Done: one hound at the bars sniffs as the player nears and growls at the latch (`KENNEL_TELL`).
   It has its own captions, raises no alert and leaves the latch and release alone. The
-  hunt's hounds use generated voices (`src/systems/hunt/houndClips.ts`).
+  hunt's hounds use generated voices (`src/audio/clips.ts`).
 - [ ] Hand-play the 1796 lie-down after the patrol change. The finale gathers a lit, prone player
   into a circle and prompts them to stay down. Any extra sniff would need a readable beat before
   gathering that preserves the required lit lantern, the one-key option and the resumed calm.

@@ -1466,7 +1466,7 @@ arrived. Both final clues are recorded before the chapter can end.
 player does it. Handing in `q.k4.stellen` pays the horn and ends `k4_13`; Jost and the resting
 hounds stay. Once the conversation is closed, the prompt „E halten – Horn blasen“ owns E (Jost and
 clues wait, as at the kennel gate), three rings under the middle of the view count the notes, and
-each note has a caption („[Horn: lang – Ton 2 von 3]“). The horn is the synthesised natural horn the
+each note has a caption („[Horn: lang – Ton 2 von 3]“). The horn is the natural horn the
 hunt already uses; it sounds while the key is down.
 
 - A note counts after **2.2 s**; a breath of **0.6 s** follows. A key kept down blows all three
@@ -2365,7 +2365,7 @@ arms it again. The wording differs from the patrols' cues, there is no alert, ch
 „Riegel ziehen“ and the release work at every moment of it (`KENNEL_TELL` in
 `src/systems/hunt/modes.ts`).
 
-All hunt hounds bark, howl, growl and sniff with generated clips (`src/systems/hunt/houndClips.ts`,
+All hunt hounds bark, howl, growl and sniff with generated clips (`src/audio/clips.ts`,
 `public/sfx/hounds/`), pitched per hound. The spectral pack keeps its ghostly echo; the living
 hounds of the kennel sound dry. The synthesised voices step in until the clips are decoded, and
 when they cannot be loaded.

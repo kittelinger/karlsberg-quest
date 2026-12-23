@@ -82,7 +82,7 @@ export interface LicencesFile {
   libraries?: { name: string; licence: string; files: string[]; source: string }[];
   /** Voices whose clips may sit in public/voice/ (rules: scripts/voice/assetRules.ts). */
   voices?: VoiceCredit[];
-  /** Generated sound effects in public/sfx/ (tests/hound-clips.test.ts checks files and credits). */
+  /** Generated sound effects in public/sfx/ (tests/sound-clips.test.ts checks files and credits). */
   sounds?: SoundCredit[];
 }
 

@@ -9,6 +9,7 @@
 import type { KqHooks } from '../../debug/hooks';
 import './story.css';
 import './strings';
+import { soundClips } from '../../audio/clips';
 import { fastManualSteps } from '../../core/bullet';
 import type { GameContext } from '../../core/context';
 import { type Era, ERA_INFO, isEra } from '../../core/era';
@@ -37,7 +38,7 @@ import { migrateInterruptedHunt } from './migrate';
 import { ObjectiveView, dialogueGoal, objectivePoint } from './objectives';
 import { StoryOverlays, cardClockDt } from './overlays';
 import { keepsOnBeatExit, retireScheduled, takeDueActions, type Scheduled } from './schedule';
-import { playStorySoundAction } from './sfx';
+import { STORY_CLIPS, playStorySoundAction } from './sfx';
 import { acceptTourDeerPhoto, loadBundledStories, missingTourChestnuts, restoreTourDeerPhoto, storiesInPlay } from './stories';
 import { installTitleFlow } from './title/flow';
 import { partyDevVariant, skipsTourRoute } from './devstart';
@@ -453,6 +454,7 @@ class StoryRuntime {
     });
     this.voice = new Voice(ctx.audio);
     this.clips = !fastManualSteps(ctx.params) && typeof window !== 'undefined' && typeof fetch === 'function' ? new VoiceClips(ctx.audio) : null;
+    if (this.clips) ctx.audio.onUnlock(() => void soundClips(ctx.audio).load(STORY_CLIPS));
     this.clips?.init();
     this.presenter = new DialoguePresenter({
       layer: this.layer,

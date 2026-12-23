@@ -1,8 +1,9 @@
 /**
- * Procedural sound helpers (no audio files). All take an AudioManager-provided context and a
+ * Procedural sound helpers (no audio files, but for the horn's generated note). All take an AudioManager-provided context and a
  * destination node (a bus or a Source3D.input) and return small controllers.
  */
 import type { AudioManager } from './audio';
+import { HORN_CLIP, soundClips } from './clips';
 
 export interface Loop {
   /** 0..1 */
@@ -112,8 +113,28 @@ export function footstep(am: AudioManager, dest: AudioNode | null, surface: stri
   }
 }
 
+/** Level of the generated horn note against the synthesised one. */
+const HORN_CLIP_GAIN = 1.7;
+
+/** The generated horn note at pitch `f` from `t` on, held (looping) until stopped; null while it is not loaded. */
+function hornNote(am: AudioManager, ctx: AudioContext, f: number, t: number): { src: AudioBufferSourceNode; out: AudioNode } | null {
+  const buffer = soundClips(am).take('horn');
+  if (!buffer) return null;
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  src.loopStart = HORN_CLIP.loopStart;
+  src.loopEnd = HORN_CLIP.loopEnd;
+  src.playbackRate.value = f / HORN_CLIP.hz;
+  const out = ctx.createGain();
+  out.gain.value = HORN_CLIP_GAIN;
+  src.connect(out);
+  src.start(t);
+  return { src, out };
+}
+
 /**
- * Hunting horn (Parforcehorn-like natural horn): brass tone from a sawtooth through a resonant
+ * Hunting horn (Parforcehorn-like natural horn): the generated note, else a brass tone from a sawtooth through a resonant
  * low-pass with a lip "blat" at the attack. `notes` are natural-horn partials (2..12) of `fundamental`.
  */
 export function hornCall(
@@ -144,6 +165,19 @@ export function hornCall(
   notes.forEach((partial, i) => {
     const d = durs[i] ?? 0.3;
     const f = f0 * partial;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.9, t + 0.04);
+    g.gain.setValueAtTime(0.75, t + d * 0.7);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.08);
+    g.connect(out);
+    const note = hornNote(am, ctx, f, t);
+    if (note) {
+      note.out.connect(g);
+      note.src.stop(t + d + 0.1);
+      t += d;
+      return;
+    }
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(f * 0.97, t);
@@ -159,12 +193,7 @@ export function hornCall(
     lp.frequency.setValueAtTime(f * 1.5, t);
     lp.frequency.linearRampToValueAtTime(f * 4.5, t + 0.06);
     lp.frequency.linearRampToValueAtTime(f * 3.2, t + d);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.9, t + 0.04);
-    g.gain.setValueAtTime(0.75, t + d * 0.7);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.08);
-    osc.connect(lp).connect(g).connect(out);
+    osc.connect(lp).connect(g);
     osc.start(t);
     vib.start(t);
     osc.stop(t + d + 0.1);
@@ -190,26 +219,35 @@ export function hornSustain(
   const out = ctx.createGain();
   out.gain.value = o.gain ?? 0.35;
   out.connect(dest);
-  const osc = ctx.createOscillator();
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(f * 0.97, t);
-  osc.frequency.exponentialRampToValueAtTime(f, t + 0.05);
-  const vib = ctx.createOscillator();
-  vib.frequency.value = 5.2;
-  const vibG = ctx.createGain();
-  vibG.gain.value = f * 0.004;
-  vib.connect(vibG).connect(osc.frequency);
-  const lp = ctx.createBiquadFilter();
-  lp.type = 'lowpass';
-  lp.Q.value = 3;
-  lp.frequency.setValueAtTime(f * 1.5, t);
-  lp.frequency.linearRampToValueAtTime(f * 4.2, t + 0.08);
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(0.85, t + 0.05);
-  osc.connect(lp).connect(g).connect(out);
-  osc.start(t);
-  vib.start(t);
+  g.connect(out);
+  const sources: AudioScheduledSourceNode[] = [];
+  const note = hornNote(am, ctx, f, t);
+  if (note) {
+    note.out.connect(g);
+    sources.push(note.src);
+  } else {
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(f * 0.97, t);
+    osc.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+    const vib = ctx.createOscillator();
+    vib.frequency.value = 5.2;
+    const vibG = ctx.createGain();
+    vibG.gain.value = f * 0.004;
+    vib.connect(vibG).connect(osc.frequency);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.Q.value = 3;
+    lp.frequency.setValueAtTime(f * 1.5, t);
+    lp.frequency.linearRampToValueAtTime(f * 4.2, t + 0.08);
+    osc.connect(lp).connect(g);
+    osc.start(t);
+    vib.start(t);
+    sources.push(osc, vib);
+  }
   let stopped = false;
   const stop = (release = 0.14): void => {
     if (stopped) return;
@@ -218,8 +256,7 @@ export function hornSustain(
     g.gain.cancelScheduledValues(now);
     g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
     g.gain.exponentialRampToValueAtTime(0.0001, now + release);
-    osc.stop(now + release + 0.05);
-    vib.stop(now + release + 0.05);
+    for (const src of sources) src.stop(now + release + 0.05);
     setTimeout(() => out.disconnect(), (release + 0.4) * 1000);
   };
   setTimeout(() => stop(0.3), (o.max ?? 6) * 1000);

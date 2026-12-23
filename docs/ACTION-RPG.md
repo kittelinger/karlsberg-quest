@@ -2365,6 +2365,11 @@ arms it again. The wording differs from the patrols' cues, there is no alert, ch
 „Riegel ziehen“ and the release work at every moment of it (`KENNEL_TELL` in
 `src/systems/hunt/modes.ts`).
 
+All hunt hounds bark, howl, growl and sniff with generated clips (`src/systems/hunt/houndClips.ts`,
+`public/sfx/hounds/`), pitched per hound. The spectral pack keeps its ghostly echo; the living
+hounds of the kennel sound dry. The synthesised voices step in until the clips are decoded, and
+when they cannot be loaded.
+
 `PATROL_SNIFF.enabled` (`src/systems/hunt/sniff.ts`) switches the nose and the fight warning off.
 
 | Sneak patrol | Nose | Side beat (x/z) |

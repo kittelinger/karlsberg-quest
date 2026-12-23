@@ -1,16 +1,37 @@
 /**
- * Procedural sound of the hunt (Web Audio only, no files): horn calls, baying / barking /
- * growling, panting, paw steps, hoof beats, the player's heartbeat and the "caught" rush.
+ * Sound of the hunt: the hounds' generated voices (`houndClips.ts`: bark, howl, growl, sniff) with a
+ * synthesised one behind each, and the rest procedural (Web Audio, no files): horn calls, panting,
+ * paw steps, hoof beats, the player's heartbeat and the "caught" rush.
  * Every call is a no-op while audio is locked (before the game starts).
  */
 import type { AudioManager, Source3D } from '../../audio/audio';
 import { hornCall, hornSustain, noiseBurst } from '../../audio/synth';
+import { type HoundClip, HoundClips } from './houndClips';
 import type { HornSignal } from './sim';
 
 type V3 = { x: number; y: number; z: number };
 
+/** Clip level per voice (the files peak at -3 dBFS), and of a growl or sniff right at the player. */
+const CLIP_GAIN: Record<HoundClip, number> = { bark: 0.7, howl: 0.6, growl: 0.35, sniff: 0.4 };
+const CLIP_GAIN_NEAR = { growl: 0.7, sniff: 1.1 };
+
+/** `near`: at the player, over other noise (the kennel gate). `real`: a living hound, without the ghostly room. */
+export interface HoundVoice {
+  near?: boolean;
+  real?: boolean;
+}
+
 export class HuntAudio {
-  constructor(private readonly am: AudioManager) {}
+  private readonly clips: HoundClips;
+
+  constructor(private readonly am: AudioManager) {
+    this.clips = new HoundClips(am);
+  }
+
+  /** Fetch the hounds' voices (once), so that the first bark of a hunt has them. */
+  load(): void {
+    void this.clips.load();
+  }
 
   get on(): boolean {
     return this.am.unlocked;
@@ -57,19 +78,24 @@ export class HuntAudio {
     return hornSustain(this.am, this.am.bus('sfx'), { partial: 4, gain: 0.34, max });
   }
 
-  /**
-   * A spectral hound voice: long howl, short bark or low growl. `pitch` varies per hound; `near`
-   * brings a growl forward (the kennel gate, over the roar of the burning palace).
-   */
-  bay(kind: 'howl' | 'bark' | 'growl', p: V3, pitch = 1, near = false): void {
+  /** Play a generated clip at `s`; false while there is none (the caller synthesises). */
+  private clip(kind: HoundClip, out: AudioNode, rate: number, level: number): boolean {
     const ctx = this.am.ctx;
-    if (!ctx || !this.on) return;
-    const s = this.src(p, kind === 'growl' && !near ? 3 : 10, 4000);
-    if (!s) return;
-    const t = ctx.currentTime + 0.01;
+    const buffer = this.clips.take(kind);
+    if (!ctx || !buffer) return false;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.playbackRate.value = rate;
+    const g = ctx.createGain();
+    g.gain.value = level;
+    src.connect(g).connect(out);
+    src.start(ctx.currentTime + 0.01);
+    return true;
+  }
+
+  /** The ghostly room of the spectral pack: a short feedback delay in front of `to`. */
+  private room(ctx: AudioContext, to: AudioNode): GainNode {
     const out = ctx.createGain();
-    out.gain.value = 0;
-    // ghostly room: short feedback delay
     const dl = ctx.createDelay(0.5);
     dl.delayTime.value = 0.13;
     const fb = ctx.createGain();
@@ -77,9 +103,24 @@ export class HuntAudio {
     const lpFb = ctx.createBiquadFilter();
     lpFb.type = 'lowpass';
     lpFb.frequency.value = 1500;
-    out.connect(s.input);
+    out.connect(to);
     out.connect(dl).connect(lpFb).connect(fb).connect(dl);
-    lpFb.connect(s.input);
+    lpFb.connect(to);
+    return out;
+  }
+
+  /** A hound voice: long howl, short bark or low growl. `pitch` varies per hound. */
+  bay(kind: 'howl' | 'bark' | 'growl', p: V3, pitch = 1, { near = false, real = false }: HoundVoice = {}): void {
+    const ctx = this.am.ctx;
+    if (!ctx || !this.on) return;
+    this.load();
+    const s = this.src(p, kind === 'growl' && !near ? 3 : 10, 4000);
+    if (!s) return;
+    const level = near && kind === 'growl' ? CLIP_GAIN_NEAR.growl : CLIP_GAIN[kind];
+    if (this.clip(kind, real ? s.input : this.room(ctx, s.input), pitch, level)) return;
+    const t = ctx.currentTime + 0.01;
+    const out = this.room(ctx, s.input);
+    out.gain.value = 0;
     const f1 = ctx.createBiquadFilter();
     f1.type = 'bandpass';
     f1.Q.value = 3.5;
@@ -176,11 +217,14 @@ export class HuntAudio {
     noiseBurst(this.am, s.input, { freq: 1050 * r, q: 2, duration: fast ? 0.12 : 0.2, gain: gain * 0.8, attack: 0.04, when: fast ? 0.14 : 0.24 });
   }
 
-  /** A nose at the bars: a run of short, sharp breaths in, then one blown out. */
-  snuffle(p: V3): void {
+  /** A hound's nose at work: a run of short, sharp breaths in, then one blown out. */
+  snuffle(p: V3, near = false): void {
     if (!this.on) return;
-    const s = this.src(p, 10, 2500);
+    this.load();
+    const s = this.src(p, near ? 10 : 3, 2500);
     if (!s) return;
+    if (this.clip('sniff', s.input, 1, near ? CLIP_GAIN_NEAR.sniff : CLIP_GAIN.sniff)) return;
+    if (!near) return this.pant(p, 0.2, true);
     for (let i = 0; i < 5; i++) {
       noiseBurst(this.am, s.input, { freq: 1900 + Math.random() * 500, q: 2.4, duration: 0.11, gain: 0.75, attack: 0.03, when: i * 0.19 });
     }

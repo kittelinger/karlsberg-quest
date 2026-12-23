@@ -1081,6 +1081,9 @@ Round-4 (polish: set dressing) integration rules:
   story requests and Wegsteine. A numeric refill adds that fraction of a tank up to capacity.
   Hunt updates oil after combat, so the current boss state is available. Dialogue, cinematics,
   stage holds and boss fights pause the drain. Ambient captions and barks leave it running.
+- Hound voices (`houndClips.ts`): bark, howl, growl and sniff clips from `public/sfx/hounds/`
+  (Opus, AAC fallback), fetched once when the first hunt or tableau starts. `HuntAudio` plays its
+  synthesised voice while a clip is missing. Credits: `sounds` in `LICENSES.json`.
 - Pack smoke and muzzle breath are CPU-aged instanced billboards. Publish breath only
   during its active lifetime, so a presentation that crosses expiry cannot send a
   negative base through the fractional fade power and upload a non-finite alpha.

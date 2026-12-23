@@ -789,6 +789,7 @@ class Hunt {
     this.snowOverride = o.snow ?? null;
     const snow = this.snowAmount() >= 0.3;
     this.graph ??= new PathGraph(ctx.data.paths);
+    this.audio.load();
     this.sim = new PackSim(this.simWorld(x, z, radius), this.graph, opts, { x: p.x, z: p.z }, snow ? this.tracks : null, makeMode);
     this.updateStandBoundary(this.sim.ctl);
     const story = ctx.state.state.systems.story;
@@ -1418,7 +1419,7 @@ class Hunt {
       }
       case 'sniff': {
         const a = sim.agents[e.idx]!;
-        this.audio.pant(this.pos3(a.x, a.z, 0.8), 0.2, true);
+        this.audio.snuffle(this.pos3(a.x, a.z, 0.8));
         const sniff = ctx.t('hunt.sound.sniff');
         this.arrow('hound', a.x, a.z, sniff, e.duration, true);
         if (e.teach) {
@@ -1430,8 +1431,8 @@ class Hunt {
       case 'kennel-tell': {
         const a = sim.agents[e.idx]!;
         const text = ctx.t(`hunt.kennel.${e.kind}`);
-        if (e.kind === 'sniff') this.audio.snuffle(this.pos3(a.x, a.z, 0.8));
-        else this.audio.bay('growl', this.pos3(a.x, a.z, 0.8), 0.85, true);
+        if (e.kind === 'sniff') this.audio.snuffle(this.pos3(a.x, a.z, 0.8), true);
+        else this.audio.bay('growl', this.pos3(a.x, a.z, 0.8), 0.85, { near: true, real: true });
         this.caption(`kennel-${e.kind}`, text, 0, 2000);
         // the bars and the dark passage hide the hound, so the arrow shows also when it is ahead
         this.arrow('hound', a.x, a.z, text, 1.8, true);
@@ -1447,7 +1448,7 @@ class Hunt {
         const a = sim.agents[e.idx];
         if (!a) break;
         const d = Math.hypot(a.x - p.x, a.z - p.z);
-        this.audio.bay(e.kind, this.pos3(a.x, a.z, 0.8), 0.88 + (a.idx % 6) * 0.05);
+        this.audio.bay(e.kind, this.pos3(a.x, a.z, 0.8), 0.88 + (a.idx % 6) * 0.05, { real: sim.mode === 'kennel' });
         if (e.kind === 'growl' && d > 25) break;
         const key = e.kind === 'howl' ? 'hunt.sound.howl' : e.kind === 'growl' ? 'hunt.sound.growl' : d < 35 ? 'hunt.sound.bark.near' : 'hunt.sound.bark.far';
         this.caption(key, ctx.t(key), e.kind === 'bark' ? 5 : 9);
@@ -1517,7 +1518,7 @@ class Hunt {
         this.biteT = 0.32;
         this.biteDir = { x: bx, z: bz };
         const a = sim.agents[e.idx];
-        if (a) this.audio.bay('bark', this.pos3(a.x, a.z, 0.7), 1.25);
+        if (a) this.audio.bay('bark', this.pos3(a.x, a.z, 0.7), 1.25, { real: sim.mode === 'kennel' });
         this.audio.heartbeat(0.55);
         this.overlay.beat();
         const left = e.max - e.n;
@@ -1772,6 +1773,7 @@ class Hunt {
     this.visuals.clear();
     // `stagger`: seconds between two pairs of eyes (a short memory opens them quicker)
     const stagger = typeof d['stagger'] === 'number' ? (d['stagger'] as number) : undefined;
+    this.audio.load();
     this.tableau = { kind, agents, t: 0, horn: false, ...(stagger !== undefined ? { stagger } : {}) };
   }
 

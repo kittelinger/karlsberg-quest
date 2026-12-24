@@ -113,28 +113,49 @@ export function footstep(am: AudioManager, dest: AudioNode | null, surface: stri
   }
 }
 
-/** Level of the generated horn note against the synthesised one. */
-const HORN_CLIP_GAIN = 1.7;
+/** Level of the generated horn blast against the synthesised one. */
+const HORN_CLIP_GAIN = 1.4;
 
-/** The generated horn note at pitch `f` from `t` on, held (looping) until stopped; null while it is not loaded. */
-function hornNote(am: AudioManager, ctx: AudioContext, f: number, t: number): { src: AudioBufferSourceNode; out: AudioNode } | null {
-  const buffer = soundClips(am).take('horn');
+/**
+ * The generated horn blast at pitch `f` from `t` on, into `dest`: the real attack, held (looping)
+ * until the returned function ends it at a time, where the blast's own ring-out takes over.
+ * Null while it is not loaded.
+ */
+function hornNote(am: AudioManager, ctx: AudioContext, f: number, t: number, dest: AudioNode): ((at: number) => void) | null {
+  const clips = soundClips(am);
+  const buffer = clips.take('horn');
   if (!buffer) return null;
+  const rate = f / HORN_CLIP.hz;
   const src = ctx.createBufferSource();
   src.buffer = buffer;
   src.loop = true;
   src.loopStart = HORN_CLIP.loopStart;
   src.loopEnd = HORN_CLIP.loopEnd;
-  src.playbackRate.value = f / HORN_CLIP.hz;
-  const out = ctx.createGain();
-  out.gain.value = HORN_CLIP_GAIN;
-  src.connect(out);
+  src.playbackRate.value = rate;
+  const g = ctx.createGain();
+  g.gain.value = HORN_CLIP_GAIN;
+  src.connect(g).connect(dest);
   src.start(t);
-  return { src, out };
+  return (at) => {
+    const end = at + HORN_CLIP.release;
+    g.gain.setValueAtTime(HORN_CLIP_GAIN, at);
+    g.gain.linearRampToValueAtTime(0, end);
+    src.stop(end + 0.02);
+    const tail = clips.take('horntail');
+    if (!tail) return;
+    const ring = ctx.createBufferSource();
+    ring.buffer = tail;
+    ring.playbackRate.value = rate;
+    const rg = ctx.createGain();
+    rg.gain.setValueAtTime(0, at);
+    rg.gain.linearRampToValueAtTime(HORN_CLIP_GAIN, end);
+    ring.connect(rg).connect(dest);
+    ring.start(at);
+  };
 }
 
 /**
- * Hunting horn (Parforcehorn-like natural horn): the generated note, else a brass tone from a sawtooth through a resonant
+ * Hunting horn (Parforcehorn-like natural horn): generated blasts with their ring-out, else a brass tone from a sawtooth through a resonant
  * low-pass with a lip "blat" at the attack. `notes` are natural-horn partials (2..12) of `fundamental`.
  */
 export function hornCall(
@@ -161,23 +182,26 @@ export function hornCall(
   out.connect(dest);
   out.connect(delay).connect(damp).connect(fb).connect(delay);
   damp.connect(dest);
+  // the generated blasts bring their own ring-out: they pass the hall by
+  const dry = ctx.createGain();
+  dry.gain.value = o.gain ?? 0.35;
+  dry.connect(dest);
   const start = t;
   notes.forEach((partial, i) => {
     const d = durs[i] ?? 0.3;
     const f = f0 * partial;
+    const end = hornNote(am, ctx, f, t, dry);
+    if (end) {
+      end(t + d);
+      t += d;
+      return;
+    }
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.9, t + 0.04);
     g.gain.setValueAtTime(0.75, t + d * 0.7);
     g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.08);
     g.connect(out);
-    const note = hornNote(am, ctx, f, t);
-    if (note) {
-      note.out.connect(g);
-      note.src.stop(t + d + 0.1);
-      t += d;
-      return;
-    }
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(f * 0.97, t);
@@ -224,11 +248,8 @@ export function hornSustain(
   g.gain.exponentialRampToValueAtTime(0.85, t + 0.05);
   g.connect(out);
   const sources: AudioScheduledSourceNode[] = [];
-  const note = hornNote(am, ctx, f, t);
-  if (note) {
-    note.out.connect(g);
-    sources.push(note.src);
-  } else {
+  const end = hornNote(am, ctx, f, t, out);
+  if (!end) {
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(f * 0.97, t);
@@ -253,6 +274,11 @@ export function hornSustain(
     if (stopped) return;
     stopped = true;
     const now = ctx.currentTime;
+    if (end) {
+      end(now);
+      setTimeout(() => out.disconnect(), 4000);
+      return;
+    }
     g.gain.cancelScheduledValues(now);
     g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
     g.gain.exponentialRampToValueAtTime(0.0001, now + release);

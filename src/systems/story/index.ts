@@ -400,6 +400,8 @@ class StoryRuntime {
         const clipIds = sayLineIds(b);
         if (b.id === 'k2_2') clipIds.push(FROST_CATCH_LINE);
         this.clips?.preload(clipIds.map((id) => ({ id })));
+        // and the generated sounds of the story's cues (once; the cue synthesises until they are in)
+        if (this.clips) void soundClips(this.ctx.audio).load(STORY_CLIPS);
         // A beat's first line can start the moment it opens, before a fetch begun then has decoded
         // (rehearsal 2: the first line of three tour beats murmured). Warm the next beat's clips now.
         const beats = this.engine.chapter()?.beats ?? [];
@@ -454,7 +456,6 @@ class StoryRuntime {
     });
     this.voice = new Voice(ctx.audio);
     this.clips = !fastManualSteps(ctx.params) && typeof window !== 'undefined' && typeof fetch === 'function' ? new VoiceClips(ctx.audio) : null;
-    if (this.clips) ctx.audio.onUnlock(() => void soundClips(ctx.audio).load(STORY_CLIPS));
     this.clips?.init();
     this.presenter = new DialoguePresenter({
       layer: this.layer,

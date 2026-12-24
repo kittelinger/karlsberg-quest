@@ -14,7 +14,7 @@ import type { SoundAction } from './types';
 export const STORY_SOUNDS = ['howl', 'horn', 'radio', 'beep', 'compass', 'frost', 'match', 'crowbar', 'wind', 'bark', 'deer-rustle'] as const;
 export type StorySound = (typeof STORY_SOUNDS)[number];
 /** The clips these cues play, loaded with the story. */
-export const STORY_CLIPS: readonly ClipName[] = ['howl', 'yap', 'woof', 'horn'];
+export const STORY_CLIPS: readonly ClipName[] = ['howl', 'yap', 'woof', 'horn', 'horntail'];
 export type HornSignal = 'anblasen' | 'faehrte' | 'verloren' | 'sammeln';
 
 /** Play a scripted cue and present its caption even when the audio is muted or unavailable. */

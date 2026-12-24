@@ -26,7 +26,7 @@ export class HuntAudio {
 
   /** Fetch the hounds' voices and the horn (once), so that the first bark of a hunt has them. */
   load(): void {
-    void soundClips(this.am).load([...HOUND_CLIPS, 'horn']);
+    void soundClips(this.am).load([...HOUND_CLIPS, 'horn', 'horntail']);
   }
 
   get on(): boolean {
@@ -98,7 +98,7 @@ export class HuntAudio {
     const s = this.src(p, kind === 'growl' && !near ? 3 : 10, 4000);
     if (!s) return;
     const level = near && kind === 'growl' ? CLIP_GAIN_NEAR.growl : CLIP_GAIN[kind];
-    if (playClip(this.am, kind, real ? s.input : this.room(ctx, s.input), { rate: pitch, gain: level })) return;
+    if (playClip(this.am, kind, real ? s.input : this.room(ctx, s.input), { rate: pitch * (0.97 + Math.random() * 0.06), gain: level })) return;
     const t = ctx.currentTime + 0.01;
     const out = this.room(ctx, s.input);
     out.gain.value = 0;

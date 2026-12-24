@@ -8,20 +8,26 @@ import type { AudioManager } from './audio';
 
 /**
  * Takes per sound: `<folder>/<name>-<1..n>.webm` (Opus), with an .m4a (AAC) of each for browsers
- * without it. `yap` is Bijou and `woof` Diane on the tour; `horn` is one held note (HORN_CLIP).
+ * without it. `yap` is Bijou and `woof` Diane on the tour; `horn` is one blast of a
+ * hunting horn and `horntail` how it rings out (HORN_CLIP).
  */
 export const CLIPS = {
   bark: { dir: 'hounds', takes: 4 },
-  howl: { dir: 'hounds', takes: 2 },
+  howl: { dir: 'hounds', takes: 5 },
   growl: { dir: 'hounds', takes: 2 },
   sniff: { dir: 'hounds', takes: 1 },
   yap: { dir: 'dogs', takes: 3 },
   woof: { dir: 'dogs', takes: 3 },
   fire: { dir: 'fire', takes: 1 },
   horn: { dir: 'horn', takes: 1 },
+  horntail: { dir: 'horn', takes: 1 },
 } as const;
-/** The horn clip: its pitch (Hz), and the seamless stretch (s) of the held note that a longer note repeats. */
-export const HORN_CLIP = { hz: 311.1, loopStart: 0.7, loopEnd: 2.6734 } as const;
+/**
+ * The horn blast: `hz` is the pitch it plays a note of that frequency at (half its own 688 Hz, so
+ * the clip sounds an octave above the synthesised horn, where a small hunting horn plays), the
+ * seamless stretch (s) that a longer note repeats, and the overlap (s) into `horntail` at its end.
+ */
+export const HORN_CLIP = { hz: 344.2, loopStart: 0.6, loopEnd: 1.9337, release: 0.06 } as const;
 export type ClipName = keyof typeof CLIPS;
 export const HOUND_CLIPS = ['bark', 'howl', 'growl', 'sniff'] as const satisfies readonly ClipName[];
 
